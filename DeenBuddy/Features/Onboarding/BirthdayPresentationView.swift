@@ -142,12 +142,15 @@ struct BirthdayPresentationView: View {
         HStack {
             Spacer()
             if step != .name {
-                Button("Skip") {
+                Button {
                     model.completeBirthdayPresentation(.skipped)
+                } label: {
+                    Text("Skip")
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(DBColor.textSecondary)
-                .frame(minWidth: 44, minHeight: 44)
                 .accessibilityHint("Opens Deen Buddy now. This introduction won't appear again.")
                 .accessibilityIdentifier("birthday.skip")
             }

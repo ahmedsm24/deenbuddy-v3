@@ -253,6 +253,7 @@ private struct PrayerNamesStrip: View {
                     }
                 }
             }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Today's prayers: Fajr, Dhuhr, Asr, Maghrib, and Isha. Prayer times are coming soon.")

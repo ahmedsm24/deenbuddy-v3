@@ -76,9 +76,13 @@ struct StorageIssueBanner: View {
                     .font(.footnote)
                     .foregroundStyle(DBColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Dismiss", action: onDismiss)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(DBColor.textAccent)
+                Button(action: onDismiss) {
+                    Text("Dismiss")
+                        .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(DBColor.textAccent)
             }
         }
         .dbCard(background: DBColor.peach)
