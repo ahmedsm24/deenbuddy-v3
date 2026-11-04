@@ -353,7 +353,7 @@ private struct TogetherHomeCard: View {
 private struct PrivacyFootnote: View {
     var body: some View {
         Label {
-            Text("No account, no tracking. What you add stays on this iPhone.")
+            Text("No account, no ads, no analytics. What you add stays on this iPhone.")
         } icon: {
             Image(systemName: "lock.fill")
         }
