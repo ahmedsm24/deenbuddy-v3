@@ -14,6 +14,17 @@ public enum DomainStoreError: Error, Equatable, Sendable {
     case unsupportedSchemaVersion(recordKey: String, found: Int, supported: Int)
     case writeFailed(recordKey: String, reason: String)
     case deleteFailed(recordKey: String, reason: String)
+
+    /// True when existing data could not be read, as opposed to a failed save or
+    /// delete. The app words its message differently for the two cases.
+    public var isReadFailure: Bool {
+        switch self {
+        case .unreadable, .corrupted, .domainMismatch, .recordKeyMismatch, .unsupportedSchemaVersion:
+            true
+        case .invalidRecordKey, .categoryDomainMismatch, .writeFailed, .deleteFailed:
+            false
+        }
+    }
 }
 
 /// File-backed storage for the records of exactly one data domain.

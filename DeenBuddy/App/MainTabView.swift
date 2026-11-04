@@ -21,13 +21,26 @@ struct MainTabView: View {
         case .home:
             HomeDashboardView()
         case .prayer:
-            NavigationStack { UpcomingFeatureView(feature: .prayer) }
+            UpcomingTab(feature: .prayer)
         case .quran:
-            NavigationStack { UpcomingFeatureView(feature: .quran) }
+            UpcomingTab(feature: .quran)
         case .duas:
-            NavigationStack { UpcomingFeatureView(feature: .duas) }
+            UpcomingTab(feature: .duas)
         case .together:
             TogetherView()
+        }
+    }
+}
+
+/// A tab whose feature arrives in a later checkpoint. The screen carries its
+/// own title, so the empty navigation bar is hidden.
+private struct UpcomingTab: View {
+    let feature: Feature
+
+    var body: some View {
+        NavigationStack {
+            UpcomingFeatureView(feature: feature)
+                .toolbar(.hidden, for: .navigationBar)
         }
     }
 }

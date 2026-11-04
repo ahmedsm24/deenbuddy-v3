@@ -134,4 +134,23 @@ final class DomainStoreTests: XCTestCase {
             XCTAssertEqual(key, NamePreference.recordKey)
         }
     }
+
+    func testFailuresAreClassifiedAsReadOrWrite() {
+        let key = NamePreference.recordKey
+        let readFailures: [DomainStoreError] = [
+            .unreadable(recordKey: key, reason: ""),
+            .corrupted(recordKey: key),
+            .domainMismatch(recordKey: key, expected: .private, found: .shared),
+            .recordKeyMismatch(expected: key, found: "other"),
+            .unsupportedSchemaVersion(recordKey: key, found: 2, supported: 1),
+        ]
+        let otherFailures: [DomainStoreError] = [
+            .invalidRecordKey(key),
+            .categoryDomainMismatch(recordKey: key, category: "journal"),
+            .writeFailed(recordKey: key, reason: ""),
+            .deleteFailed(recordKey: key, reason: ""),
+        ]
+        XCTAssertTrue(readFailures.allSatisfy(\.isReadFailure))
+        XCTAssertFalse(otherFailures.contains(where: \.isReadFailure))
+    }
 }

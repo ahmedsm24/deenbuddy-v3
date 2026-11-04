@@ -104,6 +104,23 @@ final class AppModelTests: XCTestCase {
         XCTAssertNotNil(model.lastStorageError)
     }
 
+    func testCorruptedNameFileFallsBackToTheDefaultAndIsReportedAsAReadFailure() throws {
+        let root = try makeTemporaryRoot()
+        defer { removeTemporaryRoot(root) }
+        let stack = LocalDataStack(rootDirectory: root)
+        let url = stack.privateStore.fileURL(for: NamePreference.self)
+        try FileManager.default.createDirectory(at: stack.privateStore.directory, withIntermediateDirectories: true)
+        let garbage = Data("{ not json".utf8)
+        try garbage.write(to: url)
+
+        let model = AppModel(dataStack: stack)
+
+        XCTAssertEqual(model.displayName, "Hamna")
+        XCTAssertEqual(model.lastStorageError, .corrupted(recordKey: NamePreference.recordKey))
+        XCTAssertEqual(model.lastStorageError?.isReadFailure, true)
+        XCTAssertEqual(try Data(contentsOf: url), garbage, "loading never overwrites the file")
+    }
+
     func testNameChangesApplyImmediatelyAndPersist() throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }

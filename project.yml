@@ -1,0 +1,67 @@
+# Generates DeenBuddy.xcodeproj. Run `xcodegen generate` from the repository
+# root after cloning and after changing this file. The generated project is not
+# committed.
+name: DeenBuddy
+
+options:
+  bundleIdPrefix: com.ahmedabdulnaoman
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # The app and UI tests use the Swift 5 language mode; DeenBuddyKit uses Swift 6.
+    SWIFT_VERSION: "5.0"
+
+packages:
+  DeenBuddyKit:
+    path: Packages/DeenBuddyKit
+
+targets:
+  DeenBuddy:
+    type: application
+    platform: iOS
+    sources:
+      - path: DeenBuddy
+    dependencies:
+      - package: DeenBuddyKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ahmedabdulnaoman.deenbuddy
+        INFOPLIST_FILE: DeenBuddy/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+
+  DeenBuddyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: DeenBuddyUITests
+    dependencies:
+      - target: DeenBuddy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ahmedabdulnaoman.deenbuddy.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+
+schemes:
+  DeenBuddy:
+    build:
+      targets:
+        DeenBuddy: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - package: DeenBuddyKit/DeenBuddyKitTests
+        - DeenBuddyUITests

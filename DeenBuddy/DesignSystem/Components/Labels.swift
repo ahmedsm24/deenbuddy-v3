@@ -1,3 +1,4 @@
+import DeenBuddyKit
 import SwiftUI
 
 struct SectionHeader: View {
@@ -59,6 +60,7 @@ struct IconBadge: View {
 }
 
 struct StorageIssueBanner: View {
+    let error: DomainStoreError
     let onDismiss: () -> Void
 
     var body: some View {
@@ -67,17 +69,32 @@ struct StorageIssueBanner: View {
                 .foregroundStyle(DBColor.plum)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: DBSpacing.xs) {
-                Text("A change couldn't be saved on this iPhone.")
+                Text(title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(DBColor.textPrimary)
-                Text("It still applies until you close Deen Buddy.")
+                Text(detail)
                     .font(.footnote)
                     .foregroundStyle(DBColor.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 Button("Dismiss", action: onDismiss)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(DBColor.textAccent)
             }
         }
         .dbCard(background: DBColor.peach)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("storageIssue")
+    }
+
+    private var title: String {
+        error.isReadFailure
+            ? "Some saved settings couldn't be read."
+            : "A change couldn't be saved on this iPhone."
+    }
+
+    private var detail: String {
+        error.isReadFailure
+            ? "Deen Buddy is using its defaults for now. Choosing a setting again saves it fresh."
+            : "It still applies until you close Deen Buddy."
     }
 }
