@@ -23,8 +23,10 @@ struct ArtworkImage: View {
 
 struct ArtworkPlaceholder: View {
     let slot: ArtworkSlot
-    /// Launch with `-DeenBuddyShowAssetSlots YES` to label empty slots.
+    #if DEBUG
+    /// Debug builds only: launch with `-DeenBuddyShowAssetSlots YES` to label empty slots.
     @AppStorage("DeenBuddyShowAssetSlots") private var showsSlotName = false
+    #endif
 
     var body: some View {
         ZStack {
@@ -36,6 +38,7 @@ struct ArtworkPlaceholder: View {
             Image(systemName: "sparkles")
                 .font(.system(size: 40, weight: .light))
                 .foregroundStyle(DBColor.antiqueGold.opacity(0.6))
+            #if DEBUG
             if showsSlotName {
                 Text("Artwork slot: \(slot.rawValue)")
                     .font(.caption2.monospaced())
@@ -46,6 +49,7 @@ struct ArtworkPlaceholder: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                     .padding(DBSpacing.sm)
             }
+            #endif
         }
         .accessibilityHidden(true)
     }
