@@ -21,7 +21,6 @@ struct HomeDashboardView: View {
     private enum PendingAction {
         case open(Feature)
         case showSettings
-        case replayIntroduction
     }
 
     /// Features that have no tab of their own, so Home is their entry point.
@@ -73,21 +72,10 @@ struct HomeDashboardView: View {
                         presentedSheet = nil
                     }
                 case .settings:
-                    SettingsSheet(onReplayIntroduction: replayIntroductionHandler)
+                    SettingsSheet()
                 }
             }
         }
-    }
-
-    private var replayIntroductionHandler: (() -> Void)? {
-        #if DEBUG
-        return {
-            pendingAction = .replayIntroduction
-            presentedSheet = nil
-        }
-        #else
-        return nil
-        #endif
     }
 
     private func runPendingAction() {
@@ -102,8 +90,6 @@ struct HomeDashboardView: View {
             }
         case .showSettings:
             presentedSheet = .settings
-        case .replayIntroduction:
-            model.replayBirthdayPresentation()
         }
     }
 }

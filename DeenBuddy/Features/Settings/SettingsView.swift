@@ -3,14 +3,11 @@ import SwiftUI
 
 /// Settings, presented as a sheet from Home.
 struct SettingsSheet: View {
-    /// Debug builds only. The presenter dismisses the sheet before replaying,
-    /// because the presentation replaces the whole tab interface.
-    var onReplayIntroduction: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            SettingsView(onReplayIntroduction: onReplayIntroduction)
+            SettingsView()
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Done") { dismiss() }
@@ -23,7 +20,6 @@ struct SettingsSheet: View {
 }
 
 struct SettingsView: View {
-    var onReplayIntroduction: (() -> Void)?
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -64,19 +60,6 @@ struct SettingsView: View {
             } footer: {
                 Text("Like other apps, Deen Buddy's data is included in your iPhone backups if you use them.")
             }
-
-            #if DEBUG
-            if let onReplayIntroduction {
-                Section {
-                    Button("Replay birthday introduction", action: onReplayIntroduction)
-                        .accessibilityIdentifier("settings.debug.replayIntroduction")
-                } header: {
-                    Text("Developer")
-                } footer: {
-                    Text("Shown only in debug builds.")
-                }
-            }
-            #endif
         }
         .scrollContentBackground(.hidden)
         .background(DBColor.ivory.ignoresSafeArea())

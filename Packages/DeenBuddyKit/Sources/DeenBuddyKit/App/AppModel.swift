@@ -14,11 +14,13 @@ public final class AppModel {
     /// The most recent storage failure, if any. The app keeps working from memory.
     public private(set) var lastStorageError: DomainStoreError?
 
+    private let dataStack: LocalDataStack
     private let personalization: PersonalizationService
     private let birthdayPresentation: BirthdayPresentationService
     private let now: @Sendable () -> Date
 
     public init(dataStack: LocalDataStack, now: @escaping @Sendable () -> Date = { Date() }) {
+        self.dataStack = dataStack
         personalization = PersonalizationService(store: dataStack.privateStore)
         birthdayPresentation = BirthdayPresentationService(store: dataStack.privateStore)
         self.now = now
@@ -62,14 +64,30 @@ public final class AppModel {
         lastStorageError = nil
     }
 
-    /// Debug builds only: shows the presentation again for testing.
-    public func replayBirthdayPresentation() {
+    /// Deletes everything Deen Buddy has stored on this iPhone (approved
+    /// decision 13). If the birthday presentation has already run, its record is
+    /// then written again as it was, so erasing data never brings the
+    /// attribution back (approved decision 12). No screen calls this yet; the
+    /// data controls arrive in Checkpoint 2.
+    public func eraseAllData() {
+        let presentation = try? dataStack.privateStore.load(BirthdayPresentationRecord.self)
         do {
-            try birthdayPresentation.resetForTesting()
+            try dataStack.deleteAllData()
         } catch {
             lastStorageError = error as? DomainStoreError
-                ?? .deleteFailed(recordKey: BirthdayPresentationRecord.recordKey, reason: String(describing: error))
+                ?? .deleteFailed(recordKey: "*", reason: String(describing: error))
         }
-        isBirthdayPresentationPending = true
+        if !isBirthdayPresentationPending {
+            do {
+                try birthdayPresentation.markCompleted(
+                    presentation?.outcome ?? .finished,
+                    at: presentation?.completedAt ?? now()
+                )
+            } catch {
+                lastStorageError = error as? DomainStoreError
+                    ?? .writeFailed(recordKey: BirthdayPresentationRecord.recordKey, reason: String(describing: error))
+            }
+        }
+        namePreference = personalization.load().preference
     }
 }

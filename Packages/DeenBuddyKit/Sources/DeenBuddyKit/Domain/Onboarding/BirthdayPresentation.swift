@@ -43,9 +43,4 @@ public struct BirthdayPresentationService: Sendable {
     public func markCompleted(_ outcome: BirthdayPresentationOutcome, at date: Date) throws {
         try store.save(BirthdayPresentationRecord(outcome: outcome, completedAt: date), savedAt: date)
     }
-
-    /// Debug builds only: lets testers replay the presentation.
-    public func resetForTesting() throws {
-        try store.delete(BirthdayPresentationRecord.self)
-    }
 }

@@ -121,8 +121,8 @@ public enum Feature: String, CaseIterable, Hashable, Sendable, Identifiable {
             return .available
         case .prayer:
             return .upcoming(
-                summary: "Prayer times for your location and calculation method, gentle reminders, and a private prayer log, all calculated on this iPhone.",
-                privacyNote: "Your prayer log stays private and is never shared with a partner."
+                summary: "Prayer times for your location and calculation method, the Qibla direction, gentle reminders, and a private prayer log where you can mark excused days, all calculated on this iPhone.",
+                privacyNote: "Your prayer log, including any excused days and your reasons, stays private and is never shared with a partner."
             )
         case .quran:
             return .upcoming(

@@ -132,15 +132,39 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(AppModel(dataStack: LocalDataStack(rootDirectory: root)).displayName, "Hamna Jaan")
     }
 
-    func testReplayShowsThePresentationAgain() throws {
+    func testErasingAllDataNeverBringsTheAttributionBack() throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
-        let model = AppModel(dataStack: LocalDataStack(rootDirectory: root))
-        model.completeBirthdayPresentation(.finished)
+        let stack = LocalDataStack(rootDirectory: root)
+        let model = AppModel(dataStack: stack, now: { Fixed.instant })
+        model.completeBirthdayPresentation(.skipped, choosing: try .custom("Hamna Jaan"))
+        try stack.sharedStore.save(TogetherLedger())
 
-        model.replayBirthdayPresentation()
+        model.eraseAllData()
+
+        XCTAssertEqual(model.displayName, "Hamna")
+        XCTAssertFalse(model.isBirthdayPresentationPending)
+        XCTAssertNil(model.lastStorageError)
+        XCTAssertEqual(stack.inventory().files.map(\.relativePath), ["Private/onboarding.birthday-presentation.json"])
+        XCTAssertEqual(
+            try stack.privateStore.load(BirthdayPresentationRecord.self),
+            BirthdayPresentationRecord(outcome: .skipped, completedAt: Fixed.instant),
+            "the presentation is recorded exactly as it was"
+        )
+        let relaunched = AppModel(dataStack: LocalDataStack(rootDirectory: root))
+        XCTAssertFalse(relaunched.isBirthdayPresentationPending)
+        XCTAssertEqual(relaunched.displayName, "Hamna")
+    }
+
+    func testErasingBeforeThePresentationRanLeavesItPending() throws {
+        let root = try makeTemporaryRoot()
+        defer { removeTemporaryRoot(root) }
+        let stack = LocalDataStack(rootDirectory: root)
+        let model = AppModel(dataStack: stack)
+
+        model.eraseAllData()
 
         XCTAssertTrue(model.isBirthdayPresentationPending)
-        XCTAssertTrue(AppModel(dataStack: LocalDataStack(rootDirectory: root)).isBirthdayPresentationPending)
+        XCTAssertTrue(stack.inventory().isEmpty)
     }
 }

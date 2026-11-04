@@ -83,18 +83,22 @@ final class DataDomainSeparationTests: XCTestCase {
     }
 
     func testEveryRecordTypeDeclaresOnlyCategoriesOfItsOwnDomain() {
-        func assertConsistent<Record: DomainRecord>(_ type: Record.Type, line: UInt = #line) {
-            XCTAssertFalse(Record.dataCategories.isEmpty, "\(Record.self) declares no categories", line: line)
-            for category in Record.dataCategories {
-                XCTAssertEqual(category.domain, Record.Domain.kind, "\(Record.self) declares \(category.id)", line: line)
+        for entry in RecordRegistry.entries {
+            XCTAssertFalse(entry.categories.isEmpty, "\(entry.typeName) declares no categories")
+            for category in entry.categories {
+                XCTAssertEqual(category.domain, entry.domain, "\(entry.typeName) declares \(category.id)")
             }
         }
-        assertConsistent(NamePreference.self)
-        assertConsistent(BirthdayPresentationRecord.self)
-        assertConsistent(TogetherLedger.self)
-        XCTAssertEqual(NamePreference.Domain.kind, .private)
-        XCTAssertEqual(BirthdayPresentationRecord.Domain.kind, .private)
-        XCTAssertEqual(TogetherLedger.Domain.kind, .shared)
+        XCTAssertEqual(
+            Dictionary(uniqueKeysWithValues: RecordRegistry.entries.map { ($0.typeName, $0.domain) }),
+            [
+                "NamePreference": .private,
+                "BirthdayPresentationRecord": .private,
+                "ExperiencePreference": .private,
+                "ExcusalLog": .private,
+                "TogetherLedger": .shared,
+            ]
+        )
     }
 
     func testSharedRecordDeclaringPrivateCategoryIsRefusedByStoreAndOutbound() throws {
@@ -145,15 +149,17 @@ final class DataDomainSeparationTests: XCTestCase {
         XCTAssertEqual(try stack.privateStore.load(NamePreference.self), .full)
     }
 
-    func testCatalogMatchesSection8() {
+    /// Section 8's lists, plus excused days (private) and reason-free paused
+    /// days (shared) from approved decision 3.
+    func testCatalogMatchesSection8AndTheExcusedDayDecision() {
         XCTAssertEqual(
             DataCategoryCatalog.privateCategories.map(\.id),
-            ["journal", "ai-conversations", "prayer-tracking", "private-habits",
+            ["journal", "ai-conversations", "prayer-tracking", "excused-days", "private-habits",
              "personal-notes", "reflections", "personal-preferences", "favorites"]
         )
         XCTAssertEqual(
             DataCategoryCatalog.sharedCategories.map(\.id),
-            ["shared-habit-definitions", "completion-events", "shared-challenges",
+            ["shared-habit-definitions", "completion-events", "paused-days", "shared-challenges",
              "shared-streaks", "encouragement", "connection-metadata"]
         )
         XCTAssertTrue(DataCategoryCatalog.privateCategories.allSatisfy { $0.domain == .private })

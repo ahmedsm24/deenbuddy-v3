@@ -25,7 +25,7 @@ struct ArtworkPlaceholder: View {
     let slot: ArtworkSlot
     #if DEBUG
     /// Debug builds only: launch with `-DeenBuddyShowAssetSlots YES` to label empty slots.
-    @AppStorage("DeenBuddyShowAssetSlots") private var showsSlotName = false
+    private var showsSlotName: Bool { UserDefaults.standard.bool(forKey: "DeenBuddyShowAssetSlots") }
     #endif
 
     var body: some View {

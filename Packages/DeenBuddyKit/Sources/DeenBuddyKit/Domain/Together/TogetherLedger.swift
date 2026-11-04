@@ -41,6 +41,7 @@ public struct TogetherLedger: SharedRecord, Equatable {
     public var connection: PartnerConnection?
     public var habits: [SharedHabitDefinition]
     public var completionEvents: [HabitCompletionEvent]
+    public var pauseNotices: [HabitPauseNotice]
     public var challenges: [SharedChallenge]
     public var encouragements: [EncouragementMessage]
 
@@ -48,12 +49,14 @@ public struct TogetherLedger: SharedRecord, Equatable {
         connection: PartnerConnection? = nil,
         habits: [SharedHabitDefinition] = [],
         completionEvents: [HabitCompletionEvent] = [],
+        pauseNotices: [HabitPauseNotice] = [],
         challenges: [SharedChallenge] = [],
         encouragements: [EncouragementMessage] = []
     ) {
         self.connection = connection
         self.habits = habits
         self.completionEvents = completionEvents
+        self.pauseNotices = pauseNotices
         self.challenges = challenges
         self.encouragements = encouragements
     }
