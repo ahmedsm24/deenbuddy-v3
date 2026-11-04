@@ -1,6 +1,10 @@
 # Decision log
 
-Decisions made during Checkpoint 1. Each is open to review.
+Decisions made during Checkpoint 1, followed by Ahmed's approved decisions of
+November 4, 2026, which rank above the V3 directive where they differ. Each
+Checkpoint 1 decision is open to review.
+
+## Checkpoint 1 decisions
 
 | # | Decision | Reason | Revisit when |
 |---|---|---|---|
@@ -11,20 +15,103 @@ Decisions made during Checkpoint 1. Each is open to review.
 | 5 | Persistence is one JSON file per record in a per-domain directory, wrapped in a versioned envelope and written atomically. No SwiftData or Core Data yet. | One user, a handful of records, explicit domain boundaries, and tests that run on Linux. | Data volume or querying needs grow (journal, Quran progress). |
 | 6 | Private/shared separation is enforced by types, directories, envelope checks, declared data categories, and a single outbound serializer. | Section 8 forbids relying on UI rules alone; several independent layers make a single mistake insufficient to leak private data. | Partner sync is designed (Checkpoint 3). |
 | 7 | Private files use complete file protection; shared files use protection until first unlock. | Private data is unreadable while the phone is locked. Shared state must be readable for future background sync while locked. | The sync design is reviewed. |
-| 8 | The birthday presentation counts as shown when finished or skipped. If its record exists but can't be read, it is not shown again. If saving fails, it is dismissed anyway and the app keeps working. | Section 3.1: show the attribution once, and never block Hamna from using the app. Repeating the attribution was judged worse than missing it after file damage. | Review feedback. |
+| 8 | The birthday presentation counts as shown when finished or skipped. If its record exists but can't be read, it is not shown again. If saving fails, it is dismissed anyway and the app keeps working. No build can replay it (see 28), and erasing all data records it again (see 27). | Section 3.1 and approved decision 12: show the attribution once, and never block Hamna from using the app. Repeating the attribution was judged worse than missing it after file damage. | Review feedback. |
 | 9 | The default name is "Hamna". Custom names are normalized and limited to 40 characters; zero-width joiners are kept. | Section 3.2. Joiners are needed for emoji sequences and Urdu or Persian spellings. | Review feedback. |
 | 10 | Navigation: a five-tab bar (Home, Prayer, Quran, Duas, Together), a Home menu button that opens All Features as a sheet, and a Settings button where the Figma cover has a location pill. | Matches the visible Figma structure while giving every feature, including Together, one obvious entry point. | The full Figma screens or the six-screen reference become available. |
 | 11 | Light appearance only, portrait only, iPhone only. | The section 4.3 palette is light; Night mode artwork exists but Night mode is later work. | Night mode is implemented. |
 | 12 | The Figma cover is dark; its structure is kept but the section 4.3 light palette is used. | Section 4.1 asks to keep structure and replace branding and wallpapers. | Visual review. |
 | 13 | Rose and Antique Gold are decorative only; secondary text uses #625A5D, which is not in the palette. | Both palette colors fail WCAG AA 4.5:1 as text on the light surfaces, and so does 70% Charcoal on Blush. | Visual review. |
 | 14 | Headings use the system serif (New York); body uses SF Pro; no custom fonts. Arabic fonts are deferred. | Section 4.3; there is no Arabic text in Checkpoint 1. | Checkpoint 2 adds Arabic. |
-| 15 | No Quran, hadith, or dua text in Checkpoint 1. Home shows original encouragement lines with no citations. | Section 20 forbids invented religious references; verified content belongs to Checkpoint 2. | Checkpoint 2. |
-| 16 | Hijri dates come from Foundation's Umm al-Qura calendar, without a day-adjustment setting. | No custom calendar math. | Hamna's community follows local sighting. |
+| 15 | No Quran, hadith, or dua text in Checkpoint 1. Home shows seven original encouragement lines with no citations. | Section 20 forbids invented religious references; verified content belongs to Checkpoint 2. The seven lines still go through the content review in approved decision 6. | Checkpoint 2. |
+| 16 | Hijri dates come from Foundation's Umm al-Qura calendar, without a day-adjustment setting. | No custom calendar math. Its limits are documented in `UI_SPEC.md` (approved decision 4). | Hamna's community follows local sighting. |
 | 17 | Features planned for later checkpoints are shown as "Coming soon" screens that describe the feature and its data handling, rather than hidden or faked. | Honest navigation that still shows the full product shape. | Each feature is built. |
 | 18 | The Together shell shows a fixed "Not connected" state, an invitation explainer, an example dashboard tagged "Example", and the sharing boundary rendered from the data-category catalog. The example type cannot be saved. | No pairing exists yet, so "Not connected" is always true. Example data must never be mistaken for, or stored as, real shared data. | Checkpoint 3. |
 | 19 | Artwork slots are nine named, empty image sets with a gradient placeholder; the AppIcon set is empty. | The artwork pack has not been supplied. | The pack arrives. |
-| 20 | Debug-only affordances: `-DeenBuddyStorageNamespace`, `-DeenBuddyShowAssetSlots`, and Settings → Developer → Replay birthday introduction. | UI tests need first-launch state; testers need to see slots and replay the introduction. Release builds compile them out. | Release preparation. |
+| 20 | Debug-only launch arguments: `-DeenBuddyStorageNamespace` and `-DeenBuddyShowAssetSlots`. Release builds compile both out. | UI tests need first-launch state; testers need to see which artwork slot is which. | Release preparation. |
 | 21 | The bundle identifier `com.ahmedabdulnaoman.deenbuddy` is a placeholder; no signing team is set. | Simulator builds need no team. | Device installation. |
-| 22 | App data is included in device backups (the iOS default). | Not yet decided; listed as an open privacy question in `HANDOFF.md`. | The privacy review. |
-| 23 | No CI is configured. | Origin's CI documentation describes Linux container jobs and does not mention macOS runners or Xcode, so it cannot build or test the app. | Origin offers macOS runners, or Linux CI for the package is wanted. |
+| 22 | App data stays included in device backups (the iOS default), and no code may exclude files from backup (`DataControlTests` checks the sources). | Approved decision 8: avoid configurations that risk permanent loss of her private data. iCloud Backup is end-to-end encrypted only when Advanced Data Protection is turned on, which the Checkpoint 2 privacy screens should explain. | The privacy review. |
+| 23 | No CI is configured. | Origin's CI documentation describes Linux container jobs and does not mention macOS runners or Xcode, so it cannot build or test the app. Mac verification is done by a separate worker instead (`HANDOFF.md`). | Origin offers macOS runners, or Linux CI for the package is wanted. |
 | 24 | Tests use XCTest rather than Swift Testing. | Same tests run on Linux, in Xcode, and in the scheme's test action. | Never required. |
+| 25 | Excused days and pauses: a private `ExcusalLog` holds each excusal's scope (prayer tracking or one shared habit), days, and an optional note in her own words. A partner can receive only a `HabitPauseNotice` (habit, participant, first and last day), which has no field for a reason or for whether the days were excused. Prayer excusals produce no notice at all, and excusing prayer never pauses a shared habit. Nothing creates or suggests an excusal automatically. | Approved decision 3. Leaving the reason and the excused-versus-paused distinction out of the shared type means they cannot leak. Keeping prayer excusals and shared pauses separate stops a partner inferring a private pattern from one. | Checkpoint 2 (prayer) and Checkpoint 3 (sync and streaks). |
+| 26 | The five experiences are one `Experience` enum and one private `ExperiencePreference` record. Experiences own no other data. The app does not write the preference yet and always behaves as Deen Buddy. | Approved decision 1 and section 5: one shared model, and switching can never erase data or change what is shared. | Checkpoint 2 builds the switching UI. |
+| 27 | Data control is built into the package: `RecordRegistry` lists every record type, `LocalDataStack` can inventory, export, and delete everything under the data root, and `AppModel.eraseAllData()` erases everything and then records the presentation again as it was. There is no UI for these yet. All persistence must go through the data stack (`DataControlTests` scans the sources). | Approved decisions 8, 12, and 13. Inspection, export, and deletion are only complete if no data lives elsewhere. Without re-recording, erasing would show the attribution again. | Checkpoint 2 (Privacy & Data Control Center). |
+| 28 | The Debug-only "Replay birthday introduction" option was removed. To see the presentation again, delete the app or launch with a new `-DeenBuddyStorageNamespace` value. | Approved decision 12: the attribution appears once. A Debug build installed from Xcode onto Hamna's iPhone would have included the option. | Not planned. |
+| 29 | The Prayer "Coming soon" text now mentions the Qibla direction and private excused days. Qibla itself is not built. | Approved decisions 3 and 4, without starting Checkpoint 2. | Checkpoint 2. |
+
+## Approved decisions (Ahmed, November 4, 2026)
+
+Quoted verbatim, except for line breaks. Each is followed by how Checkpoint 1 handles it.
+
+1. "Preserve the five selectable experiences: Sanctuary, Deen Buddy, Together, Focus,
+   and Personal Studio. They must share components, business logic, and data models.
+   Do not implement five separate applications."
+   *Checkpoint 1:* the shared model hook only (decision 26). *Later:* the five
+   experiences' screens, Checkpoint 2.
+2. "Together remains a first-class product requirement. A birthday release may
+   prioritize personal features if necessary, but Together must not be removed from
+   the approved roadmap or silently reduced to a nonfunctional concept."
+   *Checkpoint 1:* Together has its own tab, a Home card, shared-domain models, and a
+   shell that states plainly that invitations are not available yet (decision 18).
+   *Later:* working pairing, sync, and streaks, Checkpoint 3.
+3. "Add private excused-day and pause handling for prayer and shared habits. No
+   partner may see the reason for an excused day or pause. Do not infer sensitive
+   circumstances from tracking data."
+   *Checkpoint 1:* data model, categories, and tests (decision 25). *Later:* prayer
+   UI, Checkpoint 2; partner sync and streak rules, Checkpoint 3.
+4. "Add Hijri date and Qibla direction using appropriate local calculations and
+   clearly documented limitations."
+   *Checkpoint 1:* the Hijri date on Home, with limitations documented (decision 16).
+   *Later:* Qibla, Checkpoint 2 with Prayer (decision 29).
+5. "Keep AI optional and on-device. Evaluate the runtime against actual supported
+   hardware. Never generate Quranic or hadith quotations; display verified source
+   records instead."
+   *Checkpoint 1:* nothing to build; there is no AI and no quotation text.
+   *Later:* Checkpoint 4.
+6. "Require verified Islamic datasets and a documented human content-review process
+   before release."
+   *Checkpoint 1:* no religious datasets are included (decision 15). *Later:*
+   datasets in Checkpoint 2; the review process must exist before Checkpoint 5.
+7. "Evaluate CloudKit sharing against the existing security requirements. Do not
+   assume CloudKit automatically provides end-to-end encryption. Preserve the
+   requirement for explicit mutual consent, private/shared data isolation,
+   revocation, and secure synchronization."
+   *Checkpoint 1:* no sync code and no CloudKit entitlement. *Later:* Checkpoint 3.
+8. "Implement appropriate data protection, backup/recovery, export, and deletion.
+   Avoid configurations that unnecessarily risk permanent loss of her private
+   information."
+   *Checkpoint 1:* file protection per domain (decision 7), backups kept (decision
+   22), and the export and delete hooks (decision 27). *Later:* the user-facing
+   controls, Checkpoint 2.
+9. "Consolidate redundant documentation where practical, but preserve architecture
+   decisions, security requirements, acceptance criteria, and reproducible test
+   evidence."
+   *Checkpoint 1:* five documents plus evidence logs in `docs/evidence/`. The other
+   documents that section 15 lists are not created yet and will be merged where they
+   overlap.
+10. "Support personal notes, photographs, and meaningful content supplied by me
+    without making those inputs prerequisites for Checkpoint 1."
+    *Checkpoint 1:* nothing depends on them. *Later:* For You, Moments, and Silver's
+    Corner. The content would be bundled with the app, since nothing is fetched over
+    the network, and it grants Ahmed no access.
+11. "Preserve the approved visual direction: the selected Figma UI structure combined
+    with the supplied Deen Buddy artwork."
+    *Checkpoint 1:* the Figma structure as far as it was visible (decisions 10 and 12)
+    and named slots for the artwork (decision 19).
+12. "Preserve the one-time birthday attribution exactly:
+
+    “Built for Hamna Tameez”<br>
+    “by Ahmed Abdul Naoman”
+
+    It must appear once during the initial gift presentation and nowhere else."
+
+    *Checkpoint 1:* exact text and placement are enforced by tests; replay removed
+    (decision 28); erasing data does not bring it back (decision 27).
+13. "The recipient must have complete control over her application-managed data,
+    including inspection, export, deletion, permissions, and shared-data visibility.
+    No creator privileges or hidden access."
+    *Checkpoint 1:* the hooks in decision 27; no permissions are requested; the
+    Together screen lists what a partner could see. There is no code path for the
+    creator. *Later:* the controls themselves, Checkpoint 2.
+14. "Do not deploy synchronization infrastructure or distribute builds without
+    authorization."
+    *Checkpoint 1:* nothing deployed or distributed.

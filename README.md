@@ -12,11 +12,11 @@ for exactly what is verified and what is not.
 
 | Path | Contents |
 |---|---|
-| `Packages/DeenBuddyKit/` | Swift package with everything that does not need UIKit: data domains, persistence, name personalization, birthday-presentation state, Together models, design tokens, navigation model, and `AppModel`. Builds and tests on macOS and Linux. |
+| `Packages/DeenBuddyKit/` | Swift package with everything that does not need UIKit: data domains, persistence, data inventory, export, and erase, name personalization, birthday-presentation state, the experience choice, excused days, Together models, design tokens, navigation model, and `AppModel`. Builds and tests on macOS and Linux. |
 | `DeenBuddy/` | SwiftUI app target: app entry, design-system views, feature screens, `Info.plist`, and the asset catalog. |
 | `DeenBuddyUITests/` | XCUITest target, including a screenshot walkthrough of the Checkpoint 1 screens. |
 | `project.yml` | XcodeGen spec. The Xcode project is generated from it and is not committed. |
-| `docs/` | Handoff, architecture, data model, UI spec, and decision log. |
+| `docs/` | Handoff, architecture, data model, UI spec, decision log, and the Linux verification logs in `docs/evidence/`. |
 
 ## Run the package tests (macOS or Linux)
 

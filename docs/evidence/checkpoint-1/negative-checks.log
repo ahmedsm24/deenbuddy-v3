@@ -2,10 +2,10 @@
 # Each step introduces a deliberate mistake into a clean clone, shows that
 # the build or the intended test rejects it, and reverts it. Output lines are
 # unedited; long test logs are filtered to failures and the summary.
-# Date (UTC): 2026-11-04 19:16:57
+# Date (UTC): 2026-11-04 19:46:14
 
 $ git rev-parse HEAD
-dbaec3272521be1285fb95c2474da9283ab3059a
+10924e10e602ec85284847c44cac6c2966dae218
 [exit 0]
 
 $ swift --version
@@ -15,7 +15,7 @@ Target: x86_64-unknown-linux-gnu
 
 ## Baseline build
 $ swift build --build-tests
-Build complete! (6.22 secs)
+Build complete! (6.39 secs)
 [exit 0]
 
 ## 1. The compiler rejects crossing the private/shared boundary
@@ -43,14 +43,14 @@ error: SwiftCompile normal x86_64 /tmp/cp1-negative/Packages/DeenBuddyKit/Tests/
 $ echo '// by Ahmed Abdul Naoman' >> DeenBuddy/Features/Settings/SettingsView.swift
 $ swift test --filter AttributionPlacementTests   (failure lines and summary only)
 /tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/AttributionPlacementTests.swift:21: error: AttributionPlacementTests.testCreatorNameIsWrittenOnlyInGiftAttribution : XCTAssertEqual failed: ("["GiftAttribution.swift", "SettingsView.swift"]") is not equal to ("["GiftAttribution.swift"]") - 
-	 Executed 4 tests, with 1 failure (0 unexpected) in 0.108 (0.108) seconds
+	 Executed 4 tests, with 1 failure (0 unexpected) in 0.007 (0.007) seconds
 [exit 1]
 
 ## 3. NetworkAccessTests rejects a networking API in app sources
 $ echo '// URLSession' >> DeenBuddy/App/RootView.swift
 $ swift test --filter NetworkAccessTests   (failure lines and summary only)
 /tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/NetworkAccessTests.swift:27: error: NetworkAccessTests.testSourcesUseNoNetworkingAPIs : XCTAssertEqual failed: ("["RootView.swift: URLSession"]") is not equal to ("[]") - 
-	 Executed 1 test, with 1 failure (0 unexpected) in 0.016 (0.016) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.017 (0.017) seconds
 [exit 1]
 
 ## 4. AssetCatalogTests rejects an image file that the slot's Contents.json does not reference
@@ -60,11 +60,46 @@ $ swift test --filter AssetCatalogTests   (failure lines and summary only)
 	 Executed 8 tests, with 1 failure (0 unexpected) in 0.003 (0.003) seconds
 [exit 1]
 
+## 5. DataControlTests rejects a record type missing from the registry
+$ sed -i '/        entry(ExcusalLog.self),/d' Sources/DeenBuddyKit/Data/DataControl.swift
+$ swift test --filter DataControlTests   (failure lines and summary only)
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/DataControlTests.swift:59: error: DataControlTests.testInventoryListsEveryFileIncludingUnrecognizedOnes : XCTAssertEqual failed: ("["Private/notes.txt", "Private/tracking.excusals.json", "Shared/unknown.json", "loose.bin"]") is not equal to ("["Private/notes.txt", "Shared/unknown.json", "loose.bin"]") - 
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/DataControlTests.swift:61: error: DataControlTests.testInventoryListsEveryFileIncludingUnrecognizedOnes : XCTAssertEqual failed: ("nil") is not equal to ("Optional("ExcusalLog")") - 
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/DataControlTests.swift:34: error: DataControlTests.testRegistryListsEveryRecordTypeInTheSources : XCTAssertEqual failed: ("["NamePreference", "ExperiencePreference", "TogetherLedger", "BirthdayPresentationRecord"]") is not equal to ("["TogetherLedger", "BirthdayPresentationRecord", "ExperiencePreference", "NamePreference", "ExcusalLog"]") - 
+	 Executed 5 tests, with 3 failures (0 unexpected) in 0.037 (0.037) seconds
+[exit 1]
+
+## 6. ExcusalTests rejects a prayer excusal that produces a partner notice
+$ sed -i 's|guard case let .sharedHabit(habitID) = scope else { return nil }|let habitID = id|' Sources/DeenBuddyKit/Domain/Excusals/Excusal.swift
+$ swift test --filter ExcusalTests   (failure lines and summary only)
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/ExcusalTests.swift:35: error: ExcusalTests.testPauseNoticeCarriesOnlyTheAllowListedFields : XCTAssertEqual failed: ("C884BFBD-A978-4B38-A924-B6385EA87321") is not equal to ("5AC822BF-0A4B-4CC0-88BF-FD9C624B192C") - 
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/ExcusalTests.swift:24: error: ExcusalTests.testPrayerExcusalsNeverProduceAPartnerNotice : XCTAssertNil failed: "HabitPauseNotice(id: 082844B6-16E9-44F5-B02C-E70CEAC0464A, habitID: 082844B6-16E9-44F5-B02C-E70CEAC0464A, participant: DeenBuddyKit.ParticipantID(rawValue: 2879552A-2EA3-4A49-8DB0-51E6DE233F3C), firstDay: 2026-11-04, lastDay: 2026-11-10, version: 1)" - 
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/ExcusalTests.swift:64: error: ExcusalTests.testPrivateReasonNeverAppearsInSharedFilesOrOutboundBytes : XCTAssertEqual failed: ("2") is not equal to ("1") - only the shared-habit pause produces a notice
+	 Executed 7 tests, with 3 failures (0 unexpected) in 0.008 (0.008) seconds
+[exit 1]
+
+## 7. DataControlTests rejects storage that bypasses the data stack
+$ echo '// @AppStorage("example") var example = false' >> DeenBuddy/Features/Settings/SettingsView.swift
+$ swift test --filter DataControlTests   (failure lines and summary only)
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/DataControlTests.swift:131: error: DataControlTests.testAllPersistentDataGoesThroughTheDataStack : XCTAssertEqual failed: ("["SettingsView.swift: @AppStorage"]") is not equal to ("[]") - 
+	 Executed 5 tests, with 1 failure (0 unexpected) in 0.033 (0.033) seconds
+[exit 1]
+
+## 8. AppModelTests rejects an erase that would show the attribution again
+$ sed -i 's|        if !isBirthdayPresentationPending {|        if isBirthdayPresentationPending {|' Sources/DeenBuddyKit/App/AppModel.swift
+$ swift test --filter AppModelTests   (failure lines and summary only)
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/BirthdayPresentationTests.swift:148: error: AppModelTests.testErasingAllDataNeverBringsTheAttributionBack : XCTAssertEqual failed: ("[]") is not equal to ("["Private/onboarding.birthday-presentation.json"]") - 
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/BirthdayPresentationTests.swift:149: error: AppModelTests.testErasingAllDataNeverBringsTheAttributionBack : XCTAssertEqual failed: ("nil") is not equal to ("Optional(DeenBuddyKit.BirthdayPresentationRecord(outcome: DeenBuddyKit.BirthdayPresentationOutcome.skipped, completedAt: 2026-11-04 18:00:00 +0000))") - the presentation is recorded exactly as it was
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/BirthdayPresentationTests.swift:155: error: AppModelTests.testErasingAllDataNeverBringsTheAttributionBack : XCTAssertFalse failed - 
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/BirthdayPresentationTests.swift:168: error: AppModelTests.testErasingBeforeThePresentationRanLeavesItPending : XCTAssertTrue failed - 
+	 Executed 8 tests, with 4 failures (0 unexpected) in 0.113 (0.113) seconds
+[exit 1]
+
 ## After reverting every change
 $ git status --porcelain   (empty output means nothing is left over)
 [exit 0]
 
 $ swift test --filter DeenBuddyKitTests   (failure lines and summary only)
-	 Executed 79 tests, with 0 failures (0 unexpected) in 0.573 (0.573) seconds
+	 Executed 95 tests, with 0 failures (0 unexpected) in 0.509 (0.509) seconds
 [exit 0]
 
