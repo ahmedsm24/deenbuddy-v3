@@ -48,7 +48,7 @@ struct SettingsView: View {
 
             Section {
                 Label {
-                    Text("No account and no tracking. Deen Buddy keeps what you choose on this iPhone and doesn't send anything over the internet.")
+                    Text("No account, no ads, and no analytics. Deen Buddy keeps what you choose on this iPhone and doesn't send anything over the internet.")
                         .font(.subheadline)
                         .foregroundStyle(DBColor.textPrimary)
                 } icon: {
