@@ -1,0 +1,16 @@
+# Generated from project.yml by XcodeGen; never edit or commit it.
+DeenBuddy.xcodeproj/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Xcode
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult/
+build/
+
+.DS_Store
