@@ -30,8 +30,10 @@ under review by the commit hashes below rather than by repository name.
 
 ## 2. Branch
 
-`cursor/checkpoint-1-native-foundation-7d18`, branched from `main` at `d14dce7`. It is
-proposed for `main` in a pull request, which is not merged.
+`cursor/checkpoint-1-native-foundation-7d18`, branched from `main` at `d14dce7`, and
+not merged. No pull request exists yet: the project's hosting does not accept pull
+requests until it has a permanent repository, so review the branch directly
+(`git diff d14dce7 <branch head>`).
 
 ## 3. Source version
 
