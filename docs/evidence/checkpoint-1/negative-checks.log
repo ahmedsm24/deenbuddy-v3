@@ -1,0 +1,70 @@
+# Deen Buddy Checkpoint 1: negative checks
+# Each step introduces a deliberate mistake into a clean clone, shows that
+# the build or the intended test rejects it, and reverts it. Output lines are
+# unedited; long test logs are filtered to failures and the summary.
+# Date (UTC): 2026-11-04 19:16:57
+
+$ git rev-parse HEAD
+dbaec3272521be1285fb95c2474da9283ab3059a
+[exit 0]
+
+$ swift --version
+Swift version 6.4.2 (swift-6.4.2-RELEASE)
+Target: x86_64-unknown-linux-gnu
+[exit 0]
+
+## Baseline build
+$ swift build --build-tests
+Build complete! (6.22 secs)
+[exit 0]
+
+## 1. The compiler rejects crossing the private/shared boundary
+$ cat Tests/DeenBuddyKitTests/DomainBoundaryProbe.swift
+import DeenBuddyKit
+
+func crossesTheDomainBoundary(stack: LocalDataStack, ledger: TogetherLedger) throws {
+    try stack.sharedStore.save(NamePreference.initial)
+    try stack.privateStore.save(ledger)
+    _ = try SharedOutbound.encode(NamePreference.initial)
+}
+
+$ swift build --build-tests   (error lines only)
+error: Build failed
+  |                            `- error: instance method 'save(_:savedAt:)' requires the types 'PrivateDomain' and 'SharedDomain' be equivalent
+  |                           `- error: instance method 'save(_:savedAt:)' requires the types 'SharedDomain' and 'PrivateDomain' be equivalent
+  |                            `- error: static method 'encode(_:preparedAt:)' requires that 'NamePreference' conform to 'SharedRecord'
+error: SwiftCompile normal x86_64 /tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/DomainBoundaryProbe.swift failed with a nonzero exit code. Command line:     cd /tmp/cp1-negative/Packages
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/DomainBoundaryProbe.swift:4:27: error: instance method 'save(_:savedAt:)' requires the types 'SharedDomain' and 'PrivateDomain' be equivalent
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/DomainBoundaryProbe.swift:5:28: error: instance method 'save(_:savedAt:)' requires the types 'PrivateDomain' and 'SharedDomain' be equivalent
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/DomainBoundaryProbe.swift:6:28: error: static method 'encode(_:preparedAt:)' requires that 'NamePreference' conform to 'SharedRecord'
+[exit 1]
+
+## 2. AttributionPlacementTests rejects the creator's name outside GiftAttribution.swift
+$ echo '// by Ahmed Abdul Naoman' >> DeenBuddy/Features/Settings/SettingsView.swift
+$ swift test --filter AttributionPlacementTests   (failure lines and summary only)
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/AttributionPlacementTests.swift:21: error: AttributionPlacementTests.testCreatorNameIsWrittenOnlyInGiftAttribution : XCTAssertEqual failed: ("["GiftAttribution.swift", "SettingsView.swift"]") is not equal to ("["GiftAttribution.swift"]") - 
+	 Executed 4 tests, with 1 failure (0 unexpected) in 0.108 (0.108) seconds
+[exit 1]
+
+## 3. NetworkAccessTests rejects a networking API in app sources
+$ echo '// URLSession' >> DeenBuddy/App/RootView.swift
+$ swift test --filter NetworkAccessTests   (failure lines and summary only)
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/NetworkAccessTests.swift:27: error: NetworkAccessTests.testSourcesUseNoNetworkingAPIs : XCTAssertEqual failed: ("["RootView.swift: URLSession"]") is not equal to ("[]") - 
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.016 (0.016) seconds
+[exit 1]
+
+## 4. AssetCatalogTests rejects an image file that the slot's Contents.json does not reference
+$ touch DeenBuddy/Resources/Assets.xcassets/Artwork/HomeHero.imageset/stray.png
+$ swift test --filter AssetCatalogTests   (failure lines and summary only)
+/tmp/cp1-negative/Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/AssetCatalogTests.swift:44: error: AssetCatalogTests.testImageSetsContainOnlyReferencedFiles : XCTAssertEqual failed: ("["stray.png"]") is not equal to ("[]") - HomeHero
+	 Executed 8 tests, with 1 failure (0 unexpected) in 0.003 (0.003) seconds
+[exit 1]
+
+## After reverting every change
+$ git status --porcelain   (empty output means nothing is left over)
+[exit 0]
+
+$ swift test --filter DeenBuddyKitTests   (failure lines and summary only)
+	 Executed 79 tests, with 0 failures (0 unexpected) in 0.573 (0.573) seconds
+[exit 0]
+
