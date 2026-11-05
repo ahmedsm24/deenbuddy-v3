@@ -363,8 +363,9 @@ Test Suite 'All tests' failed at 2026-11-05 13:40:06.167.
 ** TEST FAILED **
 [exit 65]
 
-The same test failed again when run alone (-only-testing, test-without-building). With a wait for Home before the Settings tap it passed:
-it tapped Settings during the 0.6-second cross-fade from the introduction. Fix (separate commit): wait for Home and for each sheet before tapping.
+The same test failed again when run alone (-only-testing, test-without-building). In the failing run the Settings tap came about
+2 seconds after Skip (Skip synthesized at t = 13.07 s, Settings at t = 15.08 s) and no sheet opened; the cause was not established.
+With a wait for Home plus 0.8 seconds before the tap it passed. Fix (separate commit): wait for Home and for each sheet before tapping.
 $ xcodebuild ... -only-testing:DeenBuddyUITests/DeenBuddyUITests/testCustomNameFromSettingsUpdatesGreeting test
 Test Case '-[DeenBuddyUITests.DeenBuddyUITests testCustomNameFromSettingsUpdatesGreeting]' passed (30.096 seconds).
 [exit 0]

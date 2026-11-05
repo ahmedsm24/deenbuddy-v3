@@ -4,20 +4,24 @@ For the independent Checkpoint 1 review, following the handoff contract in secti
 of the V3 directive. It describes only what exists in this repository and only results
 that were actually produced.
 
-**Summary.** The logic layer, the Swift package `DeenBuddyKit`, builds with no
-warnings and passes all 95 of its tests on Linux, and eight deliberate mistakes were
-each rejected by the compiler or by the intended test. The SwiftUI app and its UI
-tests have **never been compiled, run, or screenshotted**: Checkpoint 1 was written on
-Linux with no Xcode, no iOS Simulator, and no CI that offers macOS. The artwork pack
-and the six-screen reference were not supplied. Checkpoint 1 is therefore not ready
-for visual review; the remaining work is listed under "Mac verification tasks".
+**Summary.** Checkpoint 1 was written on Linux and then finished on Ahmed's Mac
+(Xcode 27.2, iPhone 17 Simulator on iOS 27.2) on November 5, 2026. The app builds in
+Debug and Release with no compiler warnings, and all 101 scheme tests pass in the
+Simulator: the 95 package tests and 6 UI tests, two of them new accessibility tests.
+The package tests also pass on macOS and, as before, on Linux. The Mac work made one
+compile fix (package tests on macOS) and one UI-test timing fix, filled the nine
+artwork slots from the artwork pack Ahmed supplied during the run, and fixed what the
+visual and accessibility review found. Twenty Simulator screenshots are committed.
+Still open: the artwork is low resolution and three of its files were not supplied,
+there is no app icon, the six-screen reference was never supplied, VoiceOver and
+Reduce Motion were not observed, and nothing has run on a physical iPhone.
 
 ## Status labels
 
 | Label | Meaning in this document |
 |---|---|
 | VERIFIED | Executed, with the output recorded in `docs/evidence/checkpoint-1/`. |
-| IMPLEMENTED | The code exists but has not been executed where it matters. All SwiftUI code is at most IMPLEMENTED. |
+| IMPLEMENTED | The code exists but has not been executed where it matters. |
 | PARTIAL | Part of the requirement is done; the missing part is named. |
 | BLOCKED | Cannot be done without the named input or tool. |
 | NOT STARTED | No work done. |
@@ -37,33 +41,39 @@ requests until it has a permanent repository, so review the branch directly
 
 ## 3. Source version
 
-The implementation commit is **`10924e10e602ec85284847c44cac6c2966dae218`**: the last
-commit that changes code, tests, assets, or project files. All evidence below was
-produced from it. Later commits on the branch change only documentation and evidence
-logs, which this command confirms by printing nothing:
+The implementation commit is **`f0a1960`**: the last commit that changes code, tests,
+assets, or project files. The Mac evidence was produced from `dde0485` (tests) and
+`ee1bb82` (builds), the last commit that changes app code. `f0a1960` differs from
+`dde0485` only by one comment line in a UI test (`git diff dde0485 f0a1960`). Later
+commits change only documentation and evidence, which this command confirms by
+printing nothing:
 
 ```sh
-git diff --stat 10924e1 HEAD -- . ':(exclude)docs' ':(exclude)README.md'
+git diff --stat f0a1960 HEAD -- . ':(exclude)docs' ':(exclude)README.md'
 ```
+
+The Linux evidence was produced from `10924e1`, before the Mac work.
 
 ## 4. Working-tree status
 
 Clean when handed off (`git status --porcelain` printed nothing after the last
-commit). Both evidence logs start from a fresh clone of the implementation commit,
-also clean. `DeenBuddy.xcodeproj/` is generated from `project.yml` and ignored by Git,
+commit). The Linux logs start from a fresh clone of `10924e1`. The Mac runs used
+Ahmed's checkout, with `git status --porcelain -- . ':(exclude)docs'` printing nothing
+before the final runs. `DeenBuddy.xcodeproj/` is generated from `project.yml` and ignored by Git,
 as are build products and result bundles (`.gitignore`).
 
 ## 5. Files changed
 
-87 files, all new (`git diff --stat d14dce7 HEAD`).
+139 files, all new (`git diff --stat d14dce7 HEAD`).
 
 | Area | Files | Contents |
 |---|---|---|
 | Repository root | 3 | `README.md`, `.gitignore`, `project.yml` (XcodeGen spec) |
 | `Packages/DeenBuddyKit/` | 43 | `Package.swift`; 28 source files in `App/`, `Data/`, `DesignSystem/`, `Domain/`, and `Navigation/`; 14 test files |
-| `DeenBuddy/` (app target) | 33 | 18 Swift files in `App/`, `DesignSystem/`, and `Features/`; `Resources/Info.plist`; 14 asset-catalog `Contents.json` files (nine empty artwork slots, AppIcon, AccentColor, LaunchBackground, and two folder files) |
-| `DeenBuddyUITests/` | 1 | UI tests, including the screenshot walkthrough |
-| `docs/` | 7 | This file, `ARCHITECTURE.md`, `DATA_MODEL.md`, `UI_SPEC.md`, `DECISION_LOG.md`, and two evidence logs |
+| `DeenBuddy/` (app target) | 42 | 18 Swift files in `App/`, `DesignSystem/`, and `Features/`; `Resources/Info.plist`; 14 asset-catalog `Contents.json` files (nine artwork slots, AppIcon, AccentColor, LaunchBackground, and two folder files); nine artwork PNGs |
+| `DeenBuddyUITests/` | 2 | UI tests with the screenshot walkthrough; accessibility tests |
+| `Design/ArtworkPack/` | 21 | The supplied pack: 17 PNGs, the contact sheet, `manifest.json`, and `README.txt`, plus the Together crop taken from the contact sheet |
+| `docs/` | 28 | This file, `ARCHITECTURE.md`, `DATA_MODEL.md`, `UI_SPEC.md`, `DECISION_LOG.md`, three evidence logs, and 20 screenshots |
 
 Commits, oldest first:
 
@@ -77,16 +87,27 @@ Commits, oldest first:
 | `27a1c8b` | Approved decisions: excused days and pauses, the five experiences' shared model, data inventory, export, and erase; the Debug replay of the introduction removed |
 | `b970653` | Settings privacy text changed to "No account, no ads, and no analytics" |
 | `10924e1` | Home's privacy footnote changed to match |
-| later | Documentation and evidence logs only |
+| `0ae3069`, `f401003` | Documentation and Linux evidence only |
+| `fec8fe6` | **Mac compile fix:** the package tests qualify `RGBColor` as `DeenBuddyKit.RGBColor`; on macOS XCTest also imports QuickDraw's `RGBColor`, so `AssetCatalogTests.swift:79` was ambiguous |
+| `679a4e5` | **Mac test fix:** the custom-name UI test waits for Home and for each sheet; its Settings tap, about two seconds after Skip, had opened nothing (known defect 8) |
+| `9f650f1` | The supplied artwork pack under `Design/ArtworkPack/` and one image in each of the nine slots |
+| `28dd5c1` | Per-slot crop focus; taller Together art on Home; content softened under Home's status bar |
+| `b2b6569` | Gift page centered vertically; disabled primary buttons as a soft plum tint instead of grey |
+| `1bc82ef` | Quran, Duas, and Silver's Corner added to the screenshot walkthrough |
+| `eee060c` | Accessibility fixes: prayer chips reflow at large text sizes, icon buttons grow with text, Settings footer contrast, page dots announced by the primary button |
+| `ee1bb82`, `dde0485` | Accessibility UI tests |
+| `f0a1960` | A UI-test comment reworded (no behavior change) |
+| later | Documentation, Mac evidence log, and screenshots only |
 
 ## 6. Dependency changes
 
 None. There are no third-party packages and no `Package.resolved`. The sources import
 only SwiftUI, UIKit, Foundation, Observation, `os`, and XCTest.
 
-Tools: a Swift 6.0 or newer toolchain for the package (VERIFIED with 6.4.2 on Linux),
-Xcode 16 or newer for the app (not tried), and XcodeGen to generate the Xcode project
-(VERIFIED with 2.46.0 on Linux).
+Tools: a Swift 6.0 or newer toolchain for the package (VERIFIED with 6.4.2 on Linux
+and with Xcode 27.2's toolchain on macOS), Xcode 16 or newer for the app (VERIFIED with
+Xcode 27.2 only), and XcodeGen to generate the Xcode project (VERIFIED with 2.46.0 on
+Linux and 2.45.4 from Homebrew on macOS).
 
 ## 7 to 10. Build and test commands and results
 
@@ -139,9 +160,21 @@ reverted the 95 tests passed again.
 Both logs were produced by throwaway shell scripts, not kept in the repository, that
 ran exactly the commands shown in the logs.
 
-### On a Mac: NOT RUN
+### On a Mac: VERIFIED
 
-No Mac was available. The commands are under "Mac verification tasks".
+macOS 26.6.2 on Apple Silicon, Xcode 27.2 (27B52), XcodeGen 2.45.4, the iPhone 17
+simulator on iOS 27.2 (`1C58A5DA-B988-4889-A768-D687AC9A4252`; there are two iOS 27.2
+runtime groups, so the destination uses the id). The output is in
+`docs/evidence/checkpoint-1/mac-verification.log`.
+
+| Command | Result |
+|---|---|
+| `xcodegen generate` | `Created project`, exit 0 |
+| `xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -destination 'platform=iOS Simulator,id=<iPhone 17>' -derivedDataPath build/DerivedDataDebug build` | `BUILD SUCCEEDED` on the first try at `f401003` and again from clean at `ee1bb82`. No compiler errors or warnings; the only warning line is Xcode's "Metadata extraction skipped, no AppIntents.framework dependency found". |
+| `cd Packages/DeenBuddyKit && swift test` | At `f401003`: build failed, `'RGBColor' is ambiguous` (fixed in `fec8fe6`). At `ee1bb82`: 95 tests, 0 failures. |
+| `xcodebuild ... -resultBundlePath build/Checkpoint1.xcresult test` | At `fec8fe6`: 95 package tests passed, 3 of 4 UI tests passed; `testCustomNameFromSettingsUpdatesGreeting` failed (fixed in `679a4e5`). At `dde0485`: **101 tests, 0 failures**: 95 package tests in the Simulator (which also compiles the iOS file-protection code) and 6 UI tests. |
+| `xcrun xcresulttool export attachments --path build/Checkpoint1.xcresult --output-path build/screenshots` | Exit 0. Files are exported under UUID names; `manifest.json` maps them to the attachment names, which is how they were renamed. |
+| `xcodebuild ... -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData build` | `BUILD SUCCEEDED`, no compiler warnings. `strings` on the Release binary finds neither `DeenBuddyStorageNamespace` nor `DeenBuddyShowAssetSlots`; the Debug build's `DeenBuddy.debug.dylib` contains both. |
 
 There is no CI. Origin's CI documentation describes Linux container jobs and does not
 mention macOS runners or Xcode, so it could not build the app (decision 23 in
@@ -149,13 +182,41 @@ mention macOS runners or Xcode, so it could not build the app (decision 23 in
 
 ## 11. Simulator screenshots
 
-None. BLOCKED: no Xcode or simulator was available.
+VERIFIED. Twenty PNGs, 1206 by 2622 pixels, from the final result bundle (`dde0485`),
+in `docs/evidence/checkpoint-1/screenshots/`. Each was checked to show its screen.
 
-`testCaptureCheckpointScreenshots` in `DeenBuddyUITests` walks through the app and
-attaches 13 screenshots to the test result: `01-birthday-gift`, `02-birthday-welcome`,
-`03-birthday-name`, `04-home`, `05-home-scrolled`, `06-all-features-menu`,
-`07-settings`, `08-my-name`, `09-together`, `10-together-invite-info`,
-`11-together-example`, `12-together-sharing-boundary`, and `13-prayer-coming-soon`.
+- `testCaptureCheckpointScreenshots`: `01-birthday-gift`, `02-birthday-welcome`,
+  `03-birthday-name`, `04-home`, `05-home-scrolled`, `06-all-features-menu`,
+  `07-settings`, `08-my-name`, `09-together`, `10-together-invite-info`,
+  `11-together-example`, `12-together-sharing-boundary`, `13-prayer-coming-soon`, and,
+  added on the Mac to show the artwork, `14-quran-coming-soon`, `15-duas-coming-soon`,
+  and `16-silvers-corner-coming-soon`.
+- `testHomeAtTheLargestAccessibilityTextSize` (Accessibility XXXL):
+  `17a-largest-text-birthday-gift`, `17b-largest-text-birthday-name`,
+  `18-largest-text-home`, and `19-largest-text-home-spaces`.
+
+### Visual review (section 4.4)
+
+The gift, welcome, and name pages, Home, Together, Settings, and My Name were
+screenshotted, compared with section 4.3, the Figma cover, and the artwork pack,
+corrected, and screenshotted again over three rounds (placeholders, then artwork, then
+fixes). What changed:
+
+- The nine slots now show the pack's art instead of gradients.
+- The Together hearts were cut off at the top (Together tab) and almost entirely
+  (Home's 120-point card), and the Quran header showed only blank parchment; each slot
+  now has a crop focus, and Home's Together art is 160 points tall.
+- Scrolled Home content ran into the status bar ("Your spaces" over the clock); it now
+  fades under it (iOS 26 and later).
+- Disabled Save and Begin were a muddy grey-plum with grey text; they are now a faint
+  plum tint with plum text.
+- The gift page sat high with a large empty band below; it is now centered.
+
+Judged fine and left alone: the greeting card overlapping the hero, the gold outlines,
+and the Liquid Glass tab bar, sheets, and toolbar buttons, which read as soft ivory with
+this palette. Limits: the comparison could use only the Figma cover (the six-screen
+reference was never supplied), and the art looks soft up close because the source
+images are small (known defect 1).
 
 ## 12. Implemented features
 
@@ -163,40 +224,40 @@ attaches 13 screenshots to the test result: `01-birthday-gift`, `02-birthday-wel
 
 | # | Item | Status | Evidence and gaps |
 |---|---|---|---|
-| 1 | Repository foundation | PARTIAL | Package build, package tests, and project generation VERIFIED on Linux. Not shown: that the generated project builds in Xcode. |
-| 2 | Native SwiftUI application | IMPLEMENTED | 18 Swift files (views and app setup), never compiled. |
-| 3 | Navigation | IMPLEMENTED | Five tabs, the All Features menu, and Settings. The tab and feature model is VERIFIED (`ContentAndNavigationTests`); the views are not. |
-| 4 | Design system | IMPLEMENTED | Tokens and contrast VERIFIED (`DesignTokenTests`); the SwiftUI components have never been rendered. |
-| 5 | Asset catalog | IMPLEMENTED | Structure VERIFIED (`AssetCatalogTests`) and included in the generated project; never compiled by Xcode. |
-| 6 | Generated artwork integration | BLOCKED | The artwork pack was not supplied. Nine named, empty slots draw a gradient placeholder; filling a slot needs no code change. |
-| 7 | Figma-inspired component structure | PARTIAL | Only the cover image of the Figma community page was publicly viewable, and Home follows its structure (mapping in `UI_SPEC.md`). The six-screen reference was not supplied. No visual comparison has been possible. |
-| 8 | One-time birthday presentation | IMPLEMENTED | Show-once logic, the exact two-line attribution, and where it may appear are VERIFIED by package tests. The screens and the UI test `testBirthdayPresentationAppearsOnlyOnce` have never run. |
-| 9 | Name personalization | IMPLEMENTED | Model, validation, and persistence VERIFIED (`PersonalizationTests`, `AppModelTests`); the name picker and its two UI tests have never run. |
-| 10 | Home Dashboard | IMPLEMENTED | Never compiled. The greeting and Hijri date logic are VERIFIED in the package. |
-| 11 | Initial Together interface shell | IMPLEMENTED | Shared-domain models VERIFIED (`TogetherModelTests`, `ExcusalTests`); the screen has never been compiled. |
-| 12 | Test foundation | PARTIAL | The 95 package tests VERIFIED on Linux. The 4 UI tests and the scheme's test action IMPLEMENTED, never run. |
-| | Run simulator | BLOCKED | No macOS, Xcode, or simulator. |
-| | Capture screenshots | BLOCKED | Same. |
-| | Produce build evidence | PARTIAL | Linux evidence only; the app has not been built. |
+| 1 | Repository foundation | VERIFIED | Package build and tests on Linux and macOS, project generation, and Debug and Release Xcode builds. |
+| 2 | Native SwiftUI application | VERIFIED | Builds with no compiler warnings and runs in the iPhone 17 Simulator (iOS 27.2). Not yet run on a physical iPhone. |
+| 3 | Navigation | VERIFIED | The UI tests move through the tabs, the All Features menu (including Silver's Corner), Settings, My Name, and the Together invitation sheet; screenshots 04 to 16. |
+| 4 | Design system | VERIFIED | Rendered in every screenshot; tokens pinned by `DesignTokenTests`; rendered secondary text measures 4.6 to 5.0:1. The audit's contrast findings still need a person (known defect 7). |
+| 5 | Asset catalog | VERIFIED | Compiled by Xcode into the app; structure checked by `AssetCatalogTests`. The AppIcon set is empty. |
+| 6 | Generated artwork integration | PARTIAL | All nine slots show pack art, cropped by a per-slot focus (screenshots 01, 04, 09, 13 to 16). Missing: three pack files (Together is cropped from the contact sheet instead), images large enough to stay sharp, and an app icon. |
+| 7 | Figma-inspired component structure | PARTIAL | Home follows the Figma cover's structure (mapping in `UI_SPEC.md`) and was compared with it. The six-screen reference was not supplied, and the Figma page still shows only its cover. |
+| 8 | One-time birthday presentation | VERIFIED | UI tests: shown on first launch, and gone after Skip or Begin, including after relaunch. Package tests cover the exact attribution and where it may appear. No replay option exists (screenshots 06 and 07). |
+| 9 | Name personalization | VERIFIED | UI tests: the full name chosen in the introduction greets and survives relaunch; a custom name saved in Settings updates the greeting. |
+| 10 | Home Dashboard | VERIFIED | Screenshots 04, 05, 18, and 19. The Hijri date matches the official Umm al-Qura calendar. |
+| 11 | Initial Together interface shell | VERIFIED | Screenshots 09 to 12, including the sharing-boundary lines from approved decision 3. |
+| 12 | Test foundation | VERIFIED | 95 package tests on Linux, on macOS, and in the iOS Simulator; 6 UI tests, all passing through the scheme's test action. |
+| | Run simulator | VERIFIED | iPhone 17, iOS 27.2. |
+| | Capture screenshots | VERIFIED | 20 screenshots (section 11). |
+| | Produce build evidence | VERIFIED | Linux and Mac logs in `docs/evidence/checkpoint-1/`. |
 
 ### Section 21 checklist
 
 | # | Step | Status |
 |---|---|---|
 | 1 | Inspect the repository | Done: it held only the empty initial commit. |
-| 2 | Inspect available Xcode tools | Done: none available. Linux, with no `xcodebuild` and no simulator; no macOS CI. |
-| 3 | Inspect the supplied artwork ZIP | BLOCKED: not supplied. |
-| 4 | Inspect the selected Figma reference | PARTIAL: only the cover image was publicly viewable. |
+| 2 | Inspect available Xcode tools | Done: none on Linux; on the Mac, Xcode 27.2 with iOS 18.5 and 27.2 simulators. |
+| 3 | Inspect the supplied artwork ZIP | Done for what was supplied: 17 of 20 crops, inspected for size and edges (`UI_SPEC.md`). |
+| 4 | Inspect the selected Figma reference | PARTIAL: only the cover image is publicly viewable (checked again on the Mac). |
 | 5 | Determine the minimum viable native project configuration | Done: decisions 1 to 5 in `DECISION_LOG.md`. |
-| 6 | Create the SwiftUI application foundation | IMPLEMENTED |
-| 7 | Implement the one-time birthday presentation | IMPLEMENTED; its logic VERIFIED |
-| 8 | Implement the design system | IMPLEMENTED; its tokens VERIFIED |
-| 9 | Build the Home Dashboard | IMPLEMENTED |
-| 10 | Create the initial Together interface shell | IMPLEMENTED |
-| 11 | Run the application | BLOCKED |
-| 12 | Capture simulator screenshots | BLOCKED |
-| 13 | Execute available tests | VERIFIED for the package tests and negative checks; the UI tests are BLOCKED |
-| 14 | Package Checkpoint 1 evidence | PARTIAL: this file and the Linux logs, without an app build or screenshots |
+| 6 | Create the SwiftUI application foundation | VERIFIED |
+| 7 | Implement the one-time birthday presentation | VERIFIED |
+| 8 | Implement the design system | VERIFIED |
+| 9 | Build the Home Dashboard | VERIFIED |
+| 10 | Create the initial Together interface shell | VERIFIED |
+| 11 | Run the application | VERIFIED in the Simulator |
+| 12 | Capture simulator screenshots | VERIFIED |
+| 13 | Execute available tests | VERIFIED: package tests, negative checks (Linux), UI tests, and accessibility tests |
+| 14 | Package Checkpoint 1 evidence | VERIFIED: this file, the Linux and Mac logs, and the screenshots |
 
 ### Approved decisions folded into Checkpoint 1
 
@@ -208,16 +269,21 @@ to Checkpoints 2 and 3.
 |---|---|---|
 | 1. Five experiences sharing one model | `Experience` and a private `ExperiencePreference` record | VERIFIED in the package; no screen yet |
 | 3. Private excused days and pauses | A private `ExcusalLog`; a shared `HabitPauseNotice` with no field for a reason; two new data categories | VERIFIED in the package; no screen yet |
-| 4. Hijri date and Qibla | The Hijri date on Home, with its limits documented; Qibla NOT STARTED (Checkpoint 2) | Hijri formatting VERIFIED on Linux; the Home display IMPLEMENTED |
-| 8 and 13. Data protection, backup, export, deletion, and her full control | File protection per domain; backups kept; inventory, export, delete everything, and `eraseAllData()` | Package functions VERIFIED; the iOS file-protection code has never been compiled; no screen yet |
-| 12. The exact two-line attribution, shown once | Tests for the text and where it appears; the Debug replay removed; erasing data keeps the presentation recorded | VERIFIED in the package; the screen IMPLEMENTED |
+| 4. Hijri date and Qibla | The Hijri date on Home, with its limits documented; Qibla NOT STARTED (Checkpoint 2) | Hijri date VERIFIED on Home against the official Umm al-Qura table |
+| 8 and 13. Data protection, backup, export, deletion, and her full control | File protection per domain; backups kept; inventory, export, delete everything, and `eraseAllData()` | Package functions VERIFIED; the iOS file-protection code compiles and its package tests pass in the Simulator, but the protection classes need a physical iPhone; no screen yet |
+| 11. Figma structure with the supplied artwork | Pack art in all nine slots, Home on the Figma cover's structure | PARTIAL (checklist items 6 and 7) |
+| 12. The exact two-line attribution, shown once | Tests for the text and where it appears; the Debug replay removed; erasing data keeps the presentation recorded | VERIFIED in the package and by UI tests |
 
 Nothing was deployed or distributed (decision 14).
 
 ## 13. Known defects
 
-1. **No artwork.** Every image slot shows a gradient placeholder and the app icon set
-   is empty, so an installed build would have a blank icon.
+1. **Artwork is incomplete and low resolution.** The pack's crops are 154 to 281
+   pixels wide and are enlarged up to about five times on screen, so they look soft
+   up close; the Together hearts, cropped from the contact sheet, are the softest.
+   `silver_cat_awake`, `silver_cat_window`, and `together_pink_hearts` were not
+   supplied as files. The app icon set is empty, so an installed build would have a
+   blank icon.
 2. **Erasing can repeat the attribution if a second write fails.** `eraseAllData()`
    deletes everything and then records the birthday presentation again. If that
    second write fails (for example on a full disk), the next launch shows the
@@ -233,35 +299,34 @@ Nothing was deployed or distributed (decision 14).
    there is no adjustment setting, and month names are the system's ("Jumada I").
 6. **Not installable on an iPhone yet.** The bundle identifier is a placeholder and no
    signing team is set.
+7. **Contrast findings need a person.** Xcode's accessibility audit reports contrast
+   failures for secondary and body text on several screens. Measured from the
+   rendered pixels, the flagged text is 4.6 to 8.3:1, so the audit's findings are at
+   least partly wrong, but the secondary text's margin over 4.5:1 is thin.
+   `AccessibilityUITests` logs these findings without failing.
+8. **A tap soon after leaving the introduction can be lost.** In the custom-name UI
+   test, a tap on Home's Settings button about two seconds after Skip opened nothing,
+   in two separate runs. Waiting for Home to appear and then 0.8 seconds more made it
+   reliable. The cause was not established; the cross-fade itself lasts 0.6 seconds.
+9. **VoiceOver and Reduce Motion have not been observed.** The Simulator has no
+   VoiceOver, and Reduce Motion was not switched on.
 
 ## 14. Unverified assumptions
 
-1. The app and UI-test sources compile with Xcode 16 or newer against the iOS 17 SDK
-   or later. Only a syntax parse has been done.
-2. The package behaves on Apple platforms as it does on Linux. Foundation differs
-   between them (file attributes, calendars, date formatting), the package tests have
-   run only on Linux, and the iOS-only file-protection code in `DomainStore.swift` has
-   never been compiled.
-3. Files get the intended Data Protection classes. This needs checking on a physical
-   iPhone.
-4. The scheme's test action can run the package tests in the iOS Simulator, including
-   the tests that read repository files through `#filePath`. If not, `swift test` on
-   the Mac still runs them on macOS.
-5. The Hijri date reads on iOS as the Linux sample in `UI_SPEC.md` does.
-6. Built with the iOS 26 SDK or later, system bars, sheets, and controls are expected
-   to take the Liquid Glass styling, which nobody has seen with this palette. The app
-   does not set Apple's temporary opt-out key, `UIDesignRequiresCompatibility` (its
-   name and effect are not verified here); whether to set it is a visual-review
-   decision.
-7. `xcrun xcresulttool export attachments` (Xcode 16 or newer) exports the screenshot
-   attachments. If not, they can be saved from the test report in Xcode.
-8. Dynamic Type, VoiceOver labels, Reduce Motion, and 44-point targets behave as
-   described in `UI_SPEC.md`.
-9. Release builds compile out the Debug-only launch arguments. No Release build has
-   been made.
-10. The UI tests wait with fixed pauses and assume the first navigation-bar button is
-    Back; they may need adjusting on the first run.
-11. The Figma structure was inferred from its cover image alone.
+Resolved on the Mac: the sources compile with Xcode 27.2 (only that version was
+tried); the package tests pass on macOS and in the iOS Simulator, including the ones
+that read repository files through `#filePath`; the Hijri date reads as expected; the
+Liquid Glass styling was seen and kept (no opt-out key is set); `xcresulttool` exports
+the screenshots; Dynamic Type at the largest size and 44-point targets were checked;
+Release builds compile out the Debug-only arguments; and the UI tests run, after the
+fix in `679a4e5`. Still assumed:
+
+1. Files get the intended Data Protection classes. This needs a physical iPhone.
+2. VoiceOver reads the screens as described in `UI_SPEC.md`, and Reduce Motion
+   replaces the slides and the attribution's fade.
+3. The app builds with Xcode 16 to 26, as `project.yml` and the package manifest
+   allow. Only Xcode 27.2 was used.
+4. The Figma structure, inferred from its cover image alone, is what Ahmed selected.
 
 ## 15. Security implications
 
@@ -285,72 +350,67 @@ Nothing was deployed or distributed (decision 14).
   appears only in the birthday presentation. There is no account, analytics, or remote
   configuration, and no code path for the creator.
 - **Debug-only launch arguments** change the data root (for UI tests) and label
-  artwork slots. Release builds compile them out (unverified until a Release build).
+  artwork slots. Release builds compile them out (VERIFIED with `strings` on the
+  Release binary).
 - **Not written yet:** the privacy threat model and security requirements documents
   (below), which belong with pairing and sync in Checkpoint 3.
 
 ## 16. Next planned checkpoint
 
-1. Finish Checkpoint 1 on a Mac with the tasks below.
-2. Astra reviews Checkpoint 1 at the commit those tasks end on.
+1. Checkpoint 1's Mac tasks are done, except those listed as open below.
+2. Astra reviews Checkpoint 1 at the head of this branch.
 3. Then Checkpoint 2, the personal Islamic experience: NOT STARTED. It also carries the
    approved-decision work deferred to it: the five experience screens, the Privacy &
    Data Control Center, prayer excusals, and Qibla.
 
 ## Mac verification tasks
 
-For the worker with Xcode. Save each step's output in `docs/evidence/checkpoint-1/`,
-and change a status in this file only for what was actually observed. `<iPhone>` below
-stands for an available iPhone simulator running iOS 17 or later.
+Run on November 5, 2026 with Xcode 27.2 and the iPhone 17 simulator (iOS 27.2). The
+output is in `docs/evidence/checkpoint-1/mac-verification.log`.
 
-1. **Record the environment:** `git rev-parse HEAD`, `sw_vers`, `xcodebuild -version`,
-   and `xcrun simctl list devices available`.
-2. **Generate the project:** `brew install xcodegen` if needed, then `xcodegen generate`
-   from the repository root.
-3. **Debug build:**
-   `xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -destination 'platform=iOS Simulator,name=<iPhone>' build`.
-   Record every error and warning. A fix is a code change: commit it separately, list
-   it in this file, and run `swift test` again.
-4. **Package tests on macOS:** `cd Packages/DeenBuddyKit && swift test`. Expect 95
-   tests and 0 failures, as on Linux.
-5. **Scheme tests:**
-   `xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -destination 'platform=iOS Simulator,name=<iPhone>' -resultBundlePath build/Checkpoint1.xcresult test`.
-   This should run the package tests in the simulator, which also compiles the iOS
-   file-protection code, and the 4 UI tests: 99 tests and 0 failures.
-6. **Screenshots:**
-   `xcrun xcresulttool export attachments --path build/Checkpoint1.xcresult --output-path build/screenshots`.
-   Check that all 13 named screenshots exist and each shows the intended screen, then
-   commit them to `docs/evidence/checkpoint-1/screenshots/`.
-7. **Release build:**
-   `xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData build`.
-   Then confirm the Debug-only code is absent: `strings` on
-   `build/DerivedData/Build/Products/Release-iphonesimulator/DeenBuddy.app/DeenBuddy`
-   should find neither `DeenBuddyStorageNamespace` nor `DeenBuddyShowAssetSlots`.
-8. **Behavior:** the presentation appears on first launch and never again after Skip
-   or Begin, including after relaunch; nothing in the app shows it again; the chosen
-   name persists across relaunch; Settings and Home's footnote say "no ads" and "no
-   analytics", and Settings has no Developer section; the Together boundary card
-   lists "Days a shared habit is paused, never why" and "Excused days and your reasons
-   for any pause"; the Prayer screen mentions Qibla and excused days; Home's Hijri
-   date matches a published Umm al-Qura calendar for that day.
-9. **Visual review** against the Figma cover and sections 4.3 and 4.4: text contrast
-   over the placeholders, the greeting card overlapping the hero, the gold outlines,
-   how the Liquid Glass bars look with the palette, and, once artwork is in, cropping.
-10. **Accessibility:** an Accessibility Inspector audit of each screen; the largest
-    accessibility text size (Home's grid should become one column); VoiceOver through
-    the birthday presentation; Reduce Motion (cross-fades, and the attribution appears
-    without fading).
-11. **Later, on a physical iPhone once a signing team is set:** install, confirm in the
-    debugger that files in `Private/` report complete protection and files in `Shared/`
-    complete-until-first-authentication, and repeat the show-once check.
-12. **When the artwork pack arrives:** fill the nine slots in the asset catalog (no code
-    change), add the app icon, check cropping, and retake the screenshots.
+| # | Task | Status |
+|---|---|---|
+| 1 | Record the environment | VERIFIED |
+| 2 | Generate the project (`brew install xcodegen`, `xcodegen generate`) | VERIFIED |
+| 3 | Debug build | VERIFIED: no compiler errors or warnings; no app code needed fixing |
+| 4 | Package tests on macOS | VERIFIED after the compile fix in `fec8fe6`: 95 tests, 0 failures |
+| 5 | Scheme tests with a result bundle | VERIFIED after the test fix in `679a4e5`: 101 tests, 0 failures (95 package, 6 UI) |
+| 6 | Export and commit the screenshots | VERIFIED: 20 in `docs/evidence/checkpoint-1/screenshots/` |
+| 7 | Release build and `strings` check | VERIFIED |
+| 8 | Behavior | VERIFIED: show-once after Skip and after Begin, including relaunch (UI tests); no replay option and no Developer section (06, 07); the chosen name persists (UI test); "no ads" and "no analytics" in Settings and Home's footnote (07, 05); both Together boundary lines (12); Qibla and excused days on Prayer (13); the Hijri date matches Umm al-Qura |
+| 9 | Visual review | VERIFIED for the principal screens, against the Figma cover only (section 11) |
+| 10 | Accessibility | PARTIAL: Xcode's audit (the checks Accessibility Inspector runs) on seven screens, with contrast left to a person; the largest text size VERIFIED; VoiceOver and Reduce Motion NOT RUN |
+| 11 | Physical iPhone: install, file protection, show-once | BLOCKED: needs a signing team and the final bundle identifier |
+| 12 | Artwork | PARTIAL: the slots are filled and the screenshots retaken; three pack files, sharper images, and the app icon are missing |
+
+To repeat the runs (`<iPhone>` is an available iPhone simulator on iOS 17 or later; with
+two runtimes of the same version, use `id=<UDID>` instead of `name=`):
+
+```sh
+xcodegen generate
+xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -destination 'platform=iOS Simulator,name=<iPhone>' build
+(cd Packages/DeenBuddyKit && swift test)
+xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -destination 'platform=iOS Simulator,name=<iPhone>' -resultBundlePath build/Checkpoint1.xcresult test
+xcrun xcresulttool export attachments --path build/Checkpoint1.xcresult --output-path build/screenshots
+xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData build
+strings build/DerivedData/Build/Products/Release-iphonesimulator/DeenBuddy.app/DeenBuddy | grep -E 'DeenBuddyStorageNamespace|DeenBuddyShowAssetSlots'
+```
+
+The exported files have UUID names; `build/screenshots/manifest.json` maps each to its
+attachment name (`suggestedHumanReadableName`).
+
+Still to do by hand: review contrast with Accessibility Inspector, walk through the
+introduction with VoiceOver and with Reduce Motion on, and, once a signing team is
+set, the device checks in task 11.
 
 ## Needed from Ahmed
 
-- The Deen Buddy artwork pack and its contact sheet (section 4.2).
+- From the artwork pack: `silver_cat_awake.png`, `silver_cat_window.png`, and
+  `together_pink_hearts.png`, which are in its manifest but were not supplied; ideally
+  larger versions of the slot images (the pack's README suggests regenerating panels
+  at target size); and an app icon.
 - The six-screen reference, and exports of the selected Figma screens; only the
-  community page's cover image was publicly viewable.
+  community page's cover image is publicly viewable.
 - Later, to install on Hamna's iPhone: an Apple Developer team and the final bundle
   identifier.
 

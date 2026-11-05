@@ -70,12 +70,14 @@ Moments, Silver's Corner) open from Home's grid or the menu.
 |---|---|---|
 | Package unit tests (XCTest) | `Packages/DeenBuddyKit/Tests` | Linux and macOS (`swift test`), and the Xcode scheme |
 | Repository checks (asset catalog, Info.plist, attribution placement, no networking APIs, all storage through the data stack, every record type registered) | same, reading files from the repository | same |
-| UI tests (XCUITest) | `DeenBuddyUITests` | iOS Simulator only |
+| UI tests (XCUITest): flows, the screenshot walkthrough, and accessibility checks | `DeenBuddyUITests` | iOS Simulator only |
 
 `docs/evidence/checkpoint-1/` holds the Linux runs: `linux-verification.log` (clean
 clone, package build and tests, project generation, syntax parse of the app sources)
 and `negative-checks.log` (deliberate mistakes that the compiler or the intended test
-must reject).
+must reject). It also holds the Mac run, `mac-verification.log` (Xcode builds, the
+package tests on macOS and in the Simulator, UI and accessibility tests, the Release
+check), and the Simulator screenshots in `screenshots/`.
 
 ## Differences from the section 15 layout
 
