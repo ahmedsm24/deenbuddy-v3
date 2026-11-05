@@ -5,8 +5,8 @@ personal relationship with her deen and, only if she chooses, to grow alongside 
 partner through shared habits and streaks.
 
 **Status: Checkpoint 1 (native foundation and visual identity), awaiting review.**
-The app target has not yet been compiled or run; see [`docs/HANDOFF.md`](docs/HANDOFF.md)
-for exactly what is verified and what is not.
+The app builds with Xcode 27.2 and its tests pass in the iOS 27.2 Simulator; see
+[`docs/HANDOFF.md`](docs/HANDOFF.md) for exactly what is verified and what is not.
 
 ## Repository layout
 
@@ -16,7 +16,8 @@ for exactly what is verified and what is not.
 | `DeenBuddy/` | SwiftUI app target: app entry, design-system views, feature screens, `Info.plist`, and the asset catalog. |
 | `DeenBuddyUITests/` | XCUITest target, including a screenshot walkthrough of the Checkpoint 1 screens. |
 | `project.yml` | XcodeGen spec. The Xcode project is generated from it and is not committed. |
-| `docs/` | Handoff, architecture, data model, UI spec, decision log, and the Linux verification logs in `docs/evidence/`. |
+| `Design/ArtworkPack/` | The supplied Deen Buddy artwork pack, kept as delivered (not bundled with the app). |
+| `docs/` | Handoff, architecture, data model, UI spec, decision log, and the Linux and Mac verification logs and screenshots in `docs/evidence/`. |
 
 ## Run the package tests (macOS or Linux)
 
@@ -27,7 +28,7 @@ cd Packages/DeenBuddyKit
 swift test
 ```
 
-## Build and run the app (macOS with Xcode 16 or newer)
+## Build and run the app (macOS with Xcode 16 or newer; verified with Xcode 27.2)
 
 ```sh
 brew install xcodegen
@@ -47,7 +48,7 @@ Debug builds accept two launch arguments:
 
 ## Artwork
 
-The Deen Buddy artwork pack has not been added yet. Each image slot in
-`DeenBuddy/Resources/Assets.xcassets/Artwork/` is empty and the app draws a soft
-gradient in its place. Drag an image onto a slot in Xcode's asset editor to fill it;
-no code changes are needed. The slot list is in `docs/UI_SPEC.md`.
+Each of the nine image slots in `DeenBuddy/Resources/Assets.xcassets/Artwork/` holds one
+image from the supplied pack in `Design/ArtworkPack/`; an empty slot would draw a soft
+gradient instead. Replacing a slot's image needs no code change. The slot list, and
+which pack image fills each slot, is in `docs/UI_SPEC.md`.

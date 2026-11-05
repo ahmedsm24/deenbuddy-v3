@@ -1,9 +1,10 @@
 # UI spec (Checkpoint 1)
 
-Every screen below is implemented in SwiftUI but has **not been compiled or rendered
-yet**: Checkpoint 1 was written on Linux without Xcode, so nothing here has been
-compared visually with the references (section 4.4). The Mac tasks in `HANDOFF.md`
-cover that.
+Every screen below has been built with Xcode 27.2, rendered in the iPhone 17 Simulator
+(iOS 27.2), and screenshotted; the screenshots are in
+`docs/evidence/checkpoint-1/screenshots/`. The principal screens went through the
+section 4.4 loop against the palette, the Figma cover, and the artwork pack (see
+`HANDOFF.md`). Nobody has yet seen them on a physical iPhone.
 
 ## References
 
@@ -13,7 +14,12 @@ cover that.
   left, a location pill at the top right, five prayer chips with the current prayer
   outlined in gold, a "today's worship flow" timeline, a quote card, a four-tile
   quick-access grid (Tesbih, Quran, Qibla, Calendar), and a verse-of-the-day card.
-- **Six-screen reference and the artwork pack with its contact sheet**: not supplied.
+- **Six-screen reference**: not supplied. The Figma page still shows only its cover publicly.
+- **Deen Buddy artwork pack** (supplied November 5): 17 of the 20 crops named in its
+  manifest, the contact sheet, `manifest.json`, and `README.txt`, kept in
+  `Design/ArtworkPack/`. The crops are small, about 160 to 280 pixels wide, because they
+  were cut from a 1536 by 1024 collage; the pack's README says so and suggests
+  regenerating panels at target size for large backgrounds.
 
 ## Home compared with the Figma cover
 
@@ -87,48 +93,66 @@ cover that.
 - **Shape**: corner radii 28 (hero), 22 (cards), 18 (tiles), 16 (chips); an Islamic arch
   frames the gift artwork.
 - Light appearance only (`UIUserInterfaceStyle` is `Light`); portrait iPhone only.
-- **System chrome**: built with the iOS 26 SDK or later, the tab bar, navigation bars,
-  sheets, and standard controls are expected to take the system's Liquid Glass
-  styling. The app does not opt out, and nobody has seen that styling next to this
-  palette yet.
+- **System chrome**: built with the iOS 27.2 SDK, the tab bar is a floating Liquid
+  Glass capsule and sheets, toolbar buttons, and the back button take the glass
+  styling; with the light palette they read as soft ivory. The app does not opt out.
+  Home softens content scrolling under the status bar (`scrollEdgeEffectStyle`, iOS 26
+  and later).
 - **Dates**: for example "Wednesday, November 4 · 24 Jumada I 1448 AH". The Hijri part
   comes from Foundation's Umm al-Qura calendar, which can differ by a day from local
   moon sighting, and its English month names are the system's ("Jumada I", not
-  "Jumada al-Awwal"). The sample was produced on Linux; iOS may spell months differently.
+  "Jumada al-Awwal"). On iOS 27.2 Home showed "Thursday, November 5 · 25 Jumada I 1448
+  AH", which matches the official Umm al-Qura table.
 
 ## Artwork slots
 
 All in `DeenBuddy/Resources/Assets.xcassets/Artwork/`, which provides the `Artwork/`
-namespace. All are empty.
+namespace. Each holds one image from `Design/ArtworkPack/`.
 
-| Slot | Used by | Expected pack section |
-|---|---|---|
-| `BirthdayHero` | Gift page | Home, or a dedicated birthday piece |
-| `HomeHero` | Home hero; fallback for `BirthdayHero` | Home |
-| `PrayerHeader` | Prayer screen | Prayer |
-| `QuranHeader` | Quran screen | Quran |
-| `DuasHeader` | Duas screen | Duas |
-| `NightModeBackdrop` | Not used yet | Night Mode |
-| `SilversCornerHeader` | Silver's Corner screen | Silver's Corner |
-| `MessagesHeader` | For You and Moments screens | Messages |
-| `TogetherHero` | Together header and Home's Together card | Together |
+| Slot | Used by | Pack image | Pixels | Focus when cropped |
+|---|---|---|---|---|
+| `BirthdayHero` | Gift page | `home_mosque_balcony` | 251 × 353 | Center |
+| `HomeHero` | Home hero; fallback for `BirthdayHero` | `home_mosque_sunrise` | 253 × 353 | Center |
+| `PrayerHeader` | Prayer screen | `prayer_mosque_lantern` | 256 × 353 | Center |
+| `QuranHeader` | Quran screen | `quran_arch_gold` | 253 × 342 | Top, to keep the arch |
+| `DuasHeader` | Duas screen | `duas_lavender_mosque` | 256 × 342 | Center |
+| `NightModeBackdrop` | Not used yet | `night_mosque_waterfront` | 259 × 342 | Center |
+| `SilversCornerHeader` | Silver's Corner screen | `silver_cat_sleeping` | 166 × 308 | Center |
+| `MessagesHeader` | For You and Moments screens | `messages_lavender_flower`, cropped from x = 24 to remove a strip of the neighbouring panel | 187 × 308 | Center |
+| `TogetherHero` | Together header and Home's Together card | `together_pink_hearts`, cropped from the contact sheet because the file was not supplied | 154 × 244 | 40% from the top, to keep the hearts |
 
-An empty slot draws a blush, peach, and lavender gradient with a gold sparkle. In Debug
-builds, launch with `-DeenBuddyShowAssetSlots YES` to label each placeholder with its
-slot name.
 Artwork is drawn aspect-fill into fixed frames and clipped, so it is never stretched;
-cropping must be checked once the real images are in.
+`ArtworkSlot.focus` decides which part stays in view. Every image is enlarged on
+screen (the Home hero about five times on a 3x display), so the art looks soft up
+close; larger source images would fix that without code changes. An empty slot draws
+a blush, peach, and lavender gradient with a gold sparkle; in Debug builds,
+`-DeenBuddyShowAssetSlots YES` labels each placeholder with its slot name.
 
-## Accessibility (implemented, not verified)
+## Accessibility
 
-- Dynamic Type throughout; Home's grid becomes one column at accessibility sizes.
+Observed in the Simulator (`AccessibilityUITests`, screenshots 17a to 19):
+
+- Dynamic Type throughout. At Accessibility XXXL, Home's "Your spaces" grid is one
+  column, the prayer chips use two columns with whole names (three at XX and XXX
+  Large), the "Times coming soon" tag moves under its heading, the circular menu and
+  Settings buttons grow with the text, and the name preview shows the whole greeting.
+- Xcode's accessibility audit passes on the gift, welcome, and name pages, Home,
+  Settings, My Name, and Together, apart from contrast findings and the triaged
+  findings listed in the test. The rendered secondary text measures 4.6 to 5.0:1;
+  the contrast findings need a person with Accessibility Inspector.
+
+Implemented but not observed (the Simulator has no VoiceOver, and Reduce Motion was
+not switched on):
+
 - VoiceOver: artwork is hidden; screen titles are headers; the prayer strip,
   completion marks, and weekly row have spoken summaries; Skip explains that the
-  introduction won't appear again.
+  introduction won't appear again; the introduction's primary button announces
+  "Page n of 3" and the page dots are hidden.
 - Reduce Motion: page slides become cross-fades, and the attribution appears without
   its fade.
-- Buttons are at least 44 points tall.
-- Completion is shown by shape (filled check or empty ring), not by color alone.
+
+Also: buttons are at least 44 points tall, and completion is shown by shape (filled
+check or empty ring), not by color alone.
 
 ## Accessibility identifiers
 

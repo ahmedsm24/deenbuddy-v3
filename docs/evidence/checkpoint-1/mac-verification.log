@@ -1,0 +1,491 @@
+# Checkpoint 1 Mac verification log
+# Each command is shown after '$ ' followed by its unedited output.
+
+## 1. Environment
+$ git rev-parse HEAD
+f401003402f86e9cc9612f1999ed8942d54612d6
+[exit 0]
+$ git status --porcelain
+?? docs/evidence/checkpoint-1/mac-verification.log
+[exit 0]
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+[exit 0]
+$ uname -m
+arm64
+[exit 0]
+$ xcodebuild -version
+Xcode 27.2
+Build version 27B52
+[exit 0]
+$ swift --version
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+Target: arm64-apple-macosx26.0
+[exit 0]
+$ xcodegen --version
+Version: 2.45.4
+[exit 0]
+$ xcrun simctl list devices available
+== Devices ==
+-- iOS 18.5 --
+    iPhone 16 Pro (EFD63CD3-43F3-4267-B224-4FB47C062422) (Shutdown) 
+    iPhone 16 Pro Max (EE50715B-A9C3-4ADE-84B2-C07B22E7D48D) (Shutdown) 
+    iPhone 16e (D834B64B-F963-417C-9884-DB21DF239302) (Shutdown) 
+    iPhone 16 (187715FF-C6F9-4C2B-A227-EE31DE084F85) (Shutdown) 
+    iPhone 16 Plus (DB2AAAAD-629B-4995-828D-F9D2DDCDE2F5) (Shutdown) 
+    iPad Pro 11-inch (M4) (6F62A16B-DBCD-4418-8530-6A2D03A6C5CD) (Shutdown) 
+    iPad Pro 13-inch (M4) (A5516923-1BAB-46BF-9FF5-500944D2D5CB) (Shutdown) 
+    iPad mini (A17 Pro) (148862E7-2029-4DD1-9B3B-33C9CC922149) (Shutdown) 
+    iPad (A16) (98201EAD-2471-4176-8E9F-52ED2A3C6BC2) (Shutdown) 
+    iPad Air 13-inch (M3) (8D4AA8D4-76CA-40AA-8DCB-2002A31D7ECB) (Shutdown) 
+    iPad Air 11-inch (M3) (DFE741E3-E6DF-462E-ADAF-12CB92FD7ABC) (Shutdown) 
+-- iOS 27.2 --
+    iPhone 18 Pro (0DB46FBB-A8C2-4190-8FC0-58C5DCD8CB51) (Shutdown) 
+    iPhone 18 Pro Max (DCEF99EE-938C-4B84-9CB9-27DA8AB81653) (Shutdown) 
+    iPhone 17e (F5550C35-468C-44BC-B1C7-B1B666B0FEE9) (Shutdown) 
+    iPhone Air (9AA754BE-1749-42FD-A24A-EBB47AEB925C) (Shutdown) 
+    iPhone 17 (1C58A5DA-B988-4889-A768-D687AC9A4252) (Shutdown) 
+    iPad mini (A20 Pro) (47999A39-960D-4083-B447-6B15B3AC0F71) (Shutdown) 
+    iPad Pro 13-inch (M5) (3B589ED9-F60B-42C0-9B39-C140C7C30D98) (Shutdown) 
+    iPad Pro 11-inch (M5) (A176F7C6-DBFE-4E33-B3EE-A03378E70510) (Shutdown) 
+    iPad Air 13-inch (M4) (9D797484-1347-4F33-A966-4F4EB5C55BE1) (Shutdown) 
+    iPad Air 11-inch (M4) (A7D8B150-D833-4D66-AF5E-CCA5A6743408) (Shutdown) 
+    iPad (A16) (87286C67-76D6-4F2A-846F-099D30CD9A34) (Shutdown) 
+-- iOS 27.2 --
+    iPhone Duo (A5C05D97-9B26-4BFA-96ED-550EC0C248DD) (Shutdown) 
+-- watchOS 27.2 --
+    Apple Watch Series 12 (46mm) (384CACFD-E50A-4AAE-B059-3C659604248A) (Shutdown) 
+    Apple Watch Series 12 (42mm) (208E4CDB-302F-44D4-961F-1D30697ABA93) (Shutdown) 
+    Apple Watch Ultra 4 (49mm) (D1DE9112-B33D-4A45-B2E5-FD073011899D) (Shutdown) 
+    Apple Watch SE 3 (44mm) (0E0C48C0-94D2-4052-8574-2E845776F15A) (Shutdown) 
+    Apple Watch SE 3 (40mm) (E9A73CCB-7A03-487E-99F8-6907AB30A1AE) (Shutdown) 
+[exit 0]
+
+## 2. Generate the project
+$ xcodegen generate
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/ahmed/deen-buddy/DeenBuddy.xcodeproj
+[exit 0]
+
+## 3. Debug build (iPhone 17 simulator, iOS 27.2; at f401003)
+$ xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -destination 'platform=iOS Simulator,id=1C58A5DA-B988-4889-A768-D687AC9A4252' -derivedDataPath build/DerivedDataDebug build
+(full output kept locally in build/build-debug-1.txt; errors, warnings, and result lines below)
+829:2026-11-05 13:36:09.073 appintentsmetadataprocessor[65933:14635913] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+877:** BUILD SUCCEEDED **
+[exit 0]
+
+## 4. Package tests on macOS
+$ cd Packages/DeenBuddyKit && swift test   (first run, at f401003)
+Packages/DeenBuddyKit/Tests/DeenBuddyKitTests/AssetCatalogTests.swift:79:61: error: 'RGBColor' is ambiguous for type lookup in this context
+  (candidates: DeenBuddyKit.RGBColor and QuickDraw's struct RGBColor in ApplicationServices, which XCTest imports on macOS only)
+error: Build failed
+[exit 1]
+
+Fix: qualify RGBColor as DeenBuddyKit.RGBColor in AssetCatalogTests.swift and DesignTokenTests.swift (separate commit).
+
+$ swift test   (second run, after the fix)
+[1 / 21]
+[2 / 13] DeenBuddyKitTests-product
+[15 / 26] DeenBuddyKitTests-product
+[16 / 26] DeenBuddyKitTests-product
+[22 / 26] DeenBuddyKitTests-product
+Build complete! (4.35 sec)
+Test Suite 'All tests' started at 2026-11-05 13:36:53.928.
+Test Suite 'DeenBuddyKitTests.xctest' started at 2026-11-05 13:36:53.930.
+Test Suite 'AppModelTests' started at 2026-11-05 13:36:53.930.
+Test Case '-[DeenBuddyKitTests.AppModelTests testCorruptedNameFileFallsBackToTheDefaultAndIsReportedAsAReadFailure]' started.
+Test Case '-[DeenBuddyKitTests.AppModelTests testCorruptedNameFileFallsBackToTheDefaultAndIsReportedAsAReadFailure]' passed (0.003 seconds).
+Test Case '-[DeenBuddyKitTests.AppModelTests testErasingAllDataNeverBringsTheAttributionBack]' started.
+Test Case '-[DeenBuddyKitTests.AppModelTests testErasingAllDataNeverBringsTheAttributionBack]' passed (0.004 seconds).
+Test Case '-[DeenBuddyKitTests.AppModelTests testErasingBeforeThePresentationRanLeavesItPending]' started.
+Test Case '-[DeenBuddyKitTests.AppModelTests testErasingBeforeThePresentationRanLeavesItPending]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.AppModelTests testFinishingWithANameChoicePersistsBothAcrossRelaunch]' started.
+Test Case '-[DeenBuddyKitTests.AppModelTests testFinishingWithANameChoicePersistsBothAcrossRelaunch]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.AppModelTests testFirstLaunchPresentsWithTheSuggestedName]' started.
+Test Case '-[DeenBuddyKitTests.AppModelTests testFirstLaunchPresentsWithTheSuggestedName]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.AppModelTests testNameChangesApplyImmediatelyAndPersist]' started.
+Test Case '-[DeenBuddyKitTests.AppModelTests testNameChangesApplyImmediatelyAndPersist]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.AppModelTests testPresentationIsDismissedEvenWhenSavingFails]' started.
+Test Case '-[DeenBuddyKitTests.AppModelTests testPresentationIsDismissedEvenWhenSavingFails]' passed (0.004 seconds).
+Test Case '-[DeenBuddyKitTests.AppModelTests testSkippingKeepsTheDefaultNameAndIsNotShownAgain]' started.
+Test Case '-[DeenBuddyKitTests.AppModelTests testSkippingKeepsTheDefaultNameAndIsNotShownAgain]' passed (0.001 seconds).
+Test Suite 'AppModelTests' passed at 2026-11-05 13:36:53.945.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.014 (0.015) seconds
+Test Suite 'AssetCatalogTests' started at 2026-11-05 13:36:53.945.
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testAccentAndLaunchColorsMatchThePalette]' started.
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testAccentAndLaunchColorsMatchThePalette]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testAppIconSetExists]' started.
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testAppIconSetExists]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testArtworkFolderContainsOnlyKnownSlots]' started.
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testArtworkFolderContainsOnlyKnownSlots]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testArtworkFolderProvidesANamespace]' started.
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testArtworkFolderProvidesANamespace]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testEveryArtworkSlotHasAnImageSet]' started.
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testEveryArtworkSlotHasAnImageSet]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testImageSetsContainOnlyReferencedFiles]' started.
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testImageSetsContainOnlyReferencedFiles]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testInfoPlistRequestsNoPermissions]' started.
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testInfoPlistRequestsNoPermissions]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testInfoPlistUsesTheLaunchColorAndLightAppearance]' started.
+Test Case '-[DeenBuddyKitTests.AssetCatalogTests testInfoPlistUsesTheLaunchColorAndLightAppearance]' passed (0.000 seconds).
+Test Suite 'AssetCatalogTests' passed at 2026-11-05 13:36:53.949.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'AttributionPlacementTests' started at 2026-11-05 13:36:53.949.
+Test Case '-[DeenBuddyKitTests.AttributionPlacementTests testCreatorNameIsWrittenOnlyInGiftAttribution]' started.
+Test Case '-[DeenBuddyKitTests.AttributionPlacementTests testCreatorNameIsWrittenOnlyInGiftAttribution]' passed (0.011 seconds).
+Test Case '-[DeenBuddyKitTests.AttributionPlacementTests testOnlyTheBirthdayPresentationShowsTheAttribution]' started.
+Test Case '-[DeenBuddyKitTests.AttributionPlacementTests testOnlyTheBirthdayPresentationShowsTheAttribution]' passed (0.002 seconds).
+Test Case '-[DeenBuddyKitTests.AttributionPlacementTests testResourcesDoNotContainTheAttribution]' started.
+Test Case '-[DeenBuddyKitTests.AttributionPlacementTests testResourcesDoNotContainTheAttribution]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.AttributionPlacementTests testSourcesAreFound]' started.
+Test Case '-[DeenBuddyKitTests.AttributionPlacementTests testSourcesAreFound]' passed (0.001 seconds).
+Test Suite 'AttributionPlacementTests' passed at 2026-11-05 13:36:53.964.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.014 (0.014) seconds
+Test Suite 'BirthdayPresentationTests' started at 2026-11-05 13:36:53.964.
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testAttributionIsExactlyAsSpecified]' started.
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testAttributionIsExactlyAsSpecified]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testCorruptedRecordDoesNotRepeatThePresentation]' started.
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testCorruptedRecordDoesNotRepeatThePresentation]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testFinishingIsPersistedAndNotShownAgain]' started.
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testFinishingIsPersistedAndNotShownAgain]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testPresentsOnFreshInstall]' started.
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testPresentsOnFreshInstall]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testSkippingAlsoCountsAsShown]' started.
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testSkippingAlsoCountsAsShown]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testUnreadableRecordDoesNotRepeatThePresentation]' started.
+Test Case '-[DeenBuddyKitTests.BirthdayPresentationTests testUnreadableRecordDoesNotRepeatThePresentation]' passed (0.002 seconds).
+Test Suite 'BirthdayPresentationTests' passed at 2026-11-05 13:36:53.968.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'ContentAndNavigationTests' started at 2026-11-05 13:36:53.968.
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testDailyEncouragementIsStableForADayAndRotatesThroughAllLines]' started.
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testDailyEncouragementIsStableForADayAndRotatesThroughAllLines]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testEncouragementCarriesNoReligiousCitations]' started.
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testEncouragementCarriesNoReligiousCitations]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testHijriDateForKnownUmmAlQuraDates]' started.
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testHijriDateForKnownUmmAlQuraDates]' passed (0.003 seconds).
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testOnlyTogetherIsAvailableAndUpcomingFeaturesExplainTheirData]' started.
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testOnlyTogetherIsAvailableAndUpcomingFeaturesExplainTheirData]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testTabsAndFeatureRouting]' started.
+Test Case '-[DeenBuddyKitTests.ContentAndNavigationTests testTabsAndFeatureRouting]' passed (0.000 seconds).
+Test Suite 'ContentAndNavigationTests' passed at 2026-11-05 13:36:53.972.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'DataControlTests' started at 2026-11-05 13:36:53.972.
+Test Case '-[DeenBuddyKitTests.DataControlTests testAllPersistentDataGoesThroughTheDataStack]' started.
+Test Case '-[DeenBuddyKitTests.DataControlTests testAllPersistentDataGoesThroughTheDataStack]' passed (0.029 seconds).
+Test Case '-[DeenBuddyKitTests.DataControlTests testDeleteAllDataRemovesBothDomainsAndAnythingElse]' started.
+Test Case '-[DeenBuddyKitTests.DataControlTests testDeleteAllDataRemovesBothDomainsAndAnythingElse]' passed (0.002 seconds).
+Test Case '-[DeenBuddyKitTests.DataControlTests testExportContainsEveryFileAndKeepsOtherBytesRecoverable]' started.
+Test Case '-[DeenBuddyKitTests.DataControlTests testExportContainsEveryFileAndKeepsOtherBytesRecoverable]' passed (0.004 seconds).
+Test Case '-[DeenBuddyKitTests.DataControlTests testInventoryListsEveryFileIncludingUnrecognizedOnes]' started.
+Test Case '-[DeenBuddyKitTests.DataControlTests testInventoryListsEveryFileIncludingUnrecognizedOnes]' passed (0.002 seconds).
+Test Case '-[DeenBuddyKitTests.DataControlTests testRegistryListsEveryRecordTypeInTheSources]' started.
+Test Case '-[DeenBuddyKitTests.DataControlTests testRegistryListsEveryRecordTypeInTheSources]' passed (0.002 seconds).
+Test Suite 'DataControlTests' passed at 2026-11-05 13:36:54.012.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.039 (0.040) seconds
+Test Suite 'DataDomainSeparationTests' started at 2026-11-05 13:36:54.012.
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testCatalogMatchesSection8AndTheExcusedDayDecision]' started.
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testCatalogMatchesSection8AndTheExcusedDayDecision]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testDeletingOneDomainLeavesTheOtherIntact]' started.
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testDeletingOneDomainLeavesTheOtherIntact]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testDomainsUseDistinctDirectoriesAndProtectionClasses]' started.
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testDomainsUseDistinctDirectoriesAndProtectionClasses]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testEveryRecordTypeDeclaresOnlyCategoriesOfItsOwnDomain]' started.
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testEveryRecordTypeDeclaresOnlyCategoriesOfItsOwnDomain]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testPrivateAndSharedRecordsLiveInSeparateDirectories]' started.
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testPrivateAndSharedRecordsLiveInSeparateDirectories]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testPrivateFileCopiedIntoSharedDirectoryIsRejected]' started.
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testPrivateFileCopiedIntoSharedDirectoryIsRejected]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testPrivateValuesNeverAppearInSharedFilesOrOutboundBytes]' started.
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testPrivateValuesNeverAppearInSharedFilesOrOutboundBytes]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testSharedRecordDeclaringPrivateCategoryIsRefusedByStoreAndOutbound]' started.
+Test Case '-[DeenBuddyKitTests.DataDomainSeparationTests testSharedRecordDeclaringPrivateCategoryIsRefusedByStoreAndOutbound]' passed (0.000 seconds).
+Test Suite 'DataDomainSeparationTests' passed at 2026-11-05 13:36:54.017.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'DesignTokenTests' started at 2026-11-05 13:36:54.017.
+Test Case '-[DeenBuddyKitTests.DesignTokenTests testContrastMathMatchesKnownValues]' started.
+Test Case '-[DeenBuddyKitTests.DesignTokenTests testContrastMathMatchesKnownValues]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DesignTokenTests testPaletteMatchesSection4_3]' started.
+Test Case '-[DeenBuddyKitTests.DesignTokenTests testPaletteMatchesSection4_3]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DesignTokenTests testRoseAndGoldAreDecorativeOnly]' started.
+Test Case '-[DeenBuddyKitTests.DesignTokenTests testRoseAndGoldAreDecorativeOnly]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DesignTokenTests testTextRolesMeetWCAGAAOnEveryLightSurface]' started.
+Test Case '-[DeenBuddyKitTests.DesignTokenTests testTextRolesMeetWCAGAAOnEveryLightSurface]' passed (0.000 seconds).
+Test Suite 'DesignTokenTests' passed at 2026-11-05 13:36:54.018.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'DomainStoreTests' started at 2026-11-05 13:36:54.018.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testCorruptedFileIsReportedAndLeftUntouched]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testCorruptedFileIsReportedAndLeftUntouched]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testDeleteRemovesOnlyThatRecord]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testDeleteRemovesOnlyThatRecord]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testEnvelopeHeaderIsWritten]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testEnvelopeHeaderIsWritten]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testFailuresAreClassifiedAsReadOrWrite]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testFailuresAreClassifiedAsReadOrWrite]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testFileRenamedToAnotherRecordKeyIsRejected]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testFileRenamedToAnotherRecordKeyIsRejected]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testMissingRecordLoadsAsNil]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testMissingRecordLoadsAsNil]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testNewerSchemaVersionIsRejected]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testNewerSchemaVersionIsRejected]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testRecordKeyValidation]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testRecordKeyValidation]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testRoundTrip]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testRoundTrip]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testSaveReportsWriteFailure]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testSaveReportsWriteFailure]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testStoreRefusesInvalidRecordKey]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testStoreRefusesInvalidRecordKey]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testUnreadableFileIsReportedRatherThanTreatedAsMissing]' started.
+Test Case '-[DeenBuddyKitTests.DomainStoreTests testUnreadableFileIsReportedRatherThanTreatedAsMissing]' passed (0.001 seconds).
+Test Suite 'DomainStoreTests' passed at 2026-11-05 13:36:54.024.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'ExcusalTests' started at 2026-11-05 13:36:54.024.
+Test Case '-[DeenBuddyKitTests.ExcusalTests testExcusalsArePrivateAndPauseNoticesAreShared]' started.
+Test Case '-[DeenBuddyKitTests.ExcusalTests testExcusalsArePrivateAndPauseNoticesAreShared]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.ExcusalTests testExcusalValidation]' started.
+Test Case '-[DeenBuddyKitTests.ExcusalTests testExcusalValidation]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.ExcusalTests testExcusedDaysAreInclusiveAndScoped]' started.
+Test Case '-[DeenBuddyKitTests.ExcusalTests testExcusedDaysAreInclusiveAndScoped]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.ExcusalTests testLedgerWithPauseNoticesRoundTripsThroughTheSharedStore]' started.
+Test Case '-[DeenBuddyKitTests.ExcusalTests testLedgerWithPauseNoticesRoundTripsThroughTheSharedStore]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.ExcusalTests testPauseNoticeCarriesOnlyTheAllowListedFields]' started.
+Test Case '-[DeenBuddyKitTests.ExcusalTests testPauseNoticeCarriesOnlyTheAllowListedFields]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.ExcusalTests testPrayerExcusalsNeverProduceAPartnerNotice]' started.
+Test Case '-[DeenBuddyKitTests.ExcusalTests testPrayerExcusalsNeverProduceAPartnerNotice]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.ExcusalTests testPrivateReasonNeverAppearsInSharedFilesOrOutboundBytes]' started.
+Test Case '-[DeenBuddyKitTests.ExcusalTests testPrivateReasonNeverAppearsInSharedFilesOrOutboundBytes]' passed (0.001 seconds).
+Test Suite 'ExcusalTests' passed at 2026-11-05 13:36:54.027.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'ExperienceTests' started at 2026-11-05 13:36:54.027.
+Test Case '-[DeenBuddyKitTests.ExperienceTests testFiveExperiencesInSection5Order]' started.
+Test Case '-[DeenBuddyKitTests.ExperienceTests testFiveExperiencesInSection5Order]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.ExperienceTests testSwitchingExperienceRewritesOnlyItsOwnRecord]' started.
+Test Case '-[DeenBuddyKitTests.ExperienceTests testSwitchingExperienceRewritesOnlyItsOwnRecord]' passed (0.004 seconds).
+Test Case '-[DeenBuddyKitTests.ExperienceTests testTheChosenExperienceIsAPrivatePreference]' started.
+Test Case '-[DeenBuddyKitTests.ExperienceTests testTheChosenExperienceIsAPrivatePreference]' passed (0.001 seconds).
+Test Suite 'ExperienceTests' passed at 2026-11-05 13:36:54.032.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'NetworkAccessTests' started at 2026-11-05 13:36:54.032.
+Test Case '-[DeenBuddyKitTests.NetworkAccessTests testSourcesUseNoNetworkingAPIs]' started.
+Test Case '-[DeenBuddyKitTests.NetworkAccessTests testSourcesUseNoNetworkingAPIs]' passed (0.040 seconds).
+Test Suite 'NetworkAccessTests' passed at 2026-11-05 13:36:54.072.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.040 (0.040) seconds
+Test Suite 'PersonalizationTests' started at 2026-11-05 13:36:54.072.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testCustomNameIsNormalized]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testCustomNameIsNormalized]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testCustomNameLengthIsCountedInCharacters]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testCustomNameLengthIsCountedInCharacters]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testCustomNameRejectsEmptyInput]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testCustomNameRejectsEmptyInput]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testFormatCharactersInNamesArePreserved]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testFormatCharactersInNamesArePreserved]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testFullAndShortNames]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testFullAndShortNames]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testGreetingUsesTheDisplayName]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testGreetingUsesTheDisplayName]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testInitialPreferenceIsTheSuggestedShortName]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testInitialPreferenceIsTheSuggestedShortName]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testResolveDescribesWhatTheNamePickerShows]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testResolveDescribesWhatTheNamePickerShows]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testServiceRoundTripSurvivesRelaunch]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testServiceRoundTripSurvivesRelaunch]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testTamperedCustomNameIsTreatedAsCorruptedAndNotOverwritten]' started.
+Test Case '-[DeenBuddyKitTests.PersonalizationTests testTamperedCustomNameIsTreatedAsCorruptedAndNotOverwritten]' passed (0.001 seconds).
+Test Suite 'PersonalizationTests' passed at 2026-11-05 13:36:54.075.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'TogetherModelTests' started at 2026-11-05 13:36:54.075.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testChallengeEndDayAndValidation]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testChallengeEndDayAndValidation]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testCompletionEventCarriesOnlyTheAllowListedFields]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testCompletionEventCarriesOnlyTheAllowListedFields]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testDayArithmeticAndOrdering]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testDayArithmeticAndOrdering]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testDayBoundariesAcrossDaylightSavingTransitions]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testDayBoundariesAcrossDaylightSavingTransitions]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testEncouragementIsPredefinedOnly]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testEncouragementIsPredefinedOnly]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testExampleSnapshotIsFlaggedAndCoversTheLastSevenDays]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testExampleSnapshotIsFlaggedAndCoversTheLastSevenDays]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testInvalidCalendarDaysAreRejected]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testInvalidCalendarDaysAreRejected]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testLedgerRoundTripsThroughTheSharedStore]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testLedgerRoundTripsThroughTheSharedStore]' passed (0.001 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testLogicalDayIsCodedAsACalendarDayString]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testLogicalDayIsCodedAsACalendarDayString]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testNewHabitsStartAsProposalsVisibleOnlyAsCompletionStatus]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testNewHabitsStartAsProposalsVisibleOnlyAsCompletionStatus]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testReminderTimeValidation]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testReminderTimeValidation]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testSharedHabitValidation]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testSharedHabitValidation]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testTheSameInstantFallsOnDifferentDaysInDifferentTimeZones]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testTheSameInstantFallsOnDifferentDaysInDifferentTimeZones]' passed (0.000 seconds).
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testWeeklyScheduleUsesTheLogicalWeekday]' started.
+Test Case '-[DeenBuddyKitTests.TogetherModelTests testWeeklyScheduleUsesTheLogicalWeekday]' passed (0.000 seconds).
+Test Suite 'TogetherModelTests' passed at 2026-11-05 13:36:54.080.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'DeenBuddyKitTests.xctest' passed at 2026-11-05 13:36:54.080.
+	 Executed 95 tests, with 0 failures (0 unexpected) in 0.145 (0.150) seconds
+Test Suite 'All tests' passed at 2026-11-05 13:36:54.080.
+	 Executed 95 tests, with 0 failures (0 unexpected) in 0.145 (0.152) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+[exit 0]
+
+## 5. Scheme tests, first run (at fec8fe6)
+$ xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -destination 'platform=iOS Simulator,id=1C58A5DA-B988-4889-A768-D687AC9A4252' -derivedDataPath build/DerivedDataDebug -resultBundlePath build/Checkpoint1.xcresult test
+Test Suite 'All tests' started at 2026-11-05 13:37:29.665.
+Test Suite 'DeenBuddyKitTests.xctest' started at 2026-11-05 13:37:29.667.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.037 (0.039) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.011 (0.030) seconds
+Test Suite 'DeenBuddyKitTests.xctest' passed at 2026-11-05 13:37:41.006.
+	 Executed 95 tests, with 0 failures (0 unexpected) in 10.868 (11.338) seconds
+Test Suite 'All tests' passed at 2026-11-05 13:37:41.006.
+	 Executed 95 tests, with 0 failures (0 unexpected) in 10.868 (11.341) seconds
+Test Suite 'All tests' started at 2026-11-05 13:38:14.358.
+Test Suite 'DeenBuddyUITests.xctest' started at 2026-11-05 13:38:14.360.
+Test Case '-[DeenBuddyUITests.DeenBuddyUITests testBirthdayPresentationAppearsOnlyOnce]' passed (23.452 seconds).
+Test Case '-[DeenBuddyUITests.DeenBuddyUITests testCaptureCheckpointScreenshots]' passed (47.728 seconds).
+/Users/ahmed/deen-buddy/DeenBuddyUITests/DeenBuddyUITests.swift:60: error: -[DeenBuddyUITests.DeenBuddyUITests testCustomNameFromSettingsUpdatesGreeting] : Failed to tap "settings.myName" Button: No matches found for Elements matching predicate '"settings.myNa
+Test Case '-[DeenBuddyUITests.DeenBuddyUITests testCustomNameFromSettingsUpdatesGreeting]' failed (18.285 seconds).
+Test Case '-[DeenBuddyUITests.DeenBuddyUITests testFullNameChosenDuringIntroductionGreetsAndPersists]' passed (22.302 seconds).
+	 Executed 4 tests, with 1 failure (0 unexpected) in 111.766 (111.799) seconds
+Test Suite 'DeenBuddyUITests.xctest' failed at 2026-11-05 13:40:06.166.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 111.766 (111.806) seconds
+Test Suite 'All tests' failed at 2026-11-05 13:40:06.167.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 111.766 (111.809) seconds
+** TEST FAILED **
+[exit 65]
+
+The same test failed again when run alone (-only-testing, test-without-building). With a wait for Home before the Settings tap it passed:
+it tapped Settings during the 0.6-second cross-fade from the introduction. Fix (separate commit): wait for Home and for each sheet before tapping.
+$ xcodebuild ... -only-testing:DeenBuddyUITests/DeenBuddyUITests/testCustomNameFromSettingsUpdatesGreeting test
+Test Case '-[DeenBuddyUITests.DeenBuddyUITests testCustomNameFromSettingsUpdatesGreeting]' passed (30.096 seconds).
+[exit 0]
+
+## 6. Artwork pack (supplied by Ahmed on 2026-11-05, during this run)
+17 of the manifest's 20 crops were supplied as files, plus the contact sheet, manifest.json, and README.txt.
+Not supplied as files: Silver/silver_cat_awake.png, Silver/silver_cat_window.png, Together/together_pink_hearts.png.
+together_pink_hearts was cropped from the contact sheet (154 x 244 px). messages_lavender_flower had a 22 px strip of the neighbouring panel on its left edge; the slot uses a crop from x = 24.
+
+## 7. Visual review and accessibility work
+Commits 9f650f1 to ee1bb82 (listed in HANDOFF.md) followed screenshots of each principal screen. During that work the
+accessibility audit was run repeatedly with -only-testing:DeenBuddyUITests/AccessibilityUITests; its first run reported 27 findings:
+13 contrast failures and 3 'nearly passed', 6 text-clipping warnings, 3 small hit areas (the page dots), and 2 Dynamic Type warnings.
+Rendered contrast, measured from the audit's screenshots (darkest text pixel against lightest background pixel, WCAG formula):
+  'What you write and track stays...' (welcome)       #756D70 on #FDF4F3  4.63:1
+  'Growth is rarely loud...' (Home, flagged)          #494247 on #F9EBE1  8.33:1
+  'Wishing you a calm and gentle day.' (Home)         #756D70 on #FFFAF5  4.82:1
+  'Together starts only when you invite...'           #756D70 on #FFFEFF  5.00:1
+  'You can change this anytime...' (name page)        #756D70 on #FCF4F3  4.64:1
+  'Like other apps...' Settings footer (system grey)  #9B999A on #FFFEFF  2.80:1  <- real failure, fixed in eee060c
+  Settings 'Done' (system toolbar button)             #5B4959 on #FFFDFC  8.12:1
+
+## 8. Final runs (code at ee1bb82; dde0485 changes only a UI test)
+$ git status --porcelain -- . ':(exclude)docs'   (printed nothing)
+$ cd Packages/DeenBuddyKit && swift test
+	 Executed 95 tests, with 0 failures (0 unexpected) in 0.192 (0.200) seconds
+[exit 0]
+$ xcodegen generate
+Created project at /Users/ahmed/deen-buddy/DeenBuddy.xcodeproj
+[exit 0]
+$ xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -destination 'platform=iOS Simulator,id=1C58A5DA-B988-4889-A768-D687AC9A4252' -derivedDataPath build/DerivedDataDebug build   (clean DerivedData)
+2026-11-05 14:19:57.867 appintentsmetadataprocessor[77217:14807194] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+** BUILD SUCCEEDED **
+[exit 0]
+$ xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -destination 'platform=iOS Simulator,id=1C58A5DA-B988-4889-A768-D687AC9A4252' -derivedDataPath build/DerivedDataDebug -resultBundlePath build/Checkpoint1.xcresult test   (at dde0485)
+Test Suite 'All tests' started at 2026-11-05 14:24:59.760.
+Test Suite 'DeenBuddyKitTests.xctest' started at 2026-11-05 14:24:59.762.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.105 (0.125) seconds
+Test Suite 'DeenBuddyKitTests.xctest' passed at 2026-11-05 14:25:02.462.
+	 Executed 95 tests, with 0 failures (0 unexpected) in 2.240 (2.700) seconds
+Test Suite 'All tests' passed at 2026-11-05 14:25:02.463.
+	 Executed 95 tests, with 0 failures (0 unexpected) in 2.240 (2.703) seconds
+Test Suite 'All tests' started at 2026-11-05 14:25:26.036.
+Test Suite 'DeenBuddyUITests.xctest' started at 2026-11-05 14:25:26.036.
+Test Case '-[DeenBuddyUITests.AccessibilityUITests testHomeAtTheLargestAccessibilityTextSize]' passed (35.592 seconds).
+Test Case '-[DeenBuddyUITests.AccessibilityUITests testPrincipalScreensPassTheAccessibilityAudit]' passed (44.971 seconds).
+Test Case '-[DeenBuddyUITests.DeenBuddyUITests testBirthdayPresentationAppearsOnlyOnce]' passed (18.840 seconds).
+Test Case '-[DeenBuddyUITests.DeenBuddyUITests testCaptureCheckpointScreenshots]' passed (56.860 seconds).
+Test Case '-[DeenBuddyUITests.DeenBuddyUITests testCustomNameFromSettingsUpdatesGreeting]' passed (20.300 seconds).
+Test Case '-[DeenBuddyUITests.DeenBuddyUITests testFullNameChosenDuringIntroductionGreetsAndPersists]' passed (18.686 seconds).
+Test Suite 'DeenBuddyUITests.xctest' passed at 2026-11-05 14:28:41.317.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 195.249 (195.281) seconds
+Test Suite 'All tests' passed at 2026-11-05 14:28:41.318.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 195.249 (195.282) seconds
+** TEST SUCCEEDED **
+[exit 0]
+Audit lines from that run (contrast findings are logged, not failing; triaged findings carry their reason):
+AUDIT [birthday name] contrast, not failing | Contrast failed | You can change this anytime in Settings → Personalization → 
+AUDIT [birthday name] triaged: Same emoji greeting; whole at the largest size (17b-largest-text-birthday-name). | Text clipped | name.preview
+AUDIT [birthday welcome] contrast, not failing | Contrast failed | A calm space for prayer, remembrance, and reflection, at you
+AUDIT [birthday welcome] contrast, not failing | Contrast failed | If you ever want to, invite one person to grow alongside you
+AUDIT [birthday welcome] contrast, not failing | Contrast failed | What you write and track stays on this iPhone unless you cho
+AUDIT [home] contrast, not failing | Contrast failed | Coming soon
+AUDIT [home] contrast, not failing | Contrast failed | Growth is rarely loud. It looks like showing up again.
+AUDIT [home] contrast, not failing | Contrast failed | Wishing you a calm and gentle day.
+AUDIT [home] triaged: Flagged for the emoji's height; the greeting is whole at the largest size (18-largest-text-home). | Text clipped | home.greeting
+AUDIT [home] triaged: Prayer names grow and stay whole at the largest size (19-largest-text-home-spaces). | Dynamic Type font sizes are partially unsupported | Asr
+AUDIT [home] triaged: Prayer names grow and stay whole at the largest size (19-largest-text-home-spaces). | Dynamic Type font sizes are partially unsupported | Dhuhr
+AUDIT [home] triaged: Prayer names grow and stay whole at the largest size (19-largest-text-home-spaces). | Dynamic Type font sizes are partially unsupported | Fajr
+AUDIT [home] triaged: Prayer names grow and stay whole at the largest size (19-largest-text-home-spaces). | Dynamic Type font sizes are partially unsupported | Isha
+AUDIT [home] triaged: Prayer names grow and stay whole at the largest size (19-largest-text-home-spaces). | Dynamic Type font sizes are partially unsupported | Maghrib
+AUDIT [my name] contrast, not failing | Contrast failed | myName.save
+AUDIT [my name] triaged: Same emoji greeting; whole at the largest size (17b-largest-text-birthday-name). | Text clipped | name.preview
+AUDIT [settings] contrast, not failing | Contrast failed | settings.done
+AUDIT [settings] contrast, not failing | Contrast nearly passed | 
+AUDIT [settings] triaged: A system List section footer, styled by iOS. | Dynamic Type font sizes are partially unsupported | Like other apps, Deen Buddy's data is included in your iPhon
+AUDIT [settings] triaged: A system toolbar button; iOS limits its size and offers the Large Content Viewer. | Dynamic Type font sizes are partially unsupported | settings.done
+AUDIT [together] contrast, not failing | Contrast failed | Either of you can propose a habit, like reading Quran or mor
+AUDIT [together] contrast, not failing | Contrast failed | Send a private invitation that expires. Nobody is ever conne
+AUDIT [together] contrast, not failing | Contrast failed | Together starts only when you invite someone and they accept
+
+## 9. Screenshots
+$ xcrun xcresulttool export attachments --path build/Checkpoint1.xcresult --output-path build/screenshots
+Generated manifest file with attachment details: /Users/ahmed/deen-buddy/build/screenshots/manifest.json
+[exit 0]
+Renamed from manifest.json's suggestedHumanReadableName into docs/evidence/checkpoint-1/screenshots/ (width, height, sha1 prefix):
+  01-birthday-gift.png 1206 2622 45fc8bcfd6f9
+  02-birthday-welcome.png 1206 2622 28ea3a880bf6
+  03-birthday-name.png 1206 2622 7c5a24e0e2c3
+  04-home.png 1206 2622 f734cf338333
+  05-home-scrolled.png 1206 2622 29e522a43eb5
+  06-all-features-menu.png 1206 2622 145c7ec90d42
+  07-settings.png 1206 2622 6bbdd066c223
+  08-my-name.png 1206 2622 69c8ed7b351e
+  09-together.png 1206 2622 38ecbacdc452
+  10-together-invite-info.png 1206 2622 9c271a5a92f0
+  11-together-example.png 1206 2622 095fa87ff97d
+  12-together-sharing-boundary.png 1206 2622 84d118cea05a
+  13-prayer-coming-soon.png 1206 2622 f8d104e48cff
+  14-quran-coming-soon.png 1206 2622 2491faa42fd2
+  15-duas-coming-soon.png 1206 2622 b6b779fd246e
+  16-silvers-corner-coming-soon.png 1206 2622 83c5303420c3
+  17a-largest-text-birthday-gift.png 1206 2622 f8c8603db91a
+  17b-largest-text-birthday-name.png 1206 2622 b4aa6dca293d
+  18-largest-text-home.png 1206 2622 82cbb370cbb7
+  19-largest-text-home-spaces.png 1206 2622 075028c4e75e
+
+## 10. Release build (code at ee1bb82)
+$ xcodebuild -project DeenBuddy.xcodeproj -scheme DeenBuddy -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData build
+2026-11-05 14:24:28.688 appintentsmetadataprocessor[78074:14821747] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+** BUILD SUCCEEDED **
+[exit 0]
+$ strings build/DerivedData/Build/Products/Release-iphonesimulator/DeenBuddy.app/DeenBuddy | grep -c DeenBuddyStorageNamespace
+0
+$ strings build/DerivedData/Build/Products/Release-iphonesimulator/DeenBuddy.app/DeenBuddy | grep -c DeenBuddyShowAssetSlots
+0
+Control: the Debug build's DeenBuddy.debug.dylib contains both:
+$ strings build/DerivedDataDebug/Build/Products/Debug-iphonesimulator/DeenBuddy.app/DeenBuddy.debug.dylib | grep -E 'DeenBuddyStorageNamespace|DeenBuddyShowAssetSlots'
+DeenBuddyShowAssetSlots
+DeenBuddyStorageNamespace
+
+## 11. Hijri date
+Home showed 'Thursday, November 5 · 25 Jumada I 1448 AH' (04-home.png). The official Umm al-Qura table for 1448
+(https://www.ummulqura.org.sa/ar/annual-reference) gives 1 Jumada al-Ula 1448 = Monday 12 October 2026, so 5 November 2026 = 25 Jumada al-Ula. Match.
