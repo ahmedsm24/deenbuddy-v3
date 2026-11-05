@@ -135,6 +135,22 @@ final class DeenBuddyUITests: XCTestCase {
         app.tabBars.buttons["Prayer"].tap()
         settle()
         capture("13-prayer-coming-soon", app)
+
+        app.tabBars.buttons["Quran"].tap()
+        settle()
+        capture("14-quran-coming-soon", app)
+
+        app.tabBars.buttons["Duas"].tap()
+        settle()
+        capture("15-duas-coming-soon", app)
+
+        app.tabBars.buttons["Home"].tap()
+        app.buttons["home.menu"].tap()
+        XCTAssertTrue(app.buttons["menu.silversCorner"].waitForExistence(timeout: 5))
+        app.buttons["menu.silversCorner"].tap()
+        XCTAssertTrue(element(app, "upcoming.title").waitForExistence(timeout: 5))
+        settle()
+        capture("16-silvers-corner-coming-soon", app)
     }
 
     // MARK: Helpers
