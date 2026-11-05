@@ -21,13 +21,16 @@ struct BirthdayPresentationView: View {
     var body: some View {
         VStack(spacing: 0) {
             topBar
-            ScrollView {
-                page
-                    .id(step)
-                    .transition(pageTransition)
-                    .padding(.vertical, DBSpacing.lg)
+            GeometryReader { proxy in
+                ScrollView {
+                    page
+                        .id(step)
+                        .transition(pageTransition)
+                        .padding(.vertical, DBSpacing.lg)
+                        .frame(minHeight: proxy.size.height, alignment: step == .gift ? .center : .top)
+                }
+                .scrollBounceBehavior(.basedOnSize)
             }
-            .scrollBounceBehavior(.basedOnSize)
             footer
         }
         .padding(.horizontal, DBSpacing.xl)

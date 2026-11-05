@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Plum capsule with ivory text (10:1 contrast).
+/// Plum capsule with ivory text (10:1 contrast). Disabled, it becomes a faint
+/// plum tint with plum text rather than a greyed-out plum.
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -8,12 +9,12 @@ struct PrimaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.headline)
             .multilineTextAlignment(.center)
-            .foregroundStyle(DBColor.textOnAccent)
+            .foregroundStyle(isEnabled ? DBColor.textOnAccent : DBColor.plum.opacity(0.5))
             .padding(.horizontal, DBSpacing.xl)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity, minHeight: 50)
             .background(
-                DBColor.plum.opacity(isEnabled ? (configuration.isPressed ? 0.82 : 1) : 0.4),
+                isEnabled ? DBColor.plum.opacity(configuration.isPressed ? 0.82 : 1) : DBColor.plum.opacity(0.08),
                 in: Capsule()
             )
             .contentShape(Capsule())
