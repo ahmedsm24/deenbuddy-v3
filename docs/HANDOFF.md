@@ -44,7 +44,7 @@ requests until it has a permanent repository, so review the branch directly
 The implementation commit is **`f0a1960`**: the last commit that changes code, tests,
 assets, or project files. The Mac evidence was produced from `dde0485` (tests) and
 `ee1bb82` (builds), the last commit that changes app code. `f0a1960` differs from
-`dde0485` only by one comment line in a UI test (`git diff dde0485 f0a1960`). Later
+`dde0485` only by one comment line in a UI test, apart from documentation (`git diff dde0485 f0a1960 -- . ':(exclude)docs' ':(exclude)README.md'`). Later
 commits change only documentation and evidence, which this command confirms by
 printing nothing:
 
