@@ -55,9 +55,14 @@ final class DeenBuddyUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["birthday.skip"].waitForExistence(timeout: 10))
         app.buttons["birthday.skip"].tap()
+        // A tap during the cross-fade from the introduction is not delivered to Home.
+        XCTAssertTrue(element(app, "home.greeting").waitForExistence(timeout: 10))
+        settle()
 
         app.buttons["home.settings"].tap()
+        XCTAssertTrue(app.buttons["settings.myName"].waitForExistence(timeout: 5))
         app.buttons["settings.myName"].tap()
+        XCTAssertTrue(app.buttons["name.option.custom"].waitForExistence(timeout: 5))
         app.buttons["name.option.custom"].tap()
         let field = app.textFields["name.custom.field"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
@@ -154,7 +159,7 @@ final class DeenBuddyUITests: XCTestCase {
         add(attachment)
     }
 
-    /// Screenshots only: lets transitions finish so captures are not mid-animation.
+    /// Lets transitions finish, so captures are not mid-animation and taps are not dropped.
     private func settle(seconds: TimeInterval = 0.8) {
         Thread.sleep(forTimeInterval: seconds)
     }
