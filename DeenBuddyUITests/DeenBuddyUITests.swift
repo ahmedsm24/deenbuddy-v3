@@ -55,7 +55,7 @@ final class DeenBuddyUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["birthday.skip"].waitForExistence(timeout: 10))
         app.buttons["birthday.skip"].tap()
-        // A tap during the cross-fade from the introduction is not delivered to Home.
+        // A tap sent about two seconds after Skip was lost; let Home settle first.
         XCTAssertTrue(element(app, "home.greeting").waitForExistence(timeout: 10))
         settle()
 
