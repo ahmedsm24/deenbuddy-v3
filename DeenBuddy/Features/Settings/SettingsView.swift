@@ -59,6 +59,7 @@ struct SettingsView: View {
                 Text("Privacy")
             } footer: {
                 Text("Like other apps, Deen Buddy's data is included in your iPhone backups if you use them.")
+                    .foregroundStyle(DBColor.textSecondary)
             }
         }
         .scrollContentBackground(.hidden)

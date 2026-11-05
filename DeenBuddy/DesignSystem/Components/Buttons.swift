@@ -35,13 +35,16 @@ struct SecondaryButtonStyle: ButtonStyle {
     }
 }
 
-/// 44-point circular icon button used over artwork.
+/// Circular icon button used over artwork: 44 points, growing with the icon at
+/// larger text sizes.
 struct CircleIconButtonStyle: ButtonStyle {
+    @ScaledMetric(relativeTo: .body) private var diameter: CGFloat = 44
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.body.weight(.semibold))
             .foregroundStyle(DBColor.plum)
-            .frame(width: 44, height: 44)
+            .frame(width: max(diameter, 44), height: max(diameter, 44))
             .background(DBColor.ivory.opacity(configuration.isPressed ? 0.7 : 0.9), in: Circle())
             .overlay(Circle().strokeBorder(DBColor.hairline, lineWidth: 1))
             .contentShape(Circle())

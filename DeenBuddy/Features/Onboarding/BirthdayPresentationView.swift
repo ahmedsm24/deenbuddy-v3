@@ -167,6 +167,7 @@ struct BirthdayPresentationView: View {
             Button(primaryTitle, action: advance)
                 .buttonStyle(.dbPrimary)
                 .disabled(step == .name && candidate == nil)
+                .accessibilityValue("Page \(step.rawValue + 1) of \(Step.allCases.count)")
                 .accessibilityIdentifier("birthday.primary")
         }
         .padding(.vertical, DBSpacing.lg)
@@ -256,7 +257,7 @@ private struct PageDots: View {
                     .frame(width: position == index ? 20 : 8, height: 8)
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Page \(index + 1) of \(count)")
+        // The primary button announces the page instead.
+        .accessibilityHidden(true)
     }
 }

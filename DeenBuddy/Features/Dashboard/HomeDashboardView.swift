@@ -224,15 +224,16 @@ private enum PrayerName: String, CaseIterable, Identifiable {
 /// checkpoint; until then the strip says so instead of showing invented times.
 private struct PrayerNamesStrip: View {
     let onOpenPrayer: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Button(action: onOpenPrayer) {
             VStack(alignment: .leading, spacing: DBSpacing.md) {
-                HStack(alignment: .firstTextBaseline) {
+                headerLayout {
                     SectionHeader(title: "Today's prayers")
                     TagPill(text: "Times coming soon")
                 }
-                HStack(spacing: DBSpacing.sm) {
+                LazyVGrid(columns: columns, spacing: DBSpacing.sm) {
                     ForEach(PrayerName.allCases) { prayer in
                         VStack(spacing: DBSpacing.xs) {
                             Image(systemName: prayer.systemImage)
@@ -241,9 +242,10 @@ private struct PrayerNamesStrip: View {
                             Text(prayer.title)
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(DBColor.textPrimary)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.7)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
+                        .padding(.vertical, DBSpacing.sm)
                         .frame(maxWidth: .infinity, minHeight: 64)
                         .background(DBColor.card, in: RoundedRectangle(cornerRadius: DBRadius.chip, style: .continuous))
                         .overlay(
@@ -259,6 +261,22 @@ private struct PrayerNamesStrip: View {
         .accessibilityLabel("Today's prayers: Fajr, Dhuhr, Asr, Maghrib, and Isha. Prayer times are coming soon.")
         .accessibilityHint("Opens the Prayer tab.")
         .accessibilityIdentifier("home.prayers")
+    }
+
+    /// At larger text sizes five chips in a row cannot fit "Maghrib".
+    private var columns: [GridItem] {
+        let count = switch dynamicTypeSize {
+        case _ where dynamicTypeSize.isAccessibilitySize: 2
+        case .xxLarge, .xxxLarge: 3
+        default: PrayerName.allCases.count
+        }
+        return Array(repeating: GridItem(.flexible(), spacing: DBSpacing.sm), count: count)
+    }
+
+    private var headerLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DBSpacing.sm))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
     }
 }
 
