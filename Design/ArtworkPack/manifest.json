@@ -1,0 +1,332 @@
+{
+  "asset_count": 20,
+  "assets": [
+    {
+      "name": "home_mosque_sunrise",
+      "file": "Home/home_mosque_sunrise.png",
+      "dimensions": [
+        253,
+        353
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        0,
+        0,
+        253,
+        353
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "home_floral_peach",
+      "file": "Home/home_floral_peach.png",
+      "dimensions": [
+        216,
+        353
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        257,
+        0,
+        473,
+        353
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "home_mosque_balcony",
+      "file": "Home/home_mosque_balcony.png",
+      "dimensions": [
+        251,
+        353
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        477,
+        0,
+        728,
+        353
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "prayer_mosque_lantern",
+      "file": "Prayer/prayer_mosque_lantern.png",
+      "dimensions": [
+        256,
+        353
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        732,
+        0,
+        988,
+        353
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "quran_parchment_floral",
+      "file": "Quran/quran_parchment_floral.png",
+      "dimensions": [
+        281,
+        353
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        992,
+        0,
+        1273,
+        353
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "prayer_floral_ivory",
+      "file": "Prayer/prayer_floral_ivory.png",
+      "dimensions": [
+        259,
+        353
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        1277,
+        0,
+        1536,
+        353
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "quran_arch_gold",
+      "file": "Quran/quran_arch_gold.png",
+      "dimensions": [
+        253,
+        342
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        0,
+        363,
+        253,
+        705
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "quran_arch_teal",
+      "file": "Quran/quran_arch_teal.png",
+      "dimensions": [
+        216,
+        342
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        257,
+        363,
+        473,
+        705
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "duas_floral_peach",
+      "file": "Duas/duas_floral_peach.png",
+      "dimensions": [
+        251,
+        342
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        477,
+        363,
+        728,
+        705
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "duas_lavender_mosque",
+      "file": "Duas/duas_lavender_mosque.png",
+      "dimensions": [
+        256,
+        342
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        732,
+        363,
+        988,
+        705
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "duas_crescent_flowers",
+      "file": "Duas/duas_crescent_flowers.png",
+      "dimensions": [
+        281,
+        342
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        992,
+        363,
+        1273,
+        705
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "night_mosque_waterfront",
+      "file": "Night/night_mosque_waterfront.png",
+      "dimensions": [
+        259,
+        342
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        1277,
+        363,
+        1536,
+        705
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "night_lantern_courtyard",
+      "file": "Night/night_lantern_courtyard.png",
+      "dimensions": [
+        198,
+        308
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        0,
+        716,
+        198,
+        1024
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "night_crescent_blossoms",
+      "file": "Night/night_crescent_blossoms.png",
+      "dimensions": [
+        196,
+        308
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        202,
+        716,
+        398,
+        1024
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "silver_cat_awake",
+      "file": "Silver/silver_cat_awake.png",
+      "dimensions": [
+        176,
+        308
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        402,
+        716,
+        578,
+        1024
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "silver_cat_sleeping",
+      "file": "Silver/silver_cat_sleeping.png",
+      "dimensions": [
+        166,
+        308
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        582,
+        716,
+        748,
+        1024
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "silver_cat_window",
+      "file": "Silver/silver_cat_window.png",
+      "dimensions": [
+        166,
+        308
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        752,
+        716,
+        918,
+        1024
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "messages_lavender_flower",
+      "file": "Messages/messages_lavender_flower.png",
+      "dimensions": [
+        211,
+        308
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        922,
+        716,
+        1133,
+        1024
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "together_pink_hearts",
+      "file": "Together/together_pink_hearts.png",
+      "dimensions": [
+        196,
+        308
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        1137,
+        716,
+        1333,
+        1024
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    },
+    {
+      "name": "night_lantern_arch",
+      "file": "Night/night_lantern_arch.png",
+      "dimensions": [
+        199,
+        308
+      ],
+      "source": "h2.jpeg",
+      "crop_box": [
+        1337,
+        716,
+        1536,
+        1024
+      ],
+      "note": "Edge-to-edge rectangular crop; no baked rounded corners; resolution limited by source collage."
+    }
+  ],
+  "limitations": [
+    "Images are extracted from a 1536x1024 collage, not original full-resolution generations.",
+    "Cropping removes panel boundaries and avoids original rounded-corner defect.",
+    "Some panels are relatively wide or short; SwiftUI should use aspectFill and crop appropriately.",
+    "No true super-resolution or hallucinated detail has been applied.",
+    "Artwork includes AI-generated scenes; review before publication."
+  ]
+}

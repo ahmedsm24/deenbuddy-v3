@@ -2,9 +2,9 @@ import Foundation
 
 /// Named image sets in `DeenBuddy/Resources/Assets.xcassets/Artwork/`.
 ///
-/// The Deen Buddy artwork pack has not been supplied yet, so every slot is an
-/// empty image set and the app draws a gradient placeholder. Dropping a PNG into
-/// a slot's image set replaces the placeholder with no code changes.
+/// Each slot holds one image from the Deen Buddy artwork pack, kept in full under
+/// `Design/ArtworkPack/`. An empty slot draws a gradient placeholder, and
+/// replacing a slot's PNG needs no code change.
 /// `AssetCatalogTests` checks that this list and the catalog stay in sync.
 public enum ArtworkSlot: String, CaseIterable, Sendable {
     case birthdayHero = "BirthdayHero"
