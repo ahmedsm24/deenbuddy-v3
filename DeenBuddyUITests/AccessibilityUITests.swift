@@ -77,7 +77,7 @@ final class AccessibilityUITests: XCTestCase {
 
         let dhikr = app.buttons["home.tile.dhikr"]
         let journal = app.buttons["home.tile.journal"]
-        for _ in 0..<8 where !(dhikr.exists && journal.exists) {
+        for _ in 0..<10 where !(dhikr.exists && dhikr.isHittable) {
             app.swipeUp()
         }
         settle()
