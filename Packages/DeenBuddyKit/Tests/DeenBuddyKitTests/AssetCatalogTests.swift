@@ -76,7 +76,7 @@ final class AssetCatalogTests: XCTestCase {
         return try XCTUnwrap(PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
     }
 
-    private func catalogColor(named name: String) throws -> RGBColor {
+    private func catalogColor(named name: String) throws -> DeenBuddyKit.RGBColor {
         let object = try jsonObject(at: RepositoryPaths.assetCatalog.appendingPathComponent("\(name).colorset/Contents.json"))
         let colors = try XCTUnwrap(object["colors"] as? [[String: Any]])
         let color = try XCTUnwrap(colors.first?["color"] as? [String: Any])
@@ -89,6 +89,6 @@ final class AssetCatalogTests: XCTestCase {
         let red = try channel("red")
         let green = try channel("green")
         let blue = try channel("blue")
-        return RGBColor(hex: (red << 16) | (green << 8) | blue)
+        return DeenBuddyKit.RGBColor(hex: (red << 16) | (green << 8) | blue)
     }
 }

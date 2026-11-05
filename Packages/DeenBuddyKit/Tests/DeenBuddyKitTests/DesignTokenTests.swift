@@ -16,11 +16,11 @@ final class DesignTokenTests: XCTestCase {
     }
 
     func testContrastMathMatchesKnownValues() {
-        let black = RGBColor(hex: 0x000000)
-        let white = RGBColor(hex: 0xFFFFFF)
+        let black = DeenBuddyKit.RGBColor(hex: 0x000000)
+        let white = DeenBuddyKit.RGBColor(hex: 0xFFFFFF)
         XCTAssertEqual(black.contrastRatio(with: white), 21, accuracy: 0.001)
         XCTAssertEqual(white.contrastRatio(with: white), 1, accuracy: 0.001)
-        XCTAssertEqual(RGBColor(hex: 0x777777).contrastRatio(with: white), 4.48, accuracy: 0.01)
+        XCTAssertEqual(DeenBuddyKit.RGBColor(hex: 0x777777).contrastRatio(with: white), 4.48, accuracy: 0.01)
     }
 
     func testTextRolesMeetWCAGAAOnEveryLightSurface() {
