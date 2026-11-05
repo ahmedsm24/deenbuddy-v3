@@ -53,6 +53,7 @@ struct HomeDashboardView: View {
                     }
                 }
                 .ignoresSafeArea(edges: .top)
+                .softTopScrollEdge()
             }
             .background(DBColor.ivory.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
@@ -90,6 +91,19 @@ struct HomeDashboardView: View {
             }
         case .showSettings:
             presentedSheet = .settings
+        }
+    }
+}
+
+private extension View {
+    /// Fades content that scrolls under the status bar, which Home's hidden
+    /// navigation bar would otherwise leave colliding with the clock.
+    @ViewBuilder
+    func softTopScrollEdge() -> some View {
+        if #available(iOS 26.0, *) {
+            scrollEdgeEffectStyle(.soft, for: .top)
+        } else {
+            self
         }
     }
 }
@@ -330,7 +344,7 @@ private struct TogetherHomeCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DBSpacing.md) {
             Color.clear
-                .frame(height: 120)
+                .frame(height: 160)
                 .overlay { ArtworkImage(slot: .togetherHero) }
                 .clipShape(RoundedRectangle(cornerRadius: DBRadius.tile, style: .continuous))
                 .accessibilityHidden(true)

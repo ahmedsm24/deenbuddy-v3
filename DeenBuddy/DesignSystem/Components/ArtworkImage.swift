@@ -4,19 +4,45 @@ import UIKit
 
 /// Shows the artwork in an asset-catalog slot, or a soft gradient placeholder
 /// while the slot is empty. Callers size it with a frame or a background and
-/// clip it; the image fills that space without distortion.
+/// clip it; the image fills that space without distortion, keeping the slot's
+/// `focus` in view when it has to crop.
 struct ArtworkImage: View {
     let slot: ArtworkSlot
     var fallback: ArtworkSlot?
 
     var body: some View {
         if let image = UIImage(named: slot.assetName) ?? fallback.flatMap({ UIImage(named: $0.assetName) }) {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFill()
-                .accessibilityHidden(true)
+            GeometryReader { proxy in
+                let frame = proxy.size
+                let scale = max(frame.width / image.size.width, frame.height / image.size.height)
+                let filled = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+                // The pack's images are small (about 250 by 350 pixels), so they are
+                // always enlarged on screen.
+                Image(uiImage: image)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: filled.width, height: filled.height)
+                    .offset(
+                        x: (frame.width - filled.width) * slot.focus.x,
+                        y: (frame.height - filled.height) * slot.focus.y
+                    )
+            }
+            .accessibilityHidden(true)
         } else {
             ArtworkPlaceholder(slot: slot)
+        }
+    }
+}
+
+extension ArtworkSlot {
+    /// Which part of the image stays visible when it is cropped: 0 keeps the
+    /// top or leading edge, 1 the bottom or trailing edge.
+    var focus: UnitPoint {
+        switch self {
+        case .quranHeader: UnitPoint(x: 0.5, y: 0)
+        case .togetherHero: UnitPoint(x: 0.5, y: 0.4)
+        case .birthdayHero, .homeHero, .prayerHeader, .duasHeader, .nightModeBackdrop,
+             .silversCornerHeader, .messagesHeader: .center
         }
     }
 }
