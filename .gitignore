@@ -13,4 +13,8 @@ xcuserdata/
 *.xcresult/
 build/
 
+# Handoff binaries (manifest + instructions are committed)
+exports/*.zip
+exports/*.bundle
+
 .DS_Store

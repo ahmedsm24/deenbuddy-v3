@@ -1,0 +1,63 @@
+# Deen Buddy V3 — Full Source Handoff manifest
+# Generated: 2026-11-07 (packaging Mac, CP1 baseline 5ab623d)
+
+## Archive
+
+| Artifact | Size (bytes) | SHA-256 |
+|---|---:|---|
+| DeenBuddy_V3_Full_Source_Handoff.zip | 23509621 | 4f9dd49509443d9c8a46ff8841d01902a931ddb8713e4bb452819ecbf4c48d8b |
+
+Verify:
+
+```sh
+shasum -a 256 -c DeenBuddy_V3_Full_Source_Handoff.sha256
+```
+
+(Use the line below in a one-line `.sha256` checksum file if your tooling expects GNU format.)
+
+```
+4f9dd49509443d9c8a46ff8841d01902a931ddb8713e4bb452819ecbf4c48d8b  DeenBuddy_V3_Full_Source_Handoff.zip
+```
+
+## Optional git provenance bundle
+
+| Artifact | SHA-256 |
+|---|---|
+| deen-buddy-cp1.bundle | 22069063 | 5d5f6cb68bbaf1cdbe02b19996590bbdccb74f45d3d9a8d7caf742b20726816e |
+
+Clone from bundle:
+
+```sh
+git clone deen-buddy-cp1.bundle deen-buddy
+git checkout cursor/checkpoint-1-native-foundation-7d18
+```
+
+## Top-level source directory checksum notes
+
+Aggregate SHA-256 over all file hashes in each tree (excluding `.build/`):
+
+| Directory | Aggregate SHA-256 |
+|---|---|
+| `Packages/` | 98efd9ea10d929103cfe1284d19a79b5ea877195b3de1184638e1695dc51a051 |
+| `DeenBuddy/` | 9cbeadb2e05b78e5bf68e2dc361e0220b6c71cf59a58ee20daa921ac293215a4 |
+| `DeenBuddyUITests/` | 973cfe1af5c5a13f815bbf8a1b4de1c91082378fb838df98a113ce4bdfeab9fa |
+| `Design/` | 9764888241843f498962a3667ed90bb71aeab4169661842d48cf156d0e2ac7e2 |
+| `docs/` | 4cbbba02a9578e9892e82b1f2933212009650acd8066d216fc354c8fdb4e0560 |
+
+## Zip contents summary
+
+- **198 files** in archive (~24.1 MB uncompressed per `unzip -l`)
+- **Included:** `Packages/`, `DeenBuddy/`, `DeenBuddyUITests/`, `Design/ArtworkPack/`, `docs/` (incl. evidence + 20 screenshots), `project.yml`, `README.md`, `.gitignore`, `GPT6_ASTRA_TAKEOVER.md`
+- **Excluded:** `.git/`, `DeenBuddy.xcodeproj/` (regenerate with XcodeGen), `build/`, `DerivedData/`, `.build/`, `*.xcresult/`, `exports/`, `node_modules/`, `.DS_Store`
+
+## Extract-and-build verification (packaging run)
+
+- **xcodegen generate:** PASS
+- **xcodebuild build** (Debug, iPhone 17 Simulator, iOS 27.2): **PASS**
+- **Full test suite:** not re-run during packaging (see `docs/evidence/checkpoint-1/mac-verification.log` for prior 101-test PASS)
+
+## Baseline
+
+- Branch: `cursor/checkpoint-1-native-foundation-7d18`
+- Commit: `5ab623d587965ef15e0fc929650f5e9e4a6922b2`
+- Working tree at zip time: clean (no uncommitted files in archive)
