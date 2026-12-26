@@ -1,0 +1,26 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> test
+> node --test test/*.test.js
+
+✔ Apple signature, audience, code exchange, one-use nonce, and sign-out are enforced (3713.238183ms)
+✔ expired sessions and unauthenticated requests fail closed (35.392489ms)
+✔ invitations cannot pair the owner, a third user, or an already paired account (277.605275ms)
+✔ expired invitations release the owner's slot (96.424112ms)
+✔ fingerprint confirmation and mutual category consent precede relay (148.516844ms)
+✔ ciphertext writes are idempotent and actor-bound; plaintext and extra fields are rejected (210.877951ms)
+✔ consent withdrawal purges only withdrawn categories and invalidates a stale cursor and write (156.689949ms)
+✔ shared erase removes only the actor's events and revocation purges all server ciphertext (203.334916ms)
+✔ expiry maintenance purges check-ins while retaining proposal anchors (198.380743ms)
+✔ per-account request limit blocks an over-limit request (40.791687ms)
+✔ independent peer key agreement authenticates ciphertext across the Worker relay (135.402129ms)
+✔ the Worker is disabled by default before touching auth or storage (4.836645ms)
+✔ recipient decline requires authentication and invalidates an unredeemed invitation (100.269457ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5725.196746

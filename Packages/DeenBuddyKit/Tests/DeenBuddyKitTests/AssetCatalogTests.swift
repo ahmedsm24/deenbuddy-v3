@@ -50,23 +50,28 @@ final class AssetCatalogTests: XCTestCase {
         XCTAssertEqual(try catalogColor(named: "LaunchBackground"), Palette.ivory)
     }
 
-    func testAppIconSetExists() throws {
+    func testAppIconSetContainsItsUniversalImage() throws {
         let object = try jsonObject(at: RepositoryPaths.assetCatalog.appendingPathComponent("AppIcon.appiconset/Contents.json"))
-        XCTAssertNotNil(object["images"] as? [[String: Any]])
+        let images = try XCTUnwrap(object["images"] as? [[String: Any]])
+        let name = try XCTUnwrap(images.first?["filename"] as? String)
+        let png = try Data(contentsOf: RepositoryPaths.assetCatalog.appendingPathComponent("AppIcon.appiconset/\(name)"))
+        XCTAssertEqual(Array(png.prefix(8)), [137, 80, 78, 71, 13, 10, 26, 10])
+        XCTAssertEqual(Array(png.dropFirst(16).prefix(8)), [0, 0, 4, 0, 0, 0, 4, 0])
+        XCTAssertEqual(png.dropFirst(25).first, 2, "App icon is opaque RGB")
     }
 
-    func testInfoPlistUsesTheLaunchColorAndLightAppearance() throws {
+    func testInfoPlistUsesTheLaunchColorAndAllowsBothThemes() throws {
         let plist = try infoPlist()
         XCTAssertEqual(plist["CFBundleDisplayName"] as? String, "Deen Buddy")
-        XCTAssertEqual(plist["UIUserInterfaceStyle"] as? String, "Light")
+        XCTAssertNil(plist["UIUserInterfaceStyle"])
         let launch = try XCTUnwrap(plist["UILaunchScreen"] as? [String: Any])
         XCTAssertEqual(launch["UIColorName"] as? String, "LaunchBackground")
     }
 
-    /// Checkpoint 1 needs no location, camera, photos, contacts, or other permission.
-    func testInfoPlistRequestsNoPermissions() throws {
+    /// Prayer and Qibla request foreground location only.
+    func testInfoPlistDeclaresOnlyForegroundLocation() throws {
         let usageKeys = try infoPlist().keys.filter { $0.hasSuffix("UsageDescription") }
-        XCTAssertEqual(usageKeys, [])
+        XCTAssertEqual(usageKeys, ["NSLocationWhenInUseUsageDescription"])
     }
 
     // MARK: Helpers

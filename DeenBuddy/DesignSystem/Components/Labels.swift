@@ -61,6 +61,7 @@ struct IconBadge: View {
 
 struct StorageIssueBanner: View {
     let error: DomainStoreError
+    var onRetry: (() -> Void)?
     let onDismiss: () -> Void
 
     var body: some View {
@@ -76,6 +77,10 @@ struct StorageIssueBanner: View {
                     .font(.footnote)
                     .foregroundStyle(DBColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+                if let onRetry {
+                    Button("Retry", action: onRetry)
+                        .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+                }
                 Button(action: onDismiss) {
                     Text("Dismiss")
                         .frame(minWidth: 44, minHeight: 44, alignment: .leading)
@@ -91,14 +96,16 @@ struct StorageIssueBanner: View {
     }
 
     private var title: String {
-        error.isReadFailure
-            ? "Some saved settings couldn't be read."
-            : "A change couldn't be saved on this iPhone."
+        switch error {
+        case .deleteFailed: "Data deletion did not finish."
+        default:
+            error.isReadFailure ? "Some saved settings couldn't be read." : "A change couldn't be saved on this iPhone."
+        }
     }
 
     private var detail: String {
-        error.isReadFailure
-            ? "Deen Buddy is using its defaults for now. Choosing a setting again saves it fresh."
-            : "It still applies until you close Deen Buddy."
+        if case .deleteFailed = error { return "Some items may remain. Review your data and try deletion again." }
+        if error.isReadFailure { return "Unlock your iPhone and retry. The original files are kept." }
+        return "Retry any pending changes, or choose the setting again when storage is available."
     }
 }

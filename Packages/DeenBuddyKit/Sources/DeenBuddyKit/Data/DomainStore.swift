@@ -40,20 +40,26 @@ public struct DomainStore<Domain: DataDomain>: Sendable {
     }
 
     public func fileURL<Record: DomainRecord>(for type: Record.Type) -> URL where Record.Domain == Domain {
-        directory.appendingPathComponent("\(Record.recordKey).json", isDirectory: false)
+        recordDirectory(for: type).appendingPathComponent("\(Record.recordKey).json", isDirectory: false)
     }
 
-    /// Returns `nil` only when no file exists for the record.
+    private func recordDirectory<Record: DomainRecord>(for type: Record.Type) -> URL where Record.Domain == Domain {
+        if Domain.kind == .private, [CompanionConversation.recordKey, CompanionMemory.recordKey].contains(Record.recordKey) {
+            return directory.appendingPathComponent("OnDevice", isDirectory: true)
+        }
+        return directory
+    }
+
+    /// Treats an explicit missing-file result as absent. Other read failures
+    /// are surfaced so locked or unreadable data is never mistaken for a new install.
     public func load<Record: DomainRecord>(_ type: Record.Type) throws -> Record? where Record.Domain == Domain {
         try validate(type)
         let url = fileURL(for: type)
-        guard FileManager.default.fileExists(atPath: url.path) else {
-            return nil
-        }
-
         let data: Data
         do {
             data = try Data(contentsOf: url)
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile {
+            return nil
         } catch {
             throw DomainStoreError.unreadable(recordKey: Record.recordKey, reason: String(describing: error))
         }
@@ -99,7 +105,17 @@ public struct DomainStore<Domain: DataDomain>: Sendable {
         }
 
         do {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let parent = recordDirectory(for: Record.self)
+            try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+            #if os(iOS)
+            if Domain.kind == .private, [CompanionConversation.recordKey, CompanionMemory.recordKey].contains(Record.recordKey) {
+                // Fail closed if the directory cannot be protected from backups.
+                var values = URLResourceValues()
+                values.isExcludedFromBackup = true
+                var protectedDirectory = parent
+                try protectedDirectory.setResourceValues(values)
+            }
+            #endif
             try data.write(to: fileURL(for: Record.self), options: Self.writingOptions)
         } catch {
             throw DomainStoreError.writeFailed(recordKey: Record.recordKey, reason: String(describing: error))
@@ -160,5 +176,26 @@ public struct DomainStore<Domain: DataDomain>: Sendable {
         }
         #endif
         return options
+    }
+}
+
+public extension DomainStore where Domain == PrivateDomain {
+    /// Installs a validated staging file into the private data inventory.
+    func installQuranAudio(_ staged: URL, for surah: Int) throws {
+        guard let destination = QuranImport.fileURL(for: surah, in: directory) else {
+            throw CocoaError(.fileWriteInvalidFileName)
+        }
+        let files = FileManager.default
+        let folder = destination.deletingLastPathComponent()
+        try files.createDirectory(at: folder, withIntermediateDirectories: true)
+        #if os(iOS)
+        var localFolder = folder
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try localFolder.setResourceValues(values)
+        try files.setAttributes([.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication],
+                                ofItemAtPath: staged.path)
+        #endif
+        try files.moveItem(at: staged, to: destination)
     }
 }

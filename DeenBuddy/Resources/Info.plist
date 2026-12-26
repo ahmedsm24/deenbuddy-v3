@@ -27,6 +27,27 @@
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Use your location on this iPhone to calculate prayer times and find the Qibla.</string>
+	<key>DeenBuddyTogetherURL</key>
+	<string>$(DEEN_BUDDY_TOGETHER_URL)</string>
+	<key>DeenBuddyTogetherAuth</key>
+	<string>$(DEEN_BUDDY_TOGETHER_AUTH)</string>
+	<key>DeenBuddyInvitationHost</key>
+    <string>$(DEEN_BUDDY_INVITATION_HOST)</string>
+    <key>CFBundleURLTypes</key>
+    <array><dict>
+        <key>CFBundleURLName</key><string>com.ahmedabdulnaoman.deenbuddy.invitation</string>
+        <key>CFBundleURLSchemes</key><array><string>deenbuddy-dev</string></array>
+    </dict></array>
+	<key>UIBackgroundModes</key>
+	<array><string>audio</string></array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>PlayfairDisplay.ttf</string>
+		<string>DMSans.ttf</string>
+		<string>NotoNaskhArabic.ttf</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
@@ -36,7 +57,5 @@
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
-	<key>UIUserInterfaceStyle</key>
-	<string>Light</string>
 </dict>
 </plist>

@@ -65,9 +65,9 @@ struct BirthdayPresentationView: View {
     }
 
     private var giftPage: some View {
-        VStack(spacing: DBSpacing.xl) {
+        VStack(spacing: DBSpacing.lg) {
             Color.clear
-                .frame(width: 220, height: 280)
+                .frame(width: 156, height: 188)
                 .overlay { ArtworkImage(slot: .birthdayHero, fallback: .homeHero) }
                 .clipShape(ArchShape())
                 .overlay(ArchShape().stroke(DBColor.antiqueGold.opacity(0.7), lineWidth: 1.5))
@@ -82,8 +82,7 @@ struct BirthdayPresentationView: View {
             }
 
             VStack(spacing: DBSpacing.xs) {
-                Text(GiftAttribution.recipientLine)
-                Text(GiftAttribution.creatorLine)
+                Text(GiftAttribution.dedication)
             }
             .font(DBFont.heading(.title3))
             .foregroundStyle(DBColor.textPrimary)
@@ -91,6 +90,18 @@ struct BirthdayPresentationView: View {
             .opacity(isAttributionRevealed ? 1 : 0)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("birthday.attribution")
+
+            VStack(spacing: DBSpacing.sm) {
+                Text(GiftAttribution.origin)
+                Text("To help complete the app, please reach out to")
+                if let email = URL(string: "mailto:" + GiftAttribution.contactEmail) {
+                    Link(GiftAttribution.contactEmail, destination: email)
+                        .foregroundStyle(DBColor.textAccent)
+                }
+            }
+            .font(DBFont.body())
+            .foregroundStyle(DBColor.textPrimary)
+            .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
     }
@@ -163,7 +174,7 @@ struct BirthdayPresentationView: View {
 
     private var footer: some View {
         VStack(spacing: DBSpacing.lg) {
-            PageDots(count: Step.allCases.count, index: step.rawValue)
+            if !model.isDedicationUpdate { PageDots(count: Step.allCases.count, index: step.rawValue) }
             Button(primaryTitle, action: advance)
                 .buttonStyle(.dbPrimary)
                 .disabled(step == .name && candidate == nil)
@@ -175,7 +186,7 @@ struct BirthdayPresentationView: View {
 
     private var primaryTitle: String {
         switch step {
-        case .gift: "Open your gift"
+        case .gift: model.isDedicationUpdate ? "Continue" : "Open your gift"
         case .welcome: "Continue"
         case .name: "Begin"
         }
@@ -201,6 +212,10 @@ struct BirthdayPresentationView: View {
     }
 
     private func advance() {
+        if model.isDedicationUpdate {
+            model.completeBirthdayPresentation(.finished)
+            return
+        }
         switch step {
         case .gift:
             go(to: .welcome)

@@ -1,8 +1,13 @@
+// DeenBuddy/App/MainTabView.swift
 import DeenBuddyKit
 import SwiftUI
 
+@MainActor
 struct MainTabView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+    @StateObject private var quranAudio = QuranAudioPlayer()
+    @Binding var incomingInvitation: TogetherInvitation?
 
     var body: some View {
         @Bindable var model = model
@@ -13,6 +18,16 @@ struct MainTabView: View {
                     .tag(tab)
             }
         }
+        .font(DBFont.body())
+        .environmentObject(quranAudio)
+        .task(id: scenePhase) {
+            if scenePhase == .active { try? await PrayerAlerts.refresh(model) }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { quranAudio.persist() }
+        }
+        .onDisappear { quranAudio.teardown() }
+
     }
 
     @ViewBuilder
@@ -20,27 +35,34 @@ struct MainTabView: View {
         switch tab {
         case .home:
             HomeDashboardView()
-        case .prayer:
-            UpcomingTab(feature: .prayer)
         case .quran:
-            UpcomingTab(feature: .quran)
-        case .duas:
-            UpcomingTab(feature: .duas)
+            NavigationStack { FeatureDestination(feature: .quran) }
         case .together:
-            TogetherView()
+            TogetherView(incoming: $incomingInvitation)
+        case .aiCompanion:
+            NavigationStack { CompanionView() }
+        case .more:
+            NavigationStack { SpacesView(kind: .more) }
         }
     }
 }
 
-/// A tab whose feature arrives in a later checkpoint. The screen carries its
-/// own title, so the empty navigation bar is hidden.
-private struct UpcomingTab: View {
+struct FeatureDestination: View {
     let feature: Feature
 
     var body: some View {
-        NavigationStack {
-            UpcomingFeatureView(feature: feature)
-                .toolbar(.hidden, for: .navigationBar)
+        switch feature {
+        case .quran: QuranLibraryView()
+        case .dhikr: DhikrView()
+        case .journal: PrivateEntriesView(kind: .journal)
+        case .prayer: PrayerView()
+        case .qibla: QiblaView()
+        case .duas: DuasView()
+        case .aiCompanion: CompanionView()
+        case .forYou: ForYouView()
+        case .moments: SpacesView(kind: .moments)
+        case .silversCorner: SilverCornerView()
+        default: UpcomingFeatureView(feature: feature)
         }
     }
 }

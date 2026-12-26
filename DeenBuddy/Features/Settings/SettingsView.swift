@@ -26,13 +26,20 @@ struct SettingsView: View {
         List {
             if let error = model.lastStorageError {
                 Section {
-                    StorageIssueBanner(error: error) { model.clearStorageError() }
+                    StorageIssueBanner(error: error, onRetry: model.canRetryStorage ? { model.retryStorage() } : nil) { model.clearStorageError() }
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
             }
 
             Section("Personalization") {
+                NavigationLink {
+                    PersonalStudioView()
+                } label: {
+                    Label("Personal Studio", systemImage: "paintpalette.fill")
+                }
+                .accessibilityIdentifier("settings.studio")
+
                 NavigationLink {
                     MyNameView(current: model.namePreference)
                 } label: {
@@ -47,8 +54,14 @@ struct SettingsView: View {
             }
 
             Section {
+                NavigationLink {
+                    PrivacyDataView()
+                } label: {
+                    Label("Privacy & Data", systemImage: "lock.shield")
+                }
+                .accessibilityIdentifier("settings.privacyData")
                 Label {
-                    Text("No account, no ads, and no analytics. Deen Buddy keeps what you choose on this iPhone and doesn't send anything over the internet.")
+                    Text("Personal tools work without an account or internet. Together only shares what you and your partner explicitly enable.")
                         .font(.subheadline)
                         .foregroundStyle(DBColor.textPrimary)
                 } icon: {

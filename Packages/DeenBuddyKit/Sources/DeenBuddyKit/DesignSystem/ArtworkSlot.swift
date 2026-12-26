@@ -9,6 +9,7 @@ import Foundation
 public enum ArtworkSlot: String, CaseIterable, Sendable {
     case birthdayHero = "BirthdayHero"
     case homeHero = "HomeHero"
+    case sanctuaryHero = "SanctuaryHero"
     case prayerHeader = "PrayerHeader"
     case quranHeader = "QuranHeader"
     case duasHeader = "DuasHeader"
@@ -24,7 +25,7 @@ public enum ArtworkSlot: String, CaseIterable, Sendable {
     public var packSection: String {
         switch self {
         case .birthdayHero: "Home (or a dedicated birthday piece, if the pack has one)"
-        case .homeHero: "Home"
+        case .homeHero, .sanctuaryHero: "Home"
         case .prayerHeader: "Prayer"
         case .quranHeader: "Quran"
         case .duasHeader: "Duas"

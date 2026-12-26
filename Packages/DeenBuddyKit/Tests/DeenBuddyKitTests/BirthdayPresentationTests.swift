@@ -7,6 +7,29 @@ final class BirthdayPresentationTests: XCTestCase {
         XCTAssertEqual(GiftAttribution.lines, ["Built for Hamna Tameez", "by Ahmed Abdul Naoman"])
     }
 
+    @MainActor
+    func testLegacyCompletionShowsRevisedDedicationOnceWithoutResettingPreferences() throws {
+        let root = try makeTemporaryRoot()
+        defer { removeTemporaryRoot(root) }
+        let stack = LocalDataStack(rootDirectory: root)
+        let store = stack.privateStore
+        try BirthdayPresentationService(store: store).markCompleted(.finished, at: Fixed.instant)
+        let url = store.fileURL(for: BirthdayPresentationRecord.self)
+        var envelope = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var payload = try XCTUnwrap(envelope["payload"] as? [String: Any])
+        payload.removeValue(forKey: "dedicationRevision")
+        envelope["payload"] = payload
+        try JSONSerialization.data(withJSONObject: envelope).write(to: url)
+        try store.save(NamePreference.full)
+
+        let upgraded = AppModel(dataStack: stack)
+        XCTAssertTrue(upgraded.isBirthdayPresentationPending)
+        XCTAssertTrue(upgraded.isDedicationUpdate)
+        upgraded.completeBirthdayPresentation(.finished)
+        XCTAssertEqual(upgraded.namePreference, .full)
+        XCTAssertFalse(AppModel(dataStack: stack).isBirthdayPresentationPending)
+    }
+
     func testPresentsOnFreshInstall() throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
@@ -56,7 +79,7 @@ final class BirthdayPresentationTests: XCTestCase {
 
 @MainActor
 final class AppModelTests: XCTestCase {
-    func testFirstLaunchPresentsWithTheSuggestedName() throws {
+    func testFirstLaunchPresentsWithTheSuggestedName() async throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
         let model = AppModel(dataStack: LocalDataStack(rootDirectory: root), now: { Fixed.instant })
@@ -67,7 +90,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertNil(model.lastStorageError)
     }
 
-    func testFinishingWithANameChoicePersistsBothAcrossRelaunch() throws {
+    func testFinishingWithANameChoicePersistsBothAcrossRelaunch() async throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
         let first = AppModel(dataStack: LocalDataStack(rootDirectory: root), now: { Fixed.instant })
@@ -80,7 +103,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(relaunched.greeting, "Assalamu Alaikum, Hamna Tameez 🌷")
     }
 
-    func testSkippingKeepsTheDefaultNameAndIsNotShownAgain() throws {
+    func testSkippingKeepsTheDefaultNameAndIsNotShownAgain() async throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
         AppModel(dataStack: LocalDataStack(rootDirectory: root)).completeBirthdayPresentation(.skipped)
@@ -90,7 +113,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(relaunched.displayName, "Hamna")
     }
 
-    func testPresentationIsDismissedEvenWhenSavingFails() throws {
+    func testPresentationIsDismissedEvenWhenSavingFails() async throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
         let stack = LocalDataStack(rootDirectory: root)
@@ -104,7 +127,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertNotNil(model.lastStorageError)
     }
 
-    func testCorruptedNameFileFallsBackToTheDefaultAndIsReportedAsAReadFailure() throws {
+    func testCorruptedNameFileFallsBackToTheDefaultAndIsReportedAsAReadFailure() async throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
         let stack = LocalDataStack(rootDirectory: root)
@@ -121,7 +144,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: url), garbage, "loading never overwrites the file")
     }
 
-    func testNameChangesApplyImmediatelyAndPersist() throws {
+    func testNameChangesApplyImmediatelyAndPersist() async throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
         let model = AppModel(dataStack: LocalDataStack(rootDirectory: root))
@@ -132,7 +155,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(AppModel(dataStack: LocalDataStack(rootDirectory: root)).displayName, "Hamna Jaan")
     }
 
-    func testErasingAllDataNeverBringsTheAttributionBack() throws {
+    func testErasingAllDataNeverBringsTheAttributionBack() async throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
         let stack = LocalDataStack(rootDirectory: root)
@@ -145,7 +168,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(model.displayName, "Hamna")
         XCTAssertFalse(model.isBirthdayPresentationPending)
         XCTAssertNil(model.lastStorageError)
-        XCTAssertEqual(stack.inventory().files.map(\.relativePath), ["Private/onboarding.birthday-presentation.json"])
+        XCTAssertEqual(try stack.inventory().files.map(\.relativePath), ["Private/onboarding.birthday-presentation.json"])
         XCTAssertEqual(
             try stack.privateStore.load(BirthdayPresentationRecord.self),
             BirthdayPresentationRecord(outcome: .skipped, completedAt: Fixed.instant),
@@ -156,7 +179,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(relaunched.displayName, "Hamna")
     }
 
-    func testErasingBeforeThePresentationRanLeavesItPending() throws {
+    func testErasingBeforeThePresentationRanLeavesItPending() async throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
         let stack = LocalDataStack(rootDirectory: root)
@@ -165,6 +188,6 @@ final class AppModelTests: XCTestCase {
         model.eraseAllData()
 
         XCTAssertTrue(model.isBirthdayPresentationPending)
-        XCTAssertTrue(stack.inventory().isEmpty)
+        XCTAssertTrue(try stack.inventory().isEmpty)
     }
 }

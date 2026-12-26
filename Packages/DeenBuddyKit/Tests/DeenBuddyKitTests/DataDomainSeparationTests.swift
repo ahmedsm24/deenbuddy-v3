@@ -76,10 +76,15 @@ final class DataDomainSeparationTests: XCTestCase {
             XCTAssertNil(bytes.range(of: Data(BirthdayPresentationRecord.recordKey.utf8)))
         }
 
-        let outbound = try SharedOutbound.encode(ledger, preparedAt: Fixed.instant)
+        let outbound = try SharedOutbound.completion(XCTUnwrap(ledger.completionEvents.first))
         XCTAssertNil(outbound.range(of: secret))
-        let envelope = try XCTUnwrap(JSONSerialization.jsonObject(with: outbound) as? [String: Any])
-        XCTAssertEqual(envelope["domain"] as? String, "shared")
+        XCTAssertNil(outbound.range(of: Data("America/Chicago".utf8)))
+        let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: outbound) as? [String: Any])
+        XCTAssertEqual(Set(payload.keys), ["id", "habitID", "habitRevision", "logicalDay", "version"])
+
+        let encouragement = try SharedOutbound.encouragement(XCTUnwrap(ledger.encouragements.first))
+        let encouragementPayload = try XCTUnwrap(JSONSerialization.jsonObject(with: encouragement) as? [String: Any])
+        XCTAssertEqual(Set(encouragementPayload.keys), ["id", "template"])
     }
 
     func testEveryRecordTypeDeclaresOnlyCategoriesOfItsOwnDomain() {
@@ -94,14 +99,28 @@ final class DataDomainSeparationTests: XCTestCase {
             [
                 "NamePreference": .private,
                 "BirthdayPresentationRecord": .private,
+                "AppTourRecord": .private,
                 "ExperiencePreference": .private,
+                "ThemePreference": .private,
+                "QuranReading": .private,
+                "DhikrProgress": .private,
+                "PrivateEntries": .private,
+                "CompanionConversation": .private,
+                "CompanionMemory": .private,
+                "QuranListening": .private,
+                "PrayerPreference": .private,
+                "PrayerHistory": .private,
+                "DuaFavorites": .private,
+                "ReminderPreference": .private,
+                "PrayerReminderPreference": .private,
                 "ExcusalLog": .private,
                 "TogetherLedger": .shared,
+                "TogetherSyncState": .shared,
             ]
         )
     }
 
-    func testSharedRecordDeclaringPrivateCategoryIsRefusedByStoreAndOutbound() throws {
+    func testSharedRecordDeclaringPrivateCategoryIsRefusedByStore() throws {
         let root = try makeTemporaryRoot()
         defer { removeTemporaryRoot(root) }
         let stack = LocalDataStack(rootDirectory: root)
@@ -109,9 +128,6 @@ final class DataDomainSeparationTests: XCTestCase {
 
         XCTAssertThrowsError(try stack.sharedStore.save(record)) { error in
             XCTAssertEqual(error as? DomainStoreError, .categoryDomainMismatch(recordKey: "test.mislabeled", category: "journal"))
-        }
-        XCTAssertThrowsError(try SharedOutbound.encode(record)) { error in
-            XCTAssertEqual(error as? SharedOutbound.Failure, .containsPrivateCategory("journal"))
         }
         XCTAssertEqual(stack.sharedStore.storedRecordKeys(), [])
     }

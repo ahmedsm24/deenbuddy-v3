@@ -1,0 +1,292 @@
+Test Suite 'All tests' started at 2026-11-07 15:06:52.577
+Test Suite 'debug.xctest' started at 2026-11-07 15:06:52.578
+Test Suite 'AppModelTests' started at 2026-11-07 15:06:52.578
+Test Case 'AppModelTests.testCorruptedNameFileFallsBackToTheDefaultAndIsReportedAsAReadFailure' started at 2026-11-07 15:06:52.578
+Test Case 'AppModelTests.testCorruptedNameFileFallsBackToTheDefaultAndIsReportedAsAReadFailure' passed (0.005 seconds)
+Test Case 'AppModelTests.testErasingAllDataNeverBringsTheAttributionBack' started at 2026-11-07 15:06:52.583
+Test Case 'AppModelTests.testErasingAllDataNeverBringsTheAttributionBack' passed (0.013 seconds)
+Test Case 'AppModelTests.testErasingBeforeThePresentationRanLeavesItPending' started at 2026-11-07 15:06:52.597
+Test Case 'AppModelTests.testErasingBeforeThePresentationRanLeavesItPending' passed (0.001 seconds)
+Test Case 'AppModelTests.testFinishingWithANameChoicePersistsBothAcrossRelaunch' started at 2026-11-07 15:06:52.597
+Test Case 'AppModelTests.testFinishingWithANameChoicePersistsBothAcrossRelaunch' passed (0.004 seconds)
+Test Case 'AppModelTests.testFirstLaunchPresentsWithTheSuggestedName' started at 2026-11-07 15:06:52.602
+Test Case 'AppModelTests.testFirstLaunchPresentsWithTheSuggestedName' passed (0.001 seconds)
+Test Case 'AppModelTests.testNameChangesApplyImmediatelyAndPersist' started at 2026-11-07 15:06:52.602
+Test Case 'AppModelTests.testNameChangesApplyImmediatelyAndPersist' passed (0.005 seconds)
+Test Case 'AppModelTests.testPresentationIsDismissedEvenWhenSavingFails' started at 2026-11-07 15:06:52.608
+Test Case 'AppModelTests.testPresentationIsDismissedEvenWhenSavingFails' passed (0.001 seconds)
+Test Case 'AppModelTests.testSkippingKeepsTheDefaultNameAndIsNotShownAgain' started at 2026-11-07 15:06:52.609
+Test Case 'AppModelTests.testSkippingKeepsTheDefaultNameAndIsNotShownAgain' passed (0.003 seconds)
+Test Suite 'AppModelTests' passed at 2026-11-07 15:06:52.612
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.034 (0.034) seconds
+Test Suite 'AssetCatalogTests' started at 2026-11-07 15:06:52.612
+Test Case 'AssetCatalogTests.testAccentAndLaunchColorsMatchThePalette' started at 2026-11-07 15:06:52.612
+Test Case 'AssetCatalogTests.testAccentAndLaunchColorsMatchThePalette' passed (0.001 seconds)
+Test Case 'AssetCatalogTests.testAppIconSetContainsItsUniversalImage' started at 2026-11-07 15:06:52.613
+Test Case 'AssetCatalogTests.testAppIconSetContainsItsUniversalImage' passed (0.001 seconds)
+Test Case 'AssetCatalogTests.testArtworkFolderContainsOnlyKnownSlots' started at 2026-11-07 15:06:52.613
+Test Case 'AssetCatalogTests.testArtworkFolderContainsOnlyKnownSlots' passed (0.0 seconds)
+Test Case 'AssetCatalogTests.testArtworkFolderProvidesANamespace' started at 2026-11-07 15:06:52.614
+Test Case 'AssetCatalogTests.testArtworkFolderProvidesANamespace' passed (0.0 seconds)
+Test Case 'AssetCatalogTests.testEveryArtworkSlotHasAnImageSet' started at 2026-11-07 15:06:52.614
+Test Case 'AssetCatalogTests.testEveryArtworkSlotHasAnImageSet' passed (0.001 seconds)
+Test Case 'AssetCatalogTests.testImageSetsContainOnlyReferencedFiles' started at 2026-11-07 15:06:52.615
+Test Case 'AssetCatalogTests.testImageSetsContainOnlyReferencedFiles' passed (0.001 seconds)
+Test Case 'AssetCatalogTests.testInfoPlistDeclaresOnlyForegroundLocation' started at 2026-11-07 15:06:52.615
+Test Case 'AssetCatalogTests.testInfoPlistDeclaresOnlyForegroundLocation' passed (0.001 seconds)
+Test Case 'AssetCatalogTests.testInfoPlistUsesTheLaunchColorAndAllowsBothThemes' started at 2026-11-07 15:06:52.616
+Test Case 'AssetCatalogTests.testInfoPlistUsesTheLaunchColorAndAllowsBothThemes' passed (0.0 seconds)
+Test Suite 'AssetCatalogTests' passed at 2026-11-07 15:06:52.616
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'AttributionPlacementTests' started at 2026-11-07 15:06:52.616
+Test Case 'AttributionPlacementTests.testCreatorNameIsWrittenOnlyInGiftAttribution' started at 2026-11-07 15:06:52.616
+Test Case 'AttributionPlacementTests.testCreatorNameIsWrittenOnlyInGiftAttribution' passed (0.022 seconds)
+Test Case 'AttributionPlacementTests.testOnlyTheBirthdayPresentationShowsTheAttribution' started at 2026-11-07 15:06:52.639
+Test Case 'AttributionPlacementTests.testOnlyTheBirthdayPresentationShowsTheAttribution' passed (0.004 seconds)
+Test Case 'AttributionPlacementTests.testResourcesDoNotContainTheAttribution' started at 2026-11-07 15:06:52.643
+Test Case 'AttributionPlacementTests.testResourcesDoNotContainTheAttribution' passed (0.0 seconds)
+Test Case 'AttributionPlacementTests.testSourcesAreFound' started at 2026-11-07 15:06:52.643
+Test Case 'AttributionPlacementTests.testSourcesAreFound' passed (0.001 seconds)
+Test Suite 'AttributionPlacementTests' passed at 2026-11-07 15:06:52.645
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.028 (0.028) seconds
+Test Suite 'BirthdayPresentationTests' started at 2026-11-07 15:06:52.645
+Test Case 'BirthdayPresentationTests.testAttributionIsExactlyAsSpecified' started at 2026-11-07 15:06:52.645
+Test Case 'BirthdayPresentationTests.testAttributionIsExactlyAsSpecified' passed (0.0 seconds)
+Test Case 'BirthdayPresentationTests.testCorruptedRecordDoesNotRepeatThePresentation' started at 2026-11-07 15:06:52.645
+Test Case 'BirthdayPresentationTests.testCorruptedRecordDoesNotRepeatThePresentation' passed (0.003 seconds)
+Test Case 'BirthdayPresentationTests.testFinishingIsPersistedAndNotShownAgain' started at 2026-11-07 15:06:52.648
+Test Case 'BirthdayPresentationTests.testFinishingIsPersistedAndNotShownAgain' passed (0.003 seconds)
+Test Case 'BirthdayPresentationTests.testPresentsOnFreshInstall' started at 2026-11-07 15:06:52.650
+Test Case 'BirthdayPresentationTests.testPresentsOnFreshInstall' passed (0.0 seconds)
+Test Case 'BirthdayPresentationTests.testSkippingAlsoCountsAsShown' started at 2026-11-07 15:06:52.650
+Test Case 'BirthdayPresentationTests.testSkippingAlsoCountsAsShown' passed (0.002 seconds)
+Test Case 'BirthdayPresentationTests.testUnreadableRecordDoesNotRepeatThePresentation' started at 2026-11-07 15:06:52.653
+Test Case 'BirthdayPresentationTests.testUnreadableRecordDoesNotRepeatThePresentation' passed (0.0 seconds)
+Test Suite 'BirthdayPresentationTests' passed at 2026-11-07 15:06:52.653
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Test Suite 'ContentAndNavigationTests' started at 2026-11-07 15:06:52.653
+Test Case 'ContentAndNavigationTests.testAvailableFeaturesAndUpcomingPrivacyExplanations' started at 2026-11-07 15:06:52.653
+Test Case 'ContentAndNavigationTests.testAvailableFeaturesAndUpcomingPrivacyExplanations' passed (0.0 seconds)
+Test Case 'ContentAndNavigationTests.testDailyEncouragementIsStableForADayAndRotatesThroughAllLines' started at 2026-11-07 15:06:52.653
+Test Case 'ContentAndNavigationTests.testDailyEncouragementIsStableForADayAndRotatesThroughAllLines' passed (0.001 seconds)
+Test Case 'ContentAndNavigationTests.testEncouragementCarriesNoReligiousCitations' started at 2026-11-07 15:06:52.654
+Test Case 'ContentAndNavigationTests.testEncouragementCarriesNoReligiousCitations' passed (0.002 seconds)
+Test Case 'ContentAndNavigationTests.testHijriDateForKnownUmmAlQuraDates' started at 2026-11-07 15:06:52.656
+Test Case 'ContentAndNavigationTests.testHijriDateForKnownUmmAlQuraDates' passed (0.004 seconds)
+Test Case 'ContentAndNavigationTests.testTabsAndFeatureRouting' started at 2026-11-07 15:06:52.660
+Test Case 'ContentAndNavigationTests.testTabsAndFeatureRouting' passed (0.001 seconds)
+Test Suite 'ContentAndNavigationTests' passed at 2026-11-07 15:06:52.661
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Test Suite 'DataControlTests' started at 2026-11-07 15:06:52.661
+Test Case 'DataControlTests.testAllPersistentDataGoesThroughTheDataStack' started at 2026-11-07 15:06:52.661
+Test Case 'DataControlTests.testAllPersistentDataGoesThroughTheDataStack' passed (0.052 seconds)
+Test Case 'DataControlTests.testDeleteAllDataRemovesBothDomainsAndAnythingElse' started at 2026-11-07 15:06:52.713
+Test Case 'DataControlTests.testDeleteAllDataRemovesBothDomainsAndAnythingElse' passed (0.012 seconds)
+Test Case 'DataControlTests.testExportContainsEveryFileAndKeepsOtherBytesRecoverable' started at 2026-11-07 15:06:52.725
+Test Case 'DataControlTests.testExportContainsEveryFileAndKeepsOtherBytesRecoverable' passed (0.017 seconds)
+Test Case 'DataControlTests.testInventoryListsEveryFileIncludingUnrecognizedOnes' started at 2026-11-07 15:06:52.742
+Test Case 'DataControlTests.testInventoryListsEveryFileIncludingUnrecognizedOnes' passed (0.014 seconds)
+Test Case 'DataControlTests.testRegistryListsEveryRecordTypeInTheSources' started at 2026-11-07 15:06:52.756
+Test Case 'DataControlTests.testRegistryListsEveryRecordTypeInTheSources' passed (0.002 seconds)
+Test Suite 'DataControlTests' passed at 2026-11-07 15:06:52.758
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.097 (0.097) seconds
+Test Suite 'DataDomainSeparationTests' started at 2026-11-07 15:06:52.758
+Test Case 'DataDomainSeparationTests.testCatalogMatchesSection8AndTheExcusedDayDecision' started at 2026-11-07 15:06:52.758
+Test Case 'DataDomainSeparationTests.testCatalogMatchesSection8AndTheExcusedDayDecision' passed (0.0 seconds)
+Test Case 'DataDomainSeparationTests.testDeletingOneDomainLeavesTheOtherIntact' started at 2026-11-07 15:06:52.759
+Test Case 'DataDomainSeparationTests.testDeletingOneDomainLeavesTheOtherIntact' passed (0.005 seconds)
+Test Case 'DataDomainSeparationTests.testDomainsUseDistinctDirectoriesAndProtectionClasses' started at 2026-11-07 15:06:52.764
+Test Case 'DataDomainSeparationTests.testDomainsUseDistinctDirectoriesAndProtectionClasses' passed (0.0 seconds)
+Test Case 'DataDomainSeparationTests.testEveryRecordTypeDeclaresOnlyCategoriesOfItsOwnDomain' started at 2026-11-07 15:06:52.764
+Test Case 'DataDomainSeparationTests.testEveryRecordTypeDeclaresOnlyCategoriesOfItsOwnDomain' passed (0.0 seconds)
+Test Case 'DataDomainSeparationTests.testPrivateAndSharedRecordsLiveInSeparateDirectories' started at 2026-11-07 15:06:52.764
+Test Case 'DataDomainSeparationTests.testPrivateAndSharedRecordsLiveInSeparateDirectories' passed (0.005 seconds)
+Test Case 'DataDomainSeparationTests.testPrivateFileCopiedIntoSharedDirectoryIsRejected' started at 2026-11-07 15:06:52.769
+Test Case 'DataDomainSeparationTests.testPrivateFileCopiedIntoSharedDirectoryIsRejected' passed (0.003 seconds)
+Test Case 'DataDomainSeparationTests.testPrivateValuesNeverAppearInSharedFilesOrOutboundBytes' started at 2026-11-07 15:06:52.772
+Test Case 'DataDomainSeparationTests.testPrivateValuesNeverAppearInSharedFilesOrOutboundBytes' passed (0.006 seconds)
+Test Case 'DataDomainSeparationTests.testSharedRecordDeclaringPrivateCategoryIsRefusedByStore' started at 2026-11-07 15:06:52.778
+Test Case 'DataDomainSeparationTests.testSharedRecordDeclaringPrivateCategoryIsRefusedByStore' passed (0.0 seconds)
+Test Suite 'DataDomainSeparationTests' passed at 2026-11-07 15:06:52.778
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.02 (0.02) seconds
+Test Suite 'DesignTokenTests' started at 2026-11-07 15:06:52.778
+Test Case 'DesignTokenTests.testContrastMathMatchesKnownValues' started at 2026-11-07 15:06:52.778
+Test Case 'DesignTokenTests.testContrastMathMatchesKnownValues' passed (0.0 seconds)
+Test Case 'DesignTokenTests.testPaletteMatchesSection4_3' started at 2026-11-07 15:06:52.778
+Test Case 'DesignTokenTests.testPaletteMatchesSection4_3' passed (0.0 seconds)
+Test Case 'DesignTokenTests.testRoseAndGoldAreDecorativeOnly' started at 2026-11-07 15:06:52.779
+Test Case 'DesignTokenTests.testRoseAndGoldAreDecorativeOnly' passed (0.0 seconds)
+Test Case 'DesignTokenTests.testTextRolesMeetWCAGAAOnEveryLightSurface' started at 2026-11-07 15:06:52.779
+Test Case 'DesignTokenTests.testTextRolesMeetWCAGAAOnEveryLightSurface' passed (0.0 seconds)
+Test Suite 'DesignTokenTests' passed at 2026-11-07 15:06:52.779
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'DomainStoreTests' started at 2026-11-07 15:06:52.779
+Test Case 'DomainStoreTests.testCorruptedFileIsReportedAndLeftUntouched' started at 2026-11-07 15:06:52.779
+Test Case 'DomainStoreTests.testCorruptedFileIsReportedAndLeftUntouched' passed (0.002 seconds)
+Test Case 'DomainStoreTests.testDeleteRemovesOnlyThatRecord' started at 2026-11-07 15:06:52.782
+Test Case 'DomainStoreTests.testDeleteRemovesOnlyThatRecord' passed (0.004 seconds)
+Test Case 'DomainStoreTests.testEnvelopeHeaderIsWritten' started at 2026-11-07 15:06:52.785
+Test Case 'DomainStoreTests.testEnvelopeHeaderIsWritten' passed (0.003 seconds)
+Test Case 'DomainStoreTests.testFailuresAreClassifiedAsReadOrWrite' started at 2026-11-07 15:06:52.788
+Test Case 'DomainStoreTests.testFailuresAreClassifiedAsReadOrWrite' passed (0.0 seconds)
+Test Case 'DomainStoreTests.testFileRenamedToAnotherRecordKeyIsRejected' started at 2026-11-07 15:06:52.789
+Test Case 'DomainStoreTests.testFileRenamedToAnotherRecordKeyIsRejected' passed (0.003 seconds)
+Test Case 'DomainStoreTests.testMissingRecordLoadsAsNil' started at 2026-11-07 15:06:52.791
+Test Case 'DomainStoreTests.testMissingRecordLoadsAsNil' passed (0.0 seconds)
+Test Case 'DomainStoreTests.testNewerSchemaVersionIsRejected' started at 2026-11-07 15:06:52.792
+Test Case 'DomainStoreTests.testNewerSchemaVersionIsRejected' passed (0.004 seconds)
+Test Case 'DomainStoreTests.testRecordKeyValidation' started at 2026-11-07 15:06:52.795
+Test Case 'DomainStoreTests.testRecordKeyValidation' passed (0.0 seconds)
+Test Case 'DomainStoreTests.testRoundTrip' started at 2026-11-07 15:06:52.796
+Test Case 'DomainStoreTests.testRoundTrip' passed (0.003 seconds)
+Test Case 'DomainStoreTests.testSaveReportsWriteFailure' started at 2026-11-07 15:06:52.799
+Test Case 'DomainStoreTests.testSaveReportsWriteFailure' passed (0.0 seconds)
+Test Case 'DomainStoreTests.testStoreRefusesInvalidRecordKey' started at 2026-11-07 15:06:52.799
+Test Case 'DomainStoreTests.testStoreRefusesInvalidRecordKey' passed (0.0 seconds)
+Test Case 'DomainStoreTests.testUnreadableFileIsReportedRatherThanTreatedAsMissing' started at 2026-11-07 15:06:52.799
+Test Case 'DomainStoreTests.testUnreadableFileIsReportedRatherThanTreatedAsMissing' passed (0.0 seconds)
+Test Suite 'DomainStoreTests' passed at 2026-11-07 15:06:52.800
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.02 (0.02) seconds
+Test Suite 'ExcusalTests' started at 2026-11-07 15:06:52.800
+Test Case 'ExcusalTests.testExcusalValidation' started at 2026-11-07 15:06:52.800
+Test Case 'ExcusalTests.testExcusalValidation' passed (0.0 seconds)
+Test Case 'ExcusalTests.testExcusalsArePrivateAndPauseNoticesAreShared' started at 2026-11-07 15:06:52.800
+Test Case 'ExcusalTests.testExcusalsArePrivateAndPauseNoticesAreShared' passed (0.0 seconds)
+Test Case 'ExcusalTests.testExcusedDaysAreInclusiveAndScoped' started at 2026-11-07 15:06:52.800
+Test Case 'ExcusalTests.testExcusedDaysAreInclusiveAndScoped' passed (0.0 seconds)
+Test Case 'ExcusalTests.testLedgerWithPauseNoticesRoundTripsThroughTheSharedStore' started at 2026-11-07 15:06:52.800
+Test Case 'ExcusalTests.testLedgerWithPauseNoticesRoundTripsThroughTheSharedStore' passed (0.004 seconds)
+Test Case 'ExcusalTests.testPauseNoticeCarriesOnlyTheAllowListedFields' started at 2026-11-07 15:06:52.804
+Test Case 'ExcusalTests.testPauseNoticeCarriesOnlyTheAllowListedFields' passed (0.0 seconds)
+Test Case 'ExcusalTests.testPrayerExcusalsNeverProduceAPartnerNotice' started at 2026-11-07 15:06:52.805
+Test Case 'ExcusalTests.testPrayerExcusalsNeverProduceAPartnerNotice' passed (0.0 seconds)
+Test Case 'ExcusalTests.testPrivateReasonNeverAppearsInSharedFilesOrOutboundBytes' started at 2026-11-07 15:06:52.805
+Test Case 'ExcusalTests.testPrivateReasonNeverAppearsInSharedFilesOrOutboundBytes' passed (0.005 seconds)
+Test Suite 'ExcusalTests' passed at 2026-11-07 15:06:52.810
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.01 (0.01) seconds
+Test Suite 'ExperienceTests' started at 2026-11-07 15:06:52.810
+Test Case 'ExperienceTests.testFiveExperiencesInSection5Order' started at 2026-11-07 15:06:52.810
+Test Case 'ExperienceTests.testFiveExperiencesInSection5Order' passed (0.0 seconds)
+Test Case 'ExperienceTests.testSwitchingExperienceRewritesOnlyItsOwnRecord' started at 2026-11-07 15:06:52.810
+Test Case 'ExperienceTests.testSwitchingExperienceRewritesOnlyItsOwnRecord' passed (0.016 seconds)
+Test Case 'ExperienceTests.testTheChosenExperienceIsAPrivatePreference' started at 2026-11-07 15:06:52.827
+Test Case 'ExperienceTests.testTheChosenExperienceIsAPrivatePreference' passed (0.103 seconds)
+Test Suite 'ExperienceTests' passed at 2026-11-07 15:06:52.930
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.12 (0.12) seconds
+Test Suite 'FoundationRecoveryTests' started at 2026-11-07 15:06:52.930
+Test Case 'FoundationRecoveryTests.testEraseNeverRewritesAnExistingGiftMarker' started at 2026-11-07 15:06:52.930
+Test Case 'FoundationRecoveryTests.testEraseNeverRewritesAnExistingGiftMarker' passed (0.006 seconds)
+Test Case 'FoundationRecoveryTests.testFailedAppearanceWriteDoesNotDisplayAnUnsavedSelection' started at 2026-11-07 15:06:52.936
+Test Case 'FoundationRecoveryTests.testFailedAppearanceWriteDoesNotDisplayAnUnsavedSelection' passed (0.001 seconds)
+Test Case 'FoundationRecoveryTests.testFailedGiftSavePreventsDeletionAndCanBeRetried' started at 2026-11-07 15:06:52.937
+Test Case 'FoundationRecoveryTests.testFailedGiftSavePreventsDeletionAndCanBeRetried' passed (0.005 seconds)
+Test Case 'FoundationRecoveryTests.testPersistentRootPreparationFailsAndCanRecoverAtTheSamePath' started at 2026-11-07 15:06:52.942
+Test Case 'FoundationRecoveryTests.testPersistentRootPreparationFailsAndCanRecoverAtTheSamePath' passed (0.0 seconds)
+Test Case 'FoundationRecoveryTests.testThemeAndAllExperienceChoicesPersistIndependently' started at 2026-11-07 15:06:52.943
+Test Case 'FoundationRecoveryTests.testThemeAndAllExperienceChoicesPersistIndependently' passed (0.013 seconds)
+Test Suite 'FoundationRecoveryTests' passed at 2026-11-07 15:06:52.955
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.025 (0.025) seconds
+Test Suite 'NetworkAccessTests' started at 2026-11-07 15:06:52.955
+Test Case 'NetworkAccessTests.testNetworkingIsLimitedToTogetherTransportAndPublisherLinks' started at 2026-11-07 15:06:52.955
+Test Case 'NetworkAccessTests.testNetworkingIsLimitedToTogetherTransportAndPublisherLinks' passed (0.056 seconds)
+Test Suite 'NetworkAccessTests' passed at 2026-11-07 15:06:53.012
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.056 (0.056) seconds
+Test Suite 'PersonalReadingTests' started at 2026-11-07 15:06:53.012
+Test Case 'PersonalReadingTests.testBundledCorpusPairsAllVersesWithEnglish' started at 2026-11-07 15:06:53.012
+Test Case 'PersonalReadingTests.testBundledCorpusPairsAllVersesWithEnglish' passed (0.231 seconds)
+Test Case 'PersonalReadingTests.testDhikrCompletesOnlyOncePerCounterAndPersists' started at 2026-11-07 15:06:53.242
+Test Case 'PersonalReadingTests.testDhikrCompletesOnlyOncePerCounterAndPersists' passed (0.005 seconds)
+Test Case 'PersonalReadingTests.testDuaFavoritesAndReminderPreferencePersistPrivately' started at 2026-11-07 15:06:53.247
+Test Case 'PersonalReadingTests.testDuaFavoritesAndReminderPreferencePersistPrivately' passed (0.006 seconds)
+Test Case 'PersonalReadingTests.testInventoryAndExportRejectLinksOutsideTheDataRoot' started at 2026-11-07 15:06:53.253
+Test Case 'PersonalReadingTests.testInventoryAndExportRejectLinksOutsideTheDataRoot' passed (0.106 seconds)
+Test Case 'PersonalReadingTests.testJournalAndMomentEditsAndDeletionStayInPrivateStore' started at 2026-11-07 15:06:53.359
+Test Case 'PersonalReadingTests.testJournalAndMomentEditsAndDeletionStayInPrivateStore' passed (0.007 seconds)
+Test Case 'PersonalReadingTests.testQuranReadingAndBookmarksRemainPrivateAcrossRelaunch' started at 2026-11-07 15:06:53.366
+Test Case 'PersonalReadingTests.testQuranReadingAndBookmarksRemainPrivateAcrossRelaunch' passed (0.003 seconds)
+Test Case 'PersonalReadingTests.testQuranicDuaReferencesResolveToTheirFullVerseRanges' started at 2026-11-07 15:06:53.370
+Test Case 'PersonalReadingTests.testQuranicDuaReferencesResolveToTheirFullVerseRanges' passed (0.223 seconds)
+Test Suite 'PersonalReadingTests' passed at 2026-11-07 15:06:53.593
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.581 (0.581) seconds
+Test Suite 'PersonalizationTests' started at 2026-11-07 15:06:53.593
+Test Case 'PersonalizationTests.testCustomNameIsNormalized' started at 2026-11-07 15:06:53.593
+Test Case 'PersonalizationTests.testCustomNameIsNormalized' passed (0.0 seconds)
+Test Case 'PersonalizationTests.testCustomNameLengthIsCountedInCharacters' started at 2026-11-07 15:06:53.593
+Test Case 'PersonalizationTests.testCustomNameLengthIsCountedInCharacters' passed (0.0 seconds)
+Test Case 'PersonalizationTests.testCustomNameRejectsEmptyInput' started at 2026-11-07 15:06:53.593
+Test Case 'PersonalizationTests.testCustomNameRejectsEmptyInput' passed (0.0 seconds)
+Test Case 'PersonalizationTests.testFormatCharactersInNamesArePreserved' started at 2026-11-07 15:06:53.593
+Test Case 'PersonalizationTests.testFormatCharactersInNamesArePreserved' passed (0.0 seconds)
+Test Case 'PersonalizationTests.testFullAndShortNames' started at 2026-11-07 15:06:53.594
+Test Case 'PersonalizationTests.testFullAndShortNames' passed (0.0 seconds)
+Test Case 'PersonalizationTests.testGreetingUsesTheDisplayName' started at 2026-11-07 15:06:53.594
+Test Case 'PersonalizationTests.testGreetingUsesTheDisplayName' passed (0.0 seconds)
+Test Case 'PersonalizationTests.testInitialPreferenceIsTheSuggestedShortName' started at 2026-11-07 15:06:53.594
+Test Case 'PersonalizationTests.testInitialPreferenceIsTheSuggestedShortName' passed (0.0 seconds)
+Test Case 'PersonalizationTests.testResolveDescribesWhatTheNamePickerShows' started at 2026-11-07 15:06:53.594
+Test Case 'PersonalizationTests.testResolveDescribesWhatTheNamePickerShows' passed (0.001 seconds)
+Test Case 'PersonalizationTests.testServiceRoundTripSurvivesRelaunch' started at 2026-11-07 15:06:53.595
+Test Case 'PersonalizationTests.testServiceRoundTripSurvivesRelaunch' passed (0.004 seconds)
+Test Case 'PersonalizationTests.testTamperedCustomNameIsTreatedAsCorruptedAndNotOverwritten' started at 2026-11-07 15:06:53.599
+Test Case 'PersonalizationTests.testTamperedCustomNameIsTreatedAsCorruptedAndNotOverwritten' passed (0.013 seconds)
+Test Suite 'PersonalizationTests' passed at 2026-11-07 15:06:53.612
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.019 (0.019) seconds
+Test Suite 'PrayerPracticeTests' started at 2026-11-07 15:06:53.612
+Test Case 'PrayerPracticeTests.testKnownQiblaDirectionsAndCompassWraparound' started at 2026-11-07 15:06:53.612
+Test Case 'PrayerPracticeTests.testKnownQiblaDirectionsAndCompassWraparound' passed (0.0 seconds)
+Test Case 'PrayerPracticeTests.testPolarDatesWithNoSolarScheduleStayUnavailable' started at 2026-11-07 15:06:53.612
+Test Case 'PrayerPracticeTests.testPolarDatesWithNoSolarScheduleStayUnavailable' passed (0.0 seconds)
+Test Case 'PrayerPracticeTests.testPrivateProgressSkipsExcusalWithoutDeletingCheckIns' started at 2026-11-07 15:06:53.613
+Test Case 'PrayerPracticeTests.testPrivateProgressSkipsExcusalWithoutDeletingCheckIns' passed (0.0 seconds)
+Test Case 'PrayerPracticeTests.testRaleighPrayerTimesMatchPublishedAdhanFixture' started at 2026-11-07 15:06:53.613
+Test Case 'PrayerPracticeTests.testRaleighPrayerTimesMatchPublishedAdhanFixture' passed (0.001 seconds)
+Test Suite 'PrayerPracticeTests' passed at 2026-11-07 15:06:53.614
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'TogetherModelTests' started at 2026-11-07 15:06:53.614
+Test Case 'TogetherModelTests.testChallengeEndDayAndValidation' started at 2026-11-07 15:06:53.614
+Test Case 'TogetherModelTests.testChallengeEndDayAndValidation' passed (0.0 seconds)
+Test Case 'TogetherModelTests.testCompletionEventCarriesOnlyTheAllowListedFields' started at 2026-11-07 15:06:53.614
+Test Case 'TogetherModelTests.testCompletionEventCarriesOnlyTheAllowListedFields' passed (0.0 seconds)
+Test Case 'TogetherModelTests.testDayArithmeticAndOrdering' started at 2026-11-07 15:06:53.615
+Test Case 'TogetherModelTests.testDayArithmeticAndOrdering' passed (0.0 seconds)
+Test Case 'TogetherModelTests.testDayBoundariesAcrossDaylightSavingTransitions' started at 2026-11-07 15:06:53.615
+Test Case 'TogetherModelTests.testDayBoundariesAcrossDaylightSavingTransitions' passed (0.002 seconds)
+Test Case 'TogetherModelTests.testEncouragementIsPredefinedOnly' started at 2026-11-07 15:06:53.616
+Test Case 'TogetherModelTests.testEncouragementIsPredefinedOnly' passed (0.0 seconds)
+Test Case 'TogetherModelTests.testExampleSnapshotIsFlaggedAndCoversTheLastSevenDays' started at 2026-11-07 15:06:53.617
+Test Case 'TogetherModelTests.testExampleSnapshotIsFlaggedAndCoversTheLastSevenDays' passed (0.0 seconds)
+Test Case 'TogetherModelTests.testInvalidCalendarDaysAreRejected' started at 2026-11-07 15:06:53.617
+Test Case 'TogetherModelTests.testInvalidCalendarDaysAreRejected' passed (0.0 seconds)
+Test Case 'TogetherModelTests.testLedgerRoundTripsThroughTheSharedStore' started at 2026-11-07 15:06:53.617
+Test Case 'TogetherModelTests.testLedgerRoundTripsThroughTheSharedStore' passed (0.004 seconds)
+Test Case 'TogetherModelTests.testLogicalDayIsCodedAsACalendarDayString' started at 2026-11-07 15:06:53.621
+Test Case 'TogetherModelTests.testLogicalDayIsCodedAsACalendarDayString' passed (0.001 seconds)
+Test Case 'TogetherModelTests.testNewHabitsStartAsProposalsVisibleOnlyAsCompletionStatus' started at 2026-11-07 15:06:53.622
+Test Case 'TogetherModelTests.testNewHabitsStartAsProposalsVisibleOnlyAsCompletionStatus' passed (0.0 seconds)
+Test Case 'TogetherModelTests.testReminderTimeValidation' started at 2026-11-07 15:06:53.623
+Test Case 'TogetherModelTests.testReminderTimeValidation' passed (0.001 seconds)
+Test Case 'TogetherModelTests.testSharedHabitValidation' started at 2026-11-07 15:06:53.623
+Test Case 'TogetherModelTests.testSharedHabitValidation' passed (0.001 seconds)
+Test Case 'TogetherModelTests.testTheSameInstantFallsOnDifferentDaysInDifferentTimeZones' started at 2026-11-07 15:06:53.624
+Test Case 'TogetherModelTests.testTheSameInstantFallsOnDifferentDaysInDifferentTimeZones' passed (0.001 seconds)
+Test Case 'TogetherModelTests.testWeeklyScheduleUsesTheLogicalWeekday' started at 2026-11-07 15:06:53.625
+Test Case 'TogetherModelTests.testWeeklyScheduleUsesTheLogicalWeekday' passed (0.0 seconds)
+Test Suite 'TogetherModelTests' passed at 2026-11-07 15:06:53.626
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.011 (0.011) seconds
+Test Suite 'TogetherSyncStateTests' started at 2026-11-07 15:06:53.626
+Test Case 'TogetherSyncStateTests.testDisconnectClearsCacheAndDisablesOutbox' started at 2026-11-07 15:06:53.626
+Test Case 'TogetherSyncStateTests.testDisconnectClearsCacheAndDisablesOutbox' passed (0.001 seconds)
+Test Case 'TogetherSyncStateTests.testOutboundWireHasOnlyTheTypedActionAndRelayEnvelope' started at 2026-11-07 15:06:53.627
+Test Case 'TogetherSyncStateTests.testOutboundWireHasOnlyTheTypedActionAndRelayEnvelope' passed (0.001 seconds)
+Test Case 'TogetherSyncStateTests.testOutboxSurvivesDiskRelaunchAndDropsOnConsentRevision' started at 2026-11-07 15:06:53.628
+Test Case 'TogetherSyncStateTests.testOutboxSurvivesDiskRelaunchAndDropsOnConsentRevision' passed (0.006 seconds)
+Test Case 'TogetherSyncStateTests.testPartnerAcceptsChallengeAndBothParticipantsDetermineStreak' started at 2026-11-07 15:06:53.633
+Test Case 'TogetherSyncStateTests.testPartnerAcceptsChallengeAndBothParticipantsDetermineStreak' passed (0.001 seconds)
+Test Case 'TogetherSyncStateTests.testSyncPageRejectsUnauthorizedActorAndCursorWithoutMutatingState' started at 2026-11-07 15:06:53.634
+Test Case 'TogetherSyncStateTests.testSyncPageRejectsUnauthorizedActorAndCursorWithoutMutatingState' passed (0.001 seconds)
+Test Suite 'TogetherSyncStateTests' passed at 2026-11-07 15:06:53.635
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Test Suite 'debug.xctest' passed at 2026-11-07 15:06:53.635
+	 Executed 116 tests, with 0 failures (0 unexpected) in 1.053 (1.053) seconds
+Test Suite 'All tests' passed at 2026-11-07 15:06:53.635
+	 Executed 116 tests, with 0 failures (0 unexpected) in 1.053 (1.053) seconds

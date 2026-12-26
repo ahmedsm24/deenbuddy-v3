@@ -17,9 +17,23 @@ public enum RecordRegistry {
     public static let entries: [Entry] = [
         entry(NamePreference.self),
         entry(BirthdayPresentationRecord.self),
+        entry(AppTourRecord.self),
         entry(ExperiencePreference.self),
+        entry(ThemePreference.self),
+        entry(QuranReading.self),
+        entry(DhikrProgress.self),
+        entry(PrivateEntries.self),
+        entry(CompanionConversation.self),
+        entry(CompanionMemory.self),
+        entry(QuranListening.self),
+        entry(PrayerPreference.self),
+        entry(PrayerHistory.self),
+        entry(DuaFavorites.self),
+        entry(ReminderPreference.self),
+        entry(PrayerReminderPreference.self),
         entry(ExcusalLog.self),
         entry(TogetherLedger.self),
+        entry(TogetherSyncState.self),
     ]
 
     public static func entry(recordKey: String, domain: DataDomainKind) -> Entry? {
@@ -45,6 +59,7 @@ public struct StoredFile: Hashable, Sendable {
     public let byteCount: Int?
     /// The registered record type, when the file's name and location match one.
     public let record: RecordRegistry.Entry?
+    public var isImportedQuranAudio: Bool { QuranImport.isImportedAudio(path: relativePath) }
 }
 
 public struct DataInventory: Sendable {
@@ -52,7 +67,7 @@ public struct DataInventory: Sendable {
     public let files: [StoredFile]
 
     public var isEmpty: Bool { files.isEmpty }
-    public var unrecognizedFiles: [StoredFile] { files.filter { $0.record == nil } }
+    public var unrecognizedFiles: [StoredFile] { files.filter { $0.record == nil && !$0.isImportedQuranAudio } }
 }
 
 public enum DataControlError: Error, Equatable, Sendable {
@@ -65,29 +80,51 @@ extension LocalDataStack {
 
     /// Every file under the data root, including files Deen Buddy does not
     /// recognize, so nothing stored is hidden.
-    public func inventory() -> DataInventory {
-        let fileManager = FileManager.default
-        guard let enumerator = fileManager.enumerator(atPath: rootDirectory.path) else {
-            return DataInventory(files: [])
-        }
+    public func inventory() throws -> DataInventory {
         var files: [StoredFile] = []
-        while let relativePath = enumerator.nextObject() as? String {
-            let path = rootDirectory.appendingPathComponent(relativePath).path
-            var isDirectory: ObjCBool = false
-            guard fileManager.fileExists(atPath: path, isDirectory: &isDirectory), !isDirectory.boolValue else {
-                continue
+        let keys: Set<URLResourceKey> = [.isSymbolicLinkKey, .isDirectoryKey, .isRegularFileKey, .fileSizeKey]
+
+        func visit(_ directory: URL, prefix: String) throws {
+            let items: [URL]
+            do {
+                items = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: Array(keys))
+            } catch let error as CocoaError where prefix.isEmpty &&
+                (error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile) {
+                return
+            } catch {
+                throw DataControlError.unreadable(path: prefix, reason: String(describing: error))
             }
-            let attributes = try? fileManager.attributesOfItem(atPath: path)
-            files.append(describe(relativePath: relativePath, byteCount: attributes.flatMap(Self.byteCount)))
+
+            for item in items {
+                let relativePath = prefix.isEmpty ? item.lastPathComponent : "\(prefix)/\(item.lastPathComponent)"
+                let values = try item.resourceValues(forKeys: keys)
+                if values.isSymbolicLink == true {
+                    throw DataControlError.unreadable(path: relativePath, reason: "Symbolic links are outside the managed data inventory.")
+                }
+                if values.isDirectory == true {
+                    try visit(item, prefix: relativePath)
+                } else if values.isRegularFile == true {
+                    files.append(describe(relativePath: relativePath, byteCount: values.fileSize))
+                } else {
+                    throw DataControlError.unreadable(path: relativePath, reason: "Unsupported file type.")
+                }
+            }
         }
+
+        try visit(rootDirectory, prefix: "")
         return DataInventory(files: files.sorted { $0.relativePath < $1.relativePath })
     }
 
     /// One JSON document holding every file under the data root: each record
-    /// exactly as stored, and the Base64 bytes of anything that is not JSON.
+    /// exactly as stored. Imported recitations are listed without their audio bytes.
     public func exportDocument(exportedAt: Date) throws -> Data {
         var exported: [[String: Any]] = []
-        for file in inventory().files {
+        for file in try inventory().files {
+            if file.isImportedQuranAudio {
+                exported.append(["path": file.relativePath, "domain": DataDomainKind.private.rawValue,
+                                 "media": "Imported Quran audio", "contentIncluded": false])
+                continue
+            }
             let bytes: Data
             do {
                 bytes = try Data(contentsOf: rootDirectory.appendingPathComponent(file.relativePath))
@@ -123,15 +160,29 @@ extension LocalDataStack {
         }
     }
 
-    /// Deletes everything under the data root: both domains and anything else.
-    public func deleteAllData() throws {
+    /// Keeps the original gift marker in place throughout a user reset.
+    /// A failed removal can be retried without exposing the attribution again.
+    public func deleteAllData(preservingBirthdayCompletion: Bool = false) throws {
         let fileManager = FileManager.default
-        guard fileManager.fileExists(atPath: rootDirectory.path) else {
-            return
-        }
+        let privateDirectory = privateStore.directory.lastPathComponent
+        let marker = privateStore.fileURL(for: BirthdayPresentationRecord.self).lastPathComponent
         do {
-            for name in try fileManager.contentsOfDirectory(atPath: rootDirectory.path) {
-                try fileManager.removeItem(at: rootDirectory.appendingPathComponent(name))
+            let names = try fileManager.contentsOfDirectory(atPath: rootDirectory.path)
+            for name in names.sorted() {
+                let item = rootDirectory.appendingPathComponent(name)
+                if preservingBirthdayCompletion && name == privateDirectory {
+                    for child in try fileManager.contentsOfDirectory(atPath: item.path).sorted() where child != marker {
+                        try fileManager.removeItem(at: item.appendingPathComponent(child))
+                    }
+                } else {
+                    try fileManager.removeItem(at: item)
+                }
+            }
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile {
+            // A missing root is already empty. A missing child during removal
+            // must still be reported so a caller can retry the whole reset.
+            if fileManager.fileExists(atPath: rootDirectory.path) {
+                throw DomainStoreError.deleteFailed(recordKey: "*", reason: String(describing: error))
             }
         } catch {
             throw DomainStoreError.deleteFailed(recordKey: "*", reason: String(describing: error))
@@ -146,16 +197,14 @@ extension LocalDataStack {
         var record: RecordRegistry.Entry?
         if let domain, components.count == 2, components[1].hasSuffix(".json") {
             record = RecordRegistry.entry(recordKey: String(components[1].dropLast(".json".count)), domain: domain)
+        } else if domain == .private, components.count == 3, components[1] == "OnDevice",
+                  components[2].hasSuffix(".json") {
+            let key = String(components[2].dropLast(".json".count))
+            if [CompanionConversation.recordKey, CompanionMemory.recordKey].contains(key) {
+                record = RecordRegistry.entry(recordKey: key, domain: .private)
+            }
         }
         return StoredFile(relativePath: relativePath, domain: domain, byteCount: byteCount, record: record)
     }
 
-    private static func byteCount(from attributes: [FileAttributeKey: Any]) -> Int? {
-        switch attributes[.size] {
-        case let value as Int: value
-        case let value as UInt64: Int(exactly: value)
-        case let value as NSNumber: value.intValue
-        default: nil
-        }
-    }
 }

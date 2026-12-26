@@ -1,0 +1,18 @@
+After the final SF Symbols name adjustment, the archived source rebuilt and the navigation tests reran.
+
+Test Suite 'Selected tests' started at 2026-11-09 19:31:54.583
+Test Suite 'ContentAndNavigationTests' started at 2026-11-09 19:31:54.585
+Test Case 'ContentAndNavigationTests.testAvailableFeaturesAndUpcomingPrivacyExplanations' started at 2026-11-09 19:31:54.585
+Test Case 'ContentAndNavigationTests.testAvailableFeaturesAndUpcomingPrivacyExplanations' passed (0.001 seconds)
+Test Case 'ContentAndNavigationTests.testDailyEncouragementIsStableForADayAndRotatesThroughAllLines' started at 2026-11-09 19:31:54.586
+Test Case 'ContentAndNavigationTests.testDailyEncouragementIsStableForADayAndRotatesThroughAllLines' passed (0.001 seconds)
+Test Case 'ContentAndNavigationTests.testEncouragementCarriesNoReligiousCitations' started at 2026-11-09 19:31:54.587
+Test Case 'ContentAndNavigationTests.testEncouragementCarriesNoReligiousCitations' passed (0.002 seconds)
+Test Case 'ContentAndNavigationTests.testHijriDateForKnownUmmAlQuraDates' started at 2026-11-09 19:31:54.589
+Test Case 'ContentAndNavigationTests.testHijriDateForKnownUmmAlQuraDates' passed (0.003 seconds)
+Test Case 'ContentAndNavigationTests.testTabsAndFeatureRouting' started at 2026-11-09 19:31:54.592
+Test Case 'ContentAndNavigationTests.testTabsAndFeatureRouting' passed (0.0 seconds)
+Test Suite 'ContentAndNavigationTests' passed at 2026-11-09 19:31:54.593
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Test Suite 'Selected tests' passed at 2026-11-09 19:31:54.593
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds

@@ -1,12 +1,22 @@
 import DeenBuddyKit
 import SwiftUI
 
-/// The initial Together interface shell (section 16, item 11; section 7).
-///
-/// Partner connections arrive in Checkpoint 3. Until then the screen shows the
-/// real connection state (not connected), explains how Together will work, and
-/// previews the shared dashboard with data that is labelled as an example.
+/// Together is optional and uses the offline preview until a server is configured.
+@MainActor
 struct TogetherView: View {
+    @Environment(AppModel.self) private var app
+    @Binding var incoming: TogetherInvitation?
+
+    var body: some View {
+        if let endpoint = TogetherHTTP.configuredEndpoint {
+            TogetherLiveView(endpoint: endpoint, app: app, incoming: $incoming)
+        } else {
+            TogetherPreviewView()
+        }
+    }
+}
+
+private struct TogetherPreviewView: View {
     @State private var isInviteInfoPresented = false
     @State private var example = TogetherDashboardSnapshot.example(today: LogicalDay(date: Date(), timeZone: .current))
 
@@ -32,7 +42,7 @@ struct TogetherView: View {
     }
 }
 
-private struct TogetherHeader: View {
+struct TogetherHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DBSpacing.md) {
             Color.clear
@@ -320,7 +330,7 @@ private struct DetailRow: View {
 
 /// Rendered from `DataCategoryCatalog`, the same classification every stored
 /// record declares, so this list cannot drift from what the data layer enforces.
-private struct SharingBoundaryCard: View {
+struct SharingBoundaryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DBSpacing.lg) {
             SectionHeader(title: "What a partner could see", subtitle: "Only these, and only after you both agree:")

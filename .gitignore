@@ -13,8 +13,15 @@ xcuserdata/
 *.xcresult/
 build/
 
-# Handoff binaries (manifest + instructions are committed)
-exports/*.zip
-exports/*.bundle
-
 .DS_Store
+
+# Local assets and build artifacts
+*.gguf
+.DS_Store
+xcuserdata/
+.build/
+build/
+*.xcresult
+exports/
+Rollback/
+.env

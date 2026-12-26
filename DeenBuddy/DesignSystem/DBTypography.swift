@@ -1,17 +1,40 @@
 import SwiftUI
 
-/// Serif (New York) for headings, SF Pro for interface text. Every style is a
-/// Dynamic Type text style so it scales with the user's text size.
+/// App typography follows the Figma font families and scales with Dynamic Type.
 enum DBFont {
     static func display(_ style: Font.TextStyle = .largeTitle) -> Font {
-        .system(style, design: .serif, weight: .semibold)
+        .custom("PlayfairDisplay-Regular", size: baseSize(style), relativeTo: style).weight(.semibold)
     }
 
     static func heading(_ style: Font.TextStyle = .title3) -> Font {
-        .system(style, design: .serif, weight: .medium)
+        .custom("PlayfairDisplay-Regular", size: baseSize(style), relativeTo: style).weight(.medium)
     }
 
-    static let eyebrow = Font.caption.weight(.semibold)
+    static func body(_ style: Font.TextStyle = .body) -> Font {
+        .custom("DMSans-9ptRegular", size: baseSize(style), relativeTo: style)
+    }
+
+    static func arabic(_ style: Font.TextStyle = .title2) -> Font {
+        .custom("NotoNaskhArabic-Regular", size: baseSize(style), relativeTo: style)
+    }
+
+    static let eyebrow = body(.caption).weight(.semibold)
+
+    private static func baseSize(_ style: Font.TextStyle) -> CGFloat {
+        switch style {
+        case .largeTitle: 34
+        case .title: 28
+        case .title2: 22
+        case .title3: 20
+        case .headline, .body: 17
+        case .callout: 16
+        case .subheadline: 15
+        case .footnote: 13
+        case .caption: 12
+        case .caption2: 11
+        @unknown default: 17
+        }
+    }
 }
 
 enum DBSpacing {

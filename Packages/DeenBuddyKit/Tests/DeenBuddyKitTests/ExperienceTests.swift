@@ -52,7 +52,7 @@ final class ExperienceTests: XCTestCase {
 
     private func contents(of stack: LocalDataStack) throws -> [String: Data] {
         var result: [String: Data] = [:]
-        for file in stack.inventory().files {
+        for file in try stack.inventory().files {
             result[file.relativePath] = try Data(contentsOf: stack.rootDirectory.appendingPathComponent(file.relativePath))
         }
         return result

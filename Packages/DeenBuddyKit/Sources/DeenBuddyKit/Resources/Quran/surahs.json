@@ -1,0 +1,800 @@
+[
+  {
+    "id": 1,
+    "title": "Al-Faatiha",
+    "arabic": "الفاتحة",
+    "meaning": "The Opening",
+    "verseCount": 7
+  },
+  {
+    "id": 2,
+    "title": "Al-Baqara",
+    "arabic": "البقرة",
+    "meaning": "The Cow",
+    "verseCount": 286
+  },
+  {
+    "id": 3,
+    "title": "Aal-i-Imraan",
+    "arabic": "آل عمران",
+    "meaning": "The Family of Imraan",
+    "verseCount": 200
+  },
+  {
+    "id": 4,
+    "title": "An-Nisaa",
+    "arabic": "النساء",
+    "meaning": "The Women",
+    "verseCount": 176
+  },
+  {
+    "id": 5,
+    "title": "Al-Maaida",
+    "arabic": "المائدة",
+    "meaning": "The Table",
+    "verseCount": 120
+  },
+  {
+    "id": 6,
+    "title": "Al-An'aam",
+    "arabic": "الأنعام",
+    "meaning": "The Cattle",
+    "verseCount": 165
+  },
+  {
+    "id": 7,
+    "title": "Al-A'raaf",
+    "arabic": "الأعراف",
+    "meaning": "The Heights",
+    "verseCount": 206
+  },
+  {
+    "id": 8,
+    "title": "Al-Anfaal",
+    "arabic": "الأنفال",
+    "meaning": "The Spoils of War",
+    "verseCount": 75
+  },
+  {
+    "id": 9,
+    "title": "At-Tawba",
+    "arabic": "التوبة",
+    "meaning": "The Repentance",
+    "verseCount": 129
+  },
+  {
+    "id": 10,
+    "title": "Yunus",
+    "arabic": "يونس",
+    "meaning": "Jonas",
+    "verseCount": 109
+  },
+  {
+    "id": 11,
+    "title": "Hud",
+    "arabic": "هود",
+    "meaning": "Hud",
+    "verseCount": 123
+  },
+  {
+    "id": 12,
+    "title": "Yusuf",
+    "arabic": "يوسف",
+    "meaning": "Joseph",
+    "verseCount": 111
+  },
+  {
+    "id": 13,
+    "title": "Ar-Ra'd",
+    "arabic": "الرعد",
+    "meaning": "The Thunder",
+    "verseCount": 43
+  },
+  {
+    "id": 14,
+    "title": "Ibrahim",
+    "arabic": "ابراهيم",
+    "meaning": "Abraham",
+    "verseCount": 52
+  },
+  {
+    "id": 15,
+    "title": "Al-Hijr",
+    "arabic": "الحجر",
+    "meaning": "The Rock",
+    "verseCount": 99
+  },
+  {
+    "id": 16,
+    "title": "An-Nahl",
+    "arabic": "النحل",
+    "meaning": "The Bee",
+    "verseCount": 128
+  },
+  {
+    "id": 17,
+    "title": "Al-Israa",
+    "arabic": "الإسراء",
+    "meaning": "The Night Journey",
+    "verseCount": 111
+  },
+  {
+    "id": 18,
+    "title": "Al-Kahf",
+    "arabic": "الكهف",
+    "meaning": "The Cave",
+    "verseCount": 110
+  },
+  {
+    "id": 19,
+    "title": "Maryam",
+    "arabic": "مريم",
+    "meaning": "Mary",
+    "verseCount": 98
+  },
+  {
+    "id": 20,
+    "title": "Taa-Haa",
+    "arabic": "طه",
+    "meaning": "Taa-Haa",
+    "verseCount": 135
+  },
+  {
+    "id": 21,
+    "title": "Al-Anbiyaa",
+    "arabic": "الأنبياء",
+    "meaning": "The Prophets",
+    "verseCount": 112
+  },
+  {
+    "id": 22,
+    "title": "Al-Hajj",
+    "arabic": "الحج",
+    "meaning": "The Pilgrimage",
+    "verseCount": 78
+  },
+  {
+    "id": 23,
+    "title": "Al-Muminoon",
+    "arabic": "المؤمنون",
+    "meaning": "The Believers",
+    "verseCount": 118
+  },
+  {
+    "id": 24,
+    "title": "An-Noor",
+    "arabic": "النور",
+    "meaning": "The Light",
+    "verseCount": 64
+  },
+  {
+    "id": 25,
+    "title": "Al-Furqaan",
+    "arabic": "الفرقان",
+    "meaning": "The Criterion",
+    "verseCount": 77
+  },
+  {
+    "id": 26,
+    "title": "Ash-Shu'araa",
+    "arabic": "الشعراء",
+    "meaning": "The Poets",
+    "verseCount": 227
+  },
+  {
+    "id": 27,
+    "title": "An-Naml",
+    "arabic": "النمل",
+    "meaning": "The Ant",
+    "verseCount": 93
+  },
+  {
+    "id": 28,
+    "title": "Al-Qasas",
+    "arabic": "القصص",
+    "meaning": "The Stories",
+    "verseCount": 88
+  },
+  {
+    "id": 29,
+    "title": "Al-Ankaboot",
+    "arabic": "العنكبوت",
+    "meaning": "The Spider",
+    "verseCount": 69
+  },
+  {
+    "id": 30,
+    "title": "Ar-Room",
+    "arabic": "الروم",
+    "meaning": "The Romans",
+    "verseCount": 60
+  },
+  {
+    "id": 31,
+    "title": "Luqman",
+    "arabic": "لقمان",
+    "meaning": "Luqman",
+    "verseCount": 34
+  },
+  {
+    "id": 32,
+    "title": "As-Sajda",
+    "arabic": "السجدة",
+    "meaning": "The Prostration",
+    "verseCount": 30
+  },
+  {
+    "id": 33,
+    "title": "Al-Ahzaab",
+    "arabic": "الأحزاب",
+    "meaning": "The Clans",
+    "verseCount": 73
+  },
+  {
+    "id": 34,
+    "title": "Saba",
+    "arabic": "سبإ",
+    "meaning": "Sheba",
+    "verseCount": 54
+  },
+  {
+    "id": 35,
+    "title": "Faatir",
+    "arabic": "فاطر",
+    "meaning": "The Originator",
+    "verseCount": 45
+  },
+  {
+    "id": 36,
+    "title": "Yaseen",
+    "arabic": "يس",
+    "meaning": "Yaseen",
+    "verseCount": 83
+  },
+  {
+    "id": 37,
+    "title": "As-Saaffaat",
+    "arabic": "الصافات",
+    "meaning": "Those drawn up in Ranks",
+    "verseCount": 182
+  },
+  {
+    "id": 38,
+    "title": "Saad",
+    "arabic": "ص",
+    "meaning": "The letter Saad",
+    "verseCount": 88
+  },
+  {
+    "id": 39,
+    "title": "Az-Zumar",
+    "arabic": "الزمر",
+    "meaning": "The Groups",
+    "verseCount": 75
+  },
+  {
+    "id": 40,
+    "title": "Al-Ghaafir",
+    "arabic": "غافر",
+    "meaning": "The Forgiver",
+    "verseCount": 85
+  },
+  {
+    "id": 41,
+    "title": "Fussilat",
+    "arabic": "فصلت",
+    "meaning": "Explained in detail",
+    "verseCount": 54
+  },
+  {
+    "id": 42,
+    "title": "Ash-Shura",
+    "arabic": "الشورى",
+    "meaning": "Consultation",
+    "verseCount": 53
+  },
+  {
+    "id": 43,
+    "title": "Az-Zukhruf",
+    "arabic": "الزخرف",
+    "meaning": "Ornaments of gold",
+    "verseCount": 89
+  },
+  {
+    "id": 44,
+    "title": "Ad-Dukhaan",
+    "arabic": "الدخان",
+    "meaning": "The Smoke",
+    "verseCount": 59
+  },
+  {
+    "id": 45,
+    "title": "Al-Jaathiya",
+    "arabic": "الجاثية",
+    "meaning": "Crouching",
+    "verseCount": 37
+  },
+  {
+    "id": 46,
+    "title": "Al-Ahqaf",
+    "arabic": "الأحقاف",
+    "meaning": "The Dunes",
+    "verseCount": 35
+  },
+  {
+    "id": 47,
+    "title": "Muhammad",
+    "arabic": "محمد",
+    "meaning": "Muhammad",
+    "verseCount": 38
+  },
+  {
+    "id": 48,
+    "title": "Al-Fath",
+    "arabic": "الفتح",
+    "meaning": "The Victory",
+    "verseCount": 29
+  },
+  {
+    "id": 49,
+    "title": "Al-Hujuraat",
+    "arabic": "الحجرات",
+    "meaning": "The Inner Apartments",
+    "verseCount": 18
+  },
+  {
+    "id": 50,
+    "title": "Qaaf",
+    "arabic": "ق",
+    "meaning": "The letter Qaaf",
+    "verseCount": 45
+  },
+  {
+    "id": 51,
+    "title": "Adh-Dhaariyat",
+    "arabic": "الذاريات",
+    "meaning": "The Winnowing Winds",
+    "verseCount": 60
+  },
+  {
+    "id": 52,
+    "title": "At-Tur",
+    "arabic": "الطور",
+    "meaning": "The Mount",
+    "verseCount": 49
+  },
+  {
+    "id": 53,
+    "title": "An-Najm",
+    "arabic": "النجم",
+    "meaning": "The Star",
+    "verseCount": 62
+  },
+  {
+    "id": 54,
+    "title": "Al-Qamar",
+    "arabic": "القمر",
+    "meaning": "The Moon",
+    "verseCount": 55
+  },
+  {
+    "id": 55,
+    "title": "Ar-Rahmaan",
+    "arabic": "الرحمن",
+    "meaning": "The Beneficent",
+    "verseCount": 78
+  },
+  {
+    "id": 56,
+    "title": "Al-Waaqia",
+    "arabic": "الواقعة",
+    "meaning": "The Inevitable",
+    "verseCount": 96
+  },
+  {
+    "id": 57,
+    "title": "Al-Hadid",
+    "arabic": "الحديد",
+    "meaning": "The Iron",
+    "verseCount": 29
+  },
+  {
+    "id": 58,
+    "title": "Al-Mujaadila",
+    "arabic": "المجادلة",
+    "meaning": "The Pleading Woman",
+    "verseCount": 22
+  },
+  {
+    "id": 59,
+    "title": "Al-Hashr",
+    "arabic": "الحشر",
+    "meaning": "The Exile",
+    "verseCount": 24
+  },
+  {
+    "id": 60,
+    "title": "Al-Mumtahana",
+    "arabic": "الممتحنة",
+    "meaning": "She that is to be examined",
+    "verseCount": 13
+  },
+  {
+    "id": 61,
+    "title": "As-Saff",
+    "arabic": "الصف",
+    "meaning": "The Ranks",
+    "verseCount": 14
+  },
+  {
+    "id": 62,
+    "title": "Al-Jumu'a",
+    "arabic": "الجمعة",
+    "meaning": "Friday",
+    "verseCount": 11
+  },
+  {
+    "id": 63,
+    "title": "Al-Munaafiqoon",
+    "arabic": "المنافقون",
+    "meaning": "The Hypocrites",
+    "verseCount": 11
+  },
+  {
+    "id": 64,
+    "title": "At-Taghaabun",
+    "arabic": "التغابن",
+    "meaning": "Mutual Disillusion",
+    "verseCount": 18
+  },
+  {
+    "id": 65,
+    "title": "At-Talaaq",
+    "arabic": "الطلاق",
+    "meaning": "Divorce",
+    "verseCount": 12
+  },
+  {
+    "id": 66,
+    "title": "At-Tahrim",
+    "arabic": "التحريم",
+    "meaning": "The Prohibition",
+    "verseCount": 12
+  },
+  {
+    "id": 67,
+    "title": "Al-Mulk",
+    "arabic": "الملك",
+    "meaning": "The Sovereignty",
+    "verseCount": 30
+  },
+  {
+    "id": 68,
+    "title": "Al-Qalam",
+    "arabic": "القلم",
+    "meaning": "The Pen",
+    "verseCount": 52
+  },
+  {
+    "id": 69,
+    "title": "Al-Haaqqa",
+    "arabic": "الحاقة",
+    "meaning": "The Reality",
+    "verseCount": 52
+  },
+  {
+    "id": 70,
+    "title": "Al-Ma'aarij",
+    "arabic": "المعارج",
+    "meaning": "The Ascending Stairways",
+    "verseCount": 44
+  },
+  {
+    "id": 71,
+    "title": "Nooh",
+    "arabic": "نوح",
+    "meaning": "Noah",
+    "verseCount": 28
+  },
+  {
+    "id": 72,
+    "title": "Al-Jinn",
+    "arabic": "الجن",
+    "meaning": "The Jinn",
+    "verseCount": 28
+  },
+  {
+    "id": 73,
+    "title": "Al-Muzzammil",
+    "arabic": "المزمل",
+    "meaning": "The Enshrouded One",
+    "verseCount": 20
+  },
+  {
+    "id": 74,
+    "title": "Al-Muddaththir",
+    "arabic": "المدثر",
+    "meaning": "The Cloaked One",
+    "verseCount": 56
+  },
+  {
+    "id": 75,
+    "title": "Al-Qiyaama",
+    "arabic": "القيامة",
+    "meaning": "The Resurrection",
+    "verseCount": 40
+  },
+  {
+    "id": 76,
+    "title": "Al-Insaan",
+    "arabic": "الانسان",
+    "meaning": "Man",
+    "verseCount": 31
+  },
+  {
+    "id": 77,
+    "title": "Al-Mursalaat",
+    "arabic": "المرسلات",
+    "meaning": "The Emissaries",
+    "verseCount": 50
+  },
+  {
+    "id": 78,
+    "title": "An-Naba",
+    "arabic": "النبإ",
+    "meaning": "The Announcement",
+    "verseCount": 40
+  },
+  {
+    "id": 79,
+    "title": "An-Naazi'aat",
+    "arabic": "النازعات",
+    "meaning": "Those who drag forth",
+    "verseCount": 46
+  },
+  {
+    "id": 80,
+    "title": "Abasa",
+    "arabic": "عبس",
+    "meaning": "He frowned",
+    "verseCount": 42
+  },
+  {
+    "id": 81,
+    "title": "At-Takwir",
+    "arabic": "التكوير",
+    "meaning": "The Overthrowing",
+    "verseCount": 29
+  },
+  {
+    "id": 82,
+    "title": "Al-Infitaar",
+    "arabic": "الإنفطار",
+    "meaning": "The Cleaving",
+    "verseCount": 19
+  },
+  {
+    "id": 83,
+    "title": "Al-Mutaffifin",
+    "arabic": "المطففين",
+    "meaning": "Defrauding",
+    "verseCount": 36
+  },
+  {
+    "id": 84,
+    "title": "Al-Inshiqaaq",
+    "arabic": "الإنشقاق",
+    "meaning": "The Splitting Open",
+    "verseCount": 25
+  },
+  {
+    "id": 85,
+    "title": "Al-Burooj",
+    "arabic": "البروج",
+    "meaning": "The Constellations",
+    "verseCount": 22
+  },
+  {
+    "id": 86,
+    "title": "At-Taariq",
+    "arabic": "الطارق",
+    "meaning": "The Morning Star",
+    "verseCount": 17
+  },
+  {
+    "id": 87,
+    "title": "Al-A'laa",
+    "arabic": "الأعلى",
+    "meaning": "The Most High",
+    "verseCount": 19
+  },
+  {
+    "id": 88,
+    "title": "Al-Ghaashiya",
+    "arabic": "الغاشية",
+    "meaning": "The Overwhelming",
+    "verseCount": 26
+  },
+  {
+    "id": 89,
+    "title": "Al-Fajr",
+    "arabic": "الفجر",
+    "meaning": "The Dawn",
+    "verseCount": 30
+  },
+  {
+    "id": 90,
+    "title": "Al-Balad",
+    "arabic": "البلد",
+    "meaning": "The City",
+    "verseCount": 20
+  },
+  {
+    "id": 91,
+    "title": "Ash-Shams",
+    "arabic": "الشمس",
+    "meaning": "The Sun",
+    "verseCount": 15
+  },
+  {
+    "id": 92,
+    "title": "Al-Lail",
+    "arabic": "الليل",
+    "meaning": "The Night",
+    "verseCount": 21
+  },
+  {
+    "id": 93,
+    "title": "Ad-Dhuhaa",
+    "arabic": "الضحى",
+    "meaning": "The Morning Hours",
+    "verseCount": 11
+  },
+  {
+    "id": 94,
+    "title": "Ash-Sharh",
+    "arabic": "الشرح",
+    "meaning": "The Consolation",
+    "verseCount": 8
+  },
+  {
+    "id": 95,
+    "title": "At-Tin",
+    "arabic": "التين",
+    "meaning": "The Fig",
+    "verseCount": 8
+  },
+  {
+    "id": 96,
+    "title": "Al-Alaq",
+    "arabic": "العلق",
+    "meaning": "The Clot",
+    "verseCount": 19
+  },
+  {
+    "id": 97,
+    "title": "Al-Qadr",
+    "arabic": "القدر",
+    "meaning": "The Power, Fate",
+    "verseCount": 5
+  },
+  {
+    "id": 98,
+    "title": "Al-Bayyina",
+    "arabic": "البينة",
+    "meaning": "The Evidence",
+    "verseCount": 8
+  },
+  {
+    "id": 99,
+    "title": "Az-Zalzala",
+    "arabic": "الزلزلة",
+    "meaning": "The Earthquake",
+    "verseCount": 8
+  },
+  {
+    "id": 100,
+    "title": "Al-Aadiyaat",
+    "arabic": "العاديات",
+    "meaning": "The Chargers",
+    "verseCount": 11
+  },
+  {
+    "id": 101,
+    "title": "Al-Qaari'a",
+    "arabic": "القارعة",
+    "meaning": "The Calamity",
+    "verseCount": 11
+  },
+  {
+    "id": 102,
+    "title": "At-Takaathur",
+    "arabic": "التكاثر",
+    "meaning": "Competition",
+    "verseCount": 8
+  },
+  {
+    "id": 103,
+    "title": "Al-Asr",
+    "arabic": "العصر",
+    "meaning": "The Declining Day, Epoch",
+    "verseCount": 3
+  },
+  {
+    "id": 104,
+    "title": "Al-Humaza",
+    "arabic": "الهمزة",
+    "meaning": "The Traducer",
+    "verseCount": 9
+  },
+  {
+    "id": 105,
+    "title": "Al-Fil",
+    "arabic": "الفيل",
+    "meaning": "The Elephant",
+    "verseCount": 5
+  },
+  {
+    "id": 106,
+    "title": "Quraish",
+    "arabic": "قريش",
+    "meaning": "Quraysh",
+    "verseCount": 4
+  },
+  {
+    "id": 107,
+    "title": "Al-Maa'un",
+    "arabic": "الماعون",
+    "meaning": "Almsgiving",
+    "verseCount": 7
+  },
+  {
+    "id": 108,
+    "title": "Al-Kawthar",
+    "arabic": "الكوثر",
+    "meaning": "Abundance",
+    "verseCount": 3
+  },
+  {
+    "id": 109,
+    "title": "Al-Kaafiroon",
+    "arabic": "الكافرون",
+    "meaning": "The Disbelievers",
+    "verseCount": 6
+  },
+  {
+    "id": 110,
+    "title": "An-Nasr",
+    "arabic": "النصر",
+    "meaning": "Divine Support",
+    "verseCount": 3
+  },
+  {
+    "id": 111,
+    "title": "Al-Masad",
+    "arabic": "المسد",
+    "meaning": "The Palm Fibre",
+    "verseCount": 5
+  },
+  {
+    "id": 112,
+    "title": "Al-Ikhlaas",
+    "arabic": "الإخلاص",
+    "meaning": "Sincerity",
+    "verseCount": 4
+  },
+  {
+    "id": 113,
+    "title": "Al-Falaq",
+    "arabic": "الفلق",
+    "meaning": "The Dawn",
+    "verseCount": 5
+  },
+  {
+    "id": 114,
+    "title": "An-Naas",
+    "arabic": "الناس",
+    "meaning": "Mankind",
+    "verseCount": 6
+  }
+]

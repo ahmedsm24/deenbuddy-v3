@@ -152,3 +152,7 @@ Center that uses them is Checkpoint 2.
 
 The Debug-only UI-test namespaces (`-DeenBuddyStorageNamespace`) put the data root in
 the temporary directory instead; Release builds ignore the argument.
+
+### Offline companion exception
+
+AI chat is stored in `Private/OnDevice/` with complete iOS file protection. The directory is excluded from backups before writing. Inspection, explicit export, and deletion still apply. Other records keep their existing backup policy.

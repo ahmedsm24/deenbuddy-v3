@@ -1,0 +1,3 @@
+Test Case 'CompanionTests.testRealInferenceWithSocketsDenied' started at 2026-11-12 13:04:21.949
+Linux native offline run: 186.7 s, peak RSS 617764 KiB
+Test Case 'CompanionTests.testRealInferenceWithSocketsDenied' passed (187.049 seconds)

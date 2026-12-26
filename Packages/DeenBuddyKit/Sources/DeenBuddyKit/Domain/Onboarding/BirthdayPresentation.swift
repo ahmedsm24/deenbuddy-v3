@@ -11,10 +11,13 @@ public struct BirthdayPresentationRecord: PrivateRecord, Equatable {
     public static let schemaVersion = 1
     public static let dataCategories = [DataCategoryCatalog.personalPreferences]
 
+    public static let currentDedicationRevision = 2
+    public let dedicationRevision: Int?
     public let outcome: BirthdayPresentationOutcome
     public let completedAt: Date
 
     public init(outcome: BirthdayPresentationOutcome, completedAt: Date) {
+        dedicationRevision = Self.currentDedicationRevision
         self.outcome = outcome
         self.completedAt = completedAt
     }
@@ -34,10 +37,16 @@ public struct BirthdayPresentationService: Sendable {
 
     public func shouldPresent() -> Bool {
         do {
-            return try store.load(BirthdayPresentationRecord.self) == nil
+            guard let record = try store.load(BirthdayPresentationRecord.self) else { return true }
+            return (record.dedicationRevision ?? 0) < BirthdayPresentationRecord.currentDedicationRevision
         } catch {
             return false
         }
+    }
+
+    public func isDedicationUpdate() -> Bool {
+        guard let record = try? store.load(BirthdayPresentationRecord.self) else { return false }
+        return (record.dedicationRevision ?? 0) < BirthdayPresentationRecord.currentDedicationRevision
     }
 
     public func markCompleted(_ outcome: BirthdayPresentationOutcome, at date: Date) throws {

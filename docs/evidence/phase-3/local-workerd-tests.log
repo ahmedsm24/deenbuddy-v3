@@ -1,0 +1,24 @@
+
+> test
+> node --test test/*.test.js
+
+✔ Apple signature, audience, code exchange, one-use nonce, and sign-out are enforced (4069.063522ms)
+✔ expired sessions and unauthenticated requests fail closed (48.206713ms)
+✔ invitations cannot pair the owner, a third user, or an already paired account (224.821937ms)
+✔ expired invitations release the owner's slot (149.932607ms)
+✔ fingerprint confirmation and mutual category consent precede relay (358.563828ms)
+✔ ciphertext writes are idempotent and actor-bound; plaintext and extra fields are rejected (307.253341ms)
+✔ consent withdrawal purges only withdrawn categories and invalidates a stale cursor and write (248.43295ms)
+✔ shared erase removes only the actor's events and revocation purges all server ciphertext (310.948223ms)
+✔ expiry maintenance purges check-ins while retaining proposal anchors (309.538618ms)
+✔ per-account request limit blocks an over-limit request (65.421234ms)
+✔ independent peer key agreement authenticates ciphertext across the Worker relay (169.274947ms)
+✔ the Worker is disabled by default before touching auth or storage (5.267312ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6924.380611

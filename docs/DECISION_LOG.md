@@ -119,3 +119,7 @@ Quoted verbatim, except for line breaks. Each is followed by how Checkpoint 1 ha
 14. "Do not deploy synchronization infrastructure or distribute builds without
     authorization."
     *Checkpoint 1:* nothing deployed or distributed.
+
+## V3 Phase 1 implementation
+
+The authorized V3 shell uses Home, Quran, Together, Moments, and More. Prayer and Duas remain reachable as utilities. Deen Buddy, Sanctuary, and Focus change the Home presentation. Together and Personal Studio remain selectable in the existing experience model and retain their dedicated destinations. Theme and experience are independent private preferences. The prototype replay shortcut was omitted to preserve the approved gift rule.

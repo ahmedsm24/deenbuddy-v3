@@ -38,8 +38,7 @@ public enum Experience: String, Codable, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// The chosen experience. Choosing arrives in Checkpoint 2; until then the app
-/// does not write this record and always uses `Experience.default`.
+/// The last chosen experience. Appearance is persisted independently.
 public struct ExperiencePreference: PrivateRecord, Equatable {
     public static let recordKey = "personalization.experience"
     public static let schemaVersion = 1

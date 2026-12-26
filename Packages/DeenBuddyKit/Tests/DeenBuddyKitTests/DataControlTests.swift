@@ -30,7 +30,7 @@ final class DataControlTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(declared.count, 5, "update this count when adding a record type")
+        XCTAssertEqual(declared.count, 19, "update this count when adding a record type")
         XCTAssertEqual(Set(RecordRegistry.entries.map(\.typeName)), declared)
         XCTAssertEqual(Set(RecordRegistry.entries.map(\.recordKey)).count, RecordRegistry.entries.count)
         XCTAssertTrue(RecordRegistry.entries.allSatisfy { RecordKeyValidator.isValid($0.recordKey) })
@@ -44,7 +44,7 @@ final class DataControlTests: XCTestCase {
         try Data("{}".utf8).write(to: stack.sharedStore.directory.appendingPathComponent("unknown.json"))
         try Data("x".utf8).write(to: root.appendingPathComponent("loose.bin"))
 
-        let inventory = stack.inventory()
+        let inventory = try stack.inventory()
 
         XCTAssertEqual(inventory.files.map(\.relativePath), [
             "Private/notes.txt",
@@ -78,7 +78,7 @@ final class DataControlTests: XCTestCase {
         XCTAssertEqual(document["format"] as? String, "deenbuddy.export")
         XCTAssertEqual(document["exportedAt"] as? String, "2026-11-04T18:00:00Z")
         let files = try XCTUnwrap(document["files"] as? [[String: Any]])
-        XCTAssertEqual(files.compactMap { $0["path"] as? String }, stack.inventory().files.map(\.relativePath))
+        XCTAssertEqual(files.compactMap { $0["path"] as? String }, try stack.inventory().files.map(\.relativePath))
 
         let name = try XCTUnwrap(files.first { $0["path"] as? String == "Private/personalization.display-name.json" })
         XCTAssertEqual(name["domain"] as? String, "private")
@@ -100,15 +100,15 @@ final class DataControlTests: XCTestCase {
 
         try stack.deleteAllData()
 
-        XCTAssertTrue(stack.inventory().isEmpty)
+        XCTAssertTrue(try stack.inventory().isEmpty)
         XCTAssertNil(try stack.privateStore.load(NamePreference.self))
         XCTAssertNil(try stack.sharedStore.load(TogetherLedger.self))
         XCTAssertNoThrow(try LocalDataStack(rootDirectory: root.appendingPathComponent("missing")).deleteAllData())
     }
 
     /// Everything persistent goes through `LocalDataStack`, so inspection,
-    /// export, and deletion see all of it; and nothing opts out of device
-    /// backups, which would risk permanent loss (approved decision 8).
+    /// export, and deletion see all of it. Only the companion chat is
+    /// exempted from backups under its specific offline privacy requirement.
     func testAllPersistentDataGoesThroughTheDataStack() throws {
         let forbidden = [
             "@AppStorage", "@SceneStorage", "UserDefaults.standard.set", "NSUbiquitousKeyValueStore",
@@ -121,7 +121,13 @@ final class DataControlTests: XCTestCase {
         var findings: [String] = []
         for url in sources {
             let text = try String(contentsOf: url, encoding: .utf8)
-            for token in forbidden where text.contains(token) {
+            let allowed: [String]
+            switch url.lastPathComponent {
+            case "TogetherKeychain.swift": allowed = ["SecItemAdd"]
+            case "DomainStore.swift": allowed = ["isExcludedFromBackup"]
+            default: allowed = []
+            }
+            for token in forbidden where !allowed.contains(token) && text.contains(token) {
                 findings.append("\(url.lastPathComponent): \(token)")
             }
             if text.contains(".write(to:"), url.lastPathComponent != "DomainStore.swift" {

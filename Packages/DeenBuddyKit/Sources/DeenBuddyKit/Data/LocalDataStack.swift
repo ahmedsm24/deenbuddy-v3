@@ -21,6 +21,11 @@ public struct LocalDataStack: Sendable {
         )
     }
 
+    public func prepareRoot() throws {
+        try FileManager.default.createDirectory(at: privateStore.directory, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: sharedStore.directory, withIntermediateDirectories: true)
+    }
+
     /// `<Application Support>/DeenBuddy`, created if needed.
     public static func defaultRootDirectory() throws -> URL {
         let base = try FileManager.default.url(

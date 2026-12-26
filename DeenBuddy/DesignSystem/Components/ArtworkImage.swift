@@ -1,3 +1,4 @@
+// DeenBuddy/DesignSystem/Components/ArtworkImage.swift
 import DeenBuddyKit
 import SwiftUI
 import UIKit
@@ -16,8 +17,6 @@ struct ArtworkImage: View {
                 let frame = proxy.size
                 let scale = max(frame.width / image.size.width, frame.height / image.size.height)
                 let filled = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-                // The pack's images are small (about 250 by 350 pixels), so they are
-                // always enlarged on screen.
                 Image(uiImage: image)
                     .resizable()
                     .interpolation(.high)
@@ -27,9 +26,12 @@ struct ArtworkImage: View {
                         y: (frame.height - filled.height) * slot.focus.y
                     )
             }
+            .clipped()
+            .allowsHitTesting(false)
             .accessibilityHidden(true)
         } else {
             ArtworkPlaceholder(slot: slot)
+                .allowsHitTesting(false)
         }
     }
 }
@@ -41,7 +43,8 @@ extension ArtworkSlot {
         switch self {
         case .quranHeader: UnitPoint(x: 0.5, y: 0)
         case .togetherHero: UnitPoint(x: 0.5, y: 0.4)
-        case .birthdayHero, .homeHero, .prayerHeader, .duasHeader, .nightModeBackdrop,
+        case .homeHero: UnitPoint(x: 0.5, y: 0.4)
+        case .birthdayHero, .sanctuaryHero, .prayerHeader, .duasHeader, .nightModeBackdrop,
              .silversCornerHeader, .messagesHeader: .center
         }
     }

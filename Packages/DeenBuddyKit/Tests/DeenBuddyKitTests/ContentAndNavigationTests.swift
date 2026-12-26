@@ -51,7 +51,9 @@ final class ContentAndNavigationTests: XCTestCase {
     }
 
     func testTabsAndFeatureRouting() {
-        XCTAssertEqual(AppTab.allCases, [.home, .prayer, .quran, .duas, .together])
+        XCTAssertEqual(AppTab.allCases, [.home, .quran, .aiCompanion, .together, .more])
+        XCTAssertNil(Feature.prayer.tab)
+        XCTAssertNil(Feature.duas.tab)
         for feature in Feature.allCases {
             if let tab = feature.tab {
                 XCTAssertEqual(tab.rawValue, feature.rawValue)
@@ -61,11 +63,11 @@ final class ContentAndNavigationTests: XCTestCase {
         XCTAssertEqual(Set(Feature.allCases.map(\.title)).count, Feature.allCases.count)
     }
 
-    func testOnlyTogetherIsAvailableAndUpcomingFeaturesExplainTheirData() {
+    func testAvailableFeaturesAndUpcomingPrivacyExplanations() {
         for feature in Feature.allCases {
             switch feature.status {
             case .available:
-                XCTAssertEqual(feature, .together)
+                XCTAssertTrue([Feature.together, .quran, .dhikr, .journal, .moments, .prayer, .qibla, .duas, .silversCorner, .aiCompanion, .forYou].contains(feature))
                 XCTAssertTrue(feature.isAvailable)
                 XCTAssertNil(feature.upcomingSummary)
             case let .upcoming(summary, privacyNote):
@@ -76,9 +78,7 @@ final class ContentAndNavigationTests: XCTestCase {
                 XCTAssertEqual(feature.privacyNote, privacyNote)
             }
         }
-        guard case let .upcoming(_, journalNote) = Feature.journal.status else {
-            return XCTFail("Journal is not built yet")
-        }
-        XCTAssertTrue(journalNote.contains("never shared"))
+        XCTAssertTrue(Feature.journal.isAvailable)
+        XCTAssertTrue(Feature.moments.isAvailable)
     }
 }

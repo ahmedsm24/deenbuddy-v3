@@ -9,5 +9,9 @@ public enum GiftAttribution {
     public static let recipientLine = "Built for Hamna Tameez"
     public static let creatorLine = "by Ahmed Abdul Naoman"
 
+    public static let dedication = "Deen Buddy began as a shared vision between Hamna Tameez and Ahmed Abdul Naoman."
+    public static let origin = "Alhamdulillah, by the grace and wisdom of Allah, that vision is now a reality. Made just for you."
+    public static let contactEmail = "ahmedabdulnaoman@gmail.com"
+
     public static var lines: [String] { [recipientLine, creatorLine] }
 }

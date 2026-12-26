@@ -66,7 +66,9 @@ final class ExcusalTests: XCTestCase {
         let sharedBytes = try Data(contentsOf: stack.sharedStore.fileURL(for: TogetherLedger.self))
         XCTAssertNil(sharedBytes.range(of: reason))
         XCTAssertNil(sharedBytes.range(of: Data("prayerTracking".utf8)))
-        let outbound = try SharedOutbound.encode(ledger, preparedAt: Fixed.instant)
+        let outbound = try SharedOutbound.pause(XCTUnwrap(ledger.pauseNotices.first))
+        let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: outbound) as? [String: Any])
+        XCTAssertEqual(Set(payload.keys), ["id", "habitID", "firstDay", "lastDay", "version"])
         XCTAssertNil(outbound.range(of: reason))
         XCTAssertEqual(try stack.privateStore.load(ExcusalLog.self), log)
     }

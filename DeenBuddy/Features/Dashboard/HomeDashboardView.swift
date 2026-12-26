@@ -1,3 +1,4 @@
+// DeenBuddy/Features/Dashboard/HomeDashboardView.swift
 import DeenBuddyKit
 import SwiftUI
 
@@ -7,6 +8,8 @@ import SwiftUI
 struct HomeDashboardView: View {
     @Environment(AppModel.self) private var model
     @State private var path: [Feature] = []
+    @State private var prayerHistory = PrayerHistory()
+    @State private var prayerPreference = PrayerPreference()
     @State private var presentedSheet: HomeSheet?
     @State private var pendingAction: PendingAction?
 
@@ -24,7 +27,22 @@ struct HomeDashboardView: View {
     }
 
     /// Features that have no tab of their own, so Home is their entry point.
-    static let quickAccessFeatures: [Feature] = [.dhikr, .journal, .forYou, .silversCorner]
+    private var quickAccessFeatures: [Feature] {
+        switch model.experience {
+        case .sanctuary: [.journal, .duas, .forYou, .silversCorner]
+        case .focus: [.quran, .dhikr, .prayer, .qibla]
+        case .deenBuddy, .together, .personalStudio: [.dhikr, .journal, .forYou, .silversCorner, .duas, .qibla]
+        }
+    }
+
+    private var heroArtwork: ArtworkSlot {
+        if model.theme == .nightSanctuary { return .nightModeBackdrop }
+        switch model.experience {
+        case .sanctuary: return .sanctuaryHero
+        case .focus: return .quranHeader
+        case .deenBuddy, .together, .personalStudio: return .homeHero
+        }
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -33,6 +51,7 @@ struct HomeDashboardView: View {
                     VStack(alignment: .leading, spacing: DBSpacing.xl) {
                         DashboardHero(
                             greeting: model.greeting,
+                            artwork: heroArtwork,
                             topInset: proxy.safeAreaInsets.top,
                             onMenu: { presentedSheet = .menu },
                             onSettings: { presentedSheet = .settings }
@@ -40,11 +59,33 @@ struct HomeDashboardView: View {
 
                         VStack(alignment: .leading, spacing: DBSpacing.xl) {
                             if let error = model.lastStorageError {
-                                StorageIssueBanner(error: error) { model.clearStorageError() }
+                                StorageIssueBanner(error: error, onRetry: model.canRetryStorage ? { model.retryStorage() } : nil) { model.clearStorageError() }
                             }
-                            PrayerNamesStrip { model.selectedTab = .prayer }
+                            TimelineView(.everyMinute) { context in
+                                let zone = prayerPreference.timeZone(fallback: .current)
+                                let day = LogicalDay(date: context.date, timeZone: zone)
+                                PrayerNamesStrip(times: PrayerCalculation.times(for: day, preferences: prayerPreference), zone: zone, completed: prayerHistory.completions(for: day)) {
+                                    open(.prayer)
+                                }
+                            }
                             EncouragementCard()
-                            QuickAccessGrid(features: Self.quickAccessFeatures)
+                            Button { open(.aiCompanion) } label: {
+                                HStack(spacing: DBSpacing.md) {
+                                    IconBadge(systemImage: "bubble.left.fill", tint: DBColor.ivory)
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("AI Companion").font(.headline).foregroundStyle(DBColor.textPrimary)
+                                        Text("A private space to talk or reflect").font(.subheadline).foregroundStyle(DBColor.textSecondary)
+                                    }
+                                    Spacer(minLength: 8)
+                                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold))
+                                        .foregroundStyle(DBColor.textAccent).accessibilityHidden(true)
+                                }
+                                .dbCard(background: DBColor.lavender)
+                                .contentShape(.interaction, Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("home.companion")
+                            QuickAccessGrid(features: quickAccessFeatures, onOpen: open)
                             TogetherHomeCard { model.selectedTab = .together }
                             PrivacyFootnote()
                         }
@@ -57,8 +98,15 @@ struct HomeDashboardView: View {
             }
             .background(DBColor.ivory.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
+            .onAppear {
+                prayerHistory = (try? model.personalStore.load(PrayerHistory.self)) ?? PrayerHistory()
+                prayerPreference = (try? model.personalStore.load(PrayerPreference.self)) ?? PrayerPreference()
+            }
+            .onChange(of: model.prayerLogRevision) { _, _ in
+                if let current = try? model.personalStore.load(PrayerHistory.self) { prayerHistory = current }
+            }
             .navigationDestination(for: Feature.self) { feature in
-                UpcomingFeatureView(feature: feature)
+                FeatureDestination(feature: feature)
             }
             .sheet(item: $presentedSheet, onDismiss: runPendingAction) { sheet in
                 switch sheet {
@@ -79,16 +127,20 @@ struct HomeDashboardView: View {
         }
     }
 
+    private func open(_ feature: Feature) {
+        if let tab = feature.tab {
+            model.selectedTab = tab
+        } else {
+            path.append(feature)
+        }
+    }
+
     private func runPendingAction() {
         guard let action = pendingAction else { return }
         pendingAction = nil
         switch action {
         case let .open(feature):
-            if let tab = feature.tab {
-                model.selectedTab = tab
-            } else {
-                path.append(feature)
-            }
+            open(feature)
         case .showSettings:
             presentedSheet = .settings
         }
@@ -112,6 +164,7 @@ private extension View {
 
 private struct DashboardHero: View {
     let greeting: String
+    let artwork: ArtworkSlot
     let topInset: CGFloat
     let onMenu: () -> Void
     let onSettings: () -> Void
@@ -122,7 +175,7 @@ private struct DashboardHero: View {
             // into it, so artwork of any aspect ratio cannot widen the layout.
             Color.clear
                 .frame(height: 260 + topInset)
-                .overlay { ArtworkImage(slot: .homeHero) }
+                .overlay { ArtworkImage(slot: artwork) }
                 .overlay(alignment: .top) { controls }
                 .clipShape(
                     UnevenRoundedRectangle(
@@ -172,7 +225,7 @@ private struct DashboardHero: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("home.greeting")
             Text("Wishing you a calm and gentle day.")
-                .font(.subheadline)
+                .font(DBFont.body(.subheadline))
                 .foregroundStyle(DBColor.textSecondary)
         }
         .dbCard(background: DBColor.ivory)
@@ -185,7 +238,7 @@ private struct DateLine: View {
 
     var body: some View {
         Text("\(date.formatted(.dateTime.weekday(.wide).day().month(.wide))) · \(HijriDate.formatted(date, in: .current))")
-            .font(.footnote.weight(.semibold))
+            .font(DBFont.body(.footnote).weight(.semibold))
             .foregroundStyle(DBColor.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("home.date")
@@ -194,21 +247,7 @@ private struct DateLine: View {
 
 // MARK: - Prayers
 
-private enum PrayerName: String, CaseIterable, Identifiable {
-    case fajr, dhuhr, asr, maghrib, isha
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .fajr: "Fajr"
-        case .dhuhr: "Dhuhr"
-        case .asr: "Asr"
-        case .maghrib: "Maghrib"
-        case .isha: "Isha"
-        }
-    }
-
+private extension DailyPrayer {
     var systemImage: String {
         switch self {
         case .fajr: "sunrise.fill"
@@ -220,9 +259,11 @@ private enum PrayerName: String, CaseIterable, Identifiable {
     }
 }
 
-/// The five prayers without times. Prayer times are calculated in a later
-/// checkpoint; until then the strip says so instead of showing invented times.
+/// A single Home summary for today’s prayers.
 private struct PrayerNamesStrip: View {
+    let times: [DailyPrayer: Date]?
+    let zone: TimeZone
+    let completed: Set<DailyPrayer>
     let onOpenPrayer: () -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -230,24 +271,30 @@ private struct PrayerNamesStrip: View {
         Button(action: onOpenPrayer) {
             VStack(alignment: .leading, spacing: DBSpacing.md) {
                 headerLayout {
-                    SectionHeader(title: "Today's prayers")
-                    TagPill(text: "Times coming soon")
+                    SectionHeader(title: "Today's prayers", subtitle: "\(completed.count) of 5 logged")
+                    TagPill(text: times == nil ? "Times unavailable" : "Calculated locally")
                 }
                 LazyVGrid(columns: columns, spacing: DBSpacing.sm) {
-                    ForEach(PrayerName.allCases) { prayer in
+                    ForEach(DailyPrayer.allCases) { prayer in
                         VStack(spacing: DBSpacing.xs) {
-                            Image(systemName: prayer.systemImage)
+                            Image(systemName: completed.contains(prayer) ? "checkmark.circle.fill" : prayer.systemImage)
                                 .font(.body)
-                                .foregroundStyle(DBColor.plum)
+                                .foregroundStyle(completed.contains(prayer) ? DBColor.textAccent : DBColor.plum)
                             Text(prayer.title)
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(DBColor.textPrimary)
                                 .multilineTextAlignment(.center)
                                 .fixedSize(horizontal: false, vertical: true)
+                            if let time = times?[prayer] {
+                                Text(time, format: Date.FormatStyle(date: .omitted, time: .shortened, timeZone: zone))
+                                    .font(.caption2)
+                                    .foregroundStyle(DBColor.textSecondary)
+                                    .multilineTextAlignment(.center)
+                            }
                         }
                         .padding(.vertical, DBSpacing.sm)
                         .frame(maxWidth: .infinity, minHeight: 64)
-                        .background(DBColor.card, in: RoundedRectangle(cornerRadius: DBRadius.chip, style: .continuous))
+                        .background(completed.contains(prayer) ? DBColor.antiqueGold.opacity(0.32) : DBColor.card, in: RoundedRectangle(cornerRadius: DBRadius.chip, style: .continuous))
                         .overlay(
                             RoundedRectangle(cornerRadius: DBRadius.chip, style: .continuous)
                                 .strokeBorder(DBColor.antiqueGold.opacity(0.45), lineWidth: 1)
@@ -258,8 +305,8 @@ private struct PrayerNamesStrip: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Today's prayers: Fajr, Dhuhr, Asr, Maghrib, and Isha. Prayer times are coming soon.")
-        .accessibilityHint("Opens the Prayer tab.")
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens Prayer.")
         .accessibilityIdentifier("home.prayers")
     }
 
@@ -268,7 +315,7 @@ private struct PrayerNamesStrip: View {
         let count = switch dynamicTypeSize {
         case _ where dynamicTypeSize.isAccessibilitySize: 2
         case .xxLarge, .xxxLarge: 3
-        default: PrayerName.allCases.count
+        default: DailyPrayer.allCases.count
         }
         return Array(repeating: GridItem(.flexible(), spacing: DBSpacing.sm), count: count)
     }
@@ -283,6 +330,13 @@ private struct PrayerNamesStrip: View {
 // MARK: - Cards
 
 private struct EncouragementCard: View {
+    nonisolated private static let passages: [QuranVerseID] = [
+        .init(surah: 94, verse: 5), .init(surah: 13, verse: 28),
+        .init(surah: 2, verse: 152), .init(surah: 2, verse: 153),
+        .init(surah: 65, verse: 3)
+    ]
+    @State private var verses: [QuranVerse] = []
+
     var body: some View {
         TimelineView(.everyMinute) { context in
             VStack(alignment: .leading, spacing: DBSpacing.md) {
@@ -297,16 +351,34 @@ private struct EncouragementCard: View {
                     .font(DBFont.heading(.title3))
                     .foregroundStyle(DBColor.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
+                if !verses.isEmpty {
+                    let day = Calendar.current.ordinality(of: .day, in: .era, for: context.date) ?? 0
+                    let verse = verses[day % verses.count]
+                    Divider()
+                    Text(verse.translation)
+                        .font(DBFont.body())
+                    Text("Quran \(verse.id.surah):\(verse.id.verse) · Pickthall")
+                        .font(.caption)
+                        .foregroundStyle(DBColor.textSecondary)
+                }
             }
             .dbCard(background: DBColor.peach.opacity(0.7))
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("home.encouragement")
+        }
+        .task {
+            guard verses.isEmpty else { return }
+            verses = await Task.detached(priority: .utility) {
+                guard let corpus = try? QuranCorpus.bundled() else { return [QuranVerse]() }
+                return Self.passages.compactMap { corpus.verse($0) }
+            }.value
         }
     }
 }
 
 private struct QuickAccessGrid: View {
     let features: [Feature]
+    let onOpen: (Feature) -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -314,8 +386,9 @@ private struct QuickAccessGrid: View {
             SectionHeader(title: "Your spaces")
             LazyVGrid(columns: columns, spacing: DBSpacing.md) {
                 ForEach(features) { feature in
-                    NavigationLink(value: feature) {
+                    Button { onOpen(feature) } label: {
                         FeatureTile(feature: feature)
+                            .contentShape(.interaction, Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("home.tile.\(feature.rawValue)")
@@ -350,9 +423,11 @@ private struct FeatureTile: View {
         .overlay(
             RoundedRectangle(cornerRadius: DBRadius.tile, style: .continuous)
                 .strokeBorder(DBColor.hairline, lineWidth: 1)
+                .allowsHitTesting(false)
         )
-        .contentShape(RoundedRectangle(cornerRadius: DBRadius.tile, style: .continuous))
-        .accessibilityElement(children: .combine)
+        .contentShape(.interaction, Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(feature.title)
     }
 }
 
@@ -371,7 +446,7 @@ private struct TogetherHomeCard: View {
                 .foregroundStyle(DBColor.textPrimary)
                 .accessibilityAddTraits(.isHeader)
             Text("Build gentle habits with one person you trust, with shared streaks and encouragement. Only if you both choose to.")
-                .font(.subheadline)
+                .font(DBFont.body(.subheadline))
                 .foregroundStyle(DBColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Button("Explore Together", action: onOpen)
@@ -385,7 +460,7 @@ private struct TogetherHomeCard: View {
 private struct PrivacyFootnote: View {
     var body: some View {
         Label {
-            Text("No account, no ads, no analytics. What you add stays on this iPhone.")
+            Text("Deen Buddy keeps your personal data private. Your iPhone backups may include it.")
         } icon: {
             Image(systemName: "lock.fill")
         }
